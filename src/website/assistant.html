@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf1e9">
+  <meta name="description" content="Ask YAAZHAI AI about heritage, the Mamandur caves, architecture, inscriptions and digital experiences.">
+  <title>YAAZHAI Intelligence — Your Heritage Guide</title>
+  <link rel="icon" href="assets/favicon-32.png">
+  <link rel="stylesheet" href="assets/yaazhai-ai.css?v=8">
+  <style>
+    :root{--brown:#bc8c68;--dark:#8e6347;--cream:#fbf1e9;--cream2:#f5e5d9;--white:#fffaf6;--text:#49382e;--muted:#806b5d;--line:#e8d3c3}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--cream)}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 8%,rgba(188,140,104,.16),transparent 26%),linear-gradient(180deg,#fbf1e9,#fffaf6 58%,#f7ece3);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    .ai-page-header{position:sticky;top:0;z-index:10;background:rgba(251,241,233,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.ai-nav{max-width:1160px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.ai-nav img{width:145px;height:auto;display:block}.ai-nav a.back{color:var(--dark);text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid #d8c1af;border-radius:999px;padding:11px 15px}
+    .ai-hero{max-width:900px;margin:58px auto 0;padding:0 22px;text-align:center}.ai-eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--dark)}.ai-hero h1{margin:13px 0 10px;font:700 clamp(36px,6vw,56px)/1.05 Georgia,serif;color:#503727;letter-spacing:-.025em}.ai-hero p{max-width:680px;margin:0 auto;color:var(--muted);font:15px/1.75 Arial,sans-serif}.ai-hero .bilingual{margin-top:7px;font-size:13px;color:#9a806d}
+    .ai-page-footer{padding:0 20px 36px;text-align:center;color:#9a8779;font:10px/1.6 Arial,sans-serif}
+    #languageToggle{position:fixed!important;top:78px!important;right:20px!important;z-index:100!important;border:1px solid #bc8c68!important;background:#bc8c68!important;color:#fffaf6!important;border-radius:999px!important;padding:10px 16px!important;font:700 12px/1 Arial,sans-serif!important;letter-spacing:.04em!important;box-shadow:0 8px 24px rgba(73,56,46,.18)!important;cursor:pointer!important}
+    @media(max-width:600px){.ai-nav{padding:12px 16px}.ai-nav img{width:116px}.ai-nav a.back{font-size:10px;padding:10px 12px}.ai-hero{margin-top:38px}.ai-hero p{font-size:14px}#languageToggle{top:76px!important;right:14px!important}}
+  </style>
+</head>
+<body>
+  <header class="ai-page-header"><nav class="ai-nav"><a href="index.html" aria-label="YAAZHAI home"><img src="assets/yaazhai-logo-transparent.png" alt="YAAZHAI Publication"></a><a class="back" href="index.html">← Back to YAAZHAI</a></nav></header>
+  <main>
+    <section class="ai-hero">
+      <img src="assets/ai/yaazhai-intelligence-logo.png" alt="YAAZHAI Intelligence" width="150" style="display:block;margin:0 auto 18px;height:auto;max-width:46vw">
+      <div class="ai-eyebrow">Heritage • Knowledge • Discovery</div>
+      <h1>Meet YAAZHAI Intelligence</h1>
+      <p>Your digital guide to YAAZHAI. Ask about the Mamandur caves, their history, architecture, inscriptions, 360° experiences, website features and access passes.</p>
+      <p class="bilingual">மாமண்டூர் குகைகள், வரலாறு, கட்டிடக்கலை, கல்வெட்டுகள் மற்றும் YAAZHAI அனுபவங்கள் பற்றி கேளுங்கள்.</p>
+    </section>
+    <section id="yaazhai-ai-full" aria-label="YAAZHAI AI conversation"></section>
+  </main>
+  <footer class="ai-page-footer">YAAZHAI • Heritage, Reimagined<br>AI answers are grounded in the information available on the YAAZHAI website.</footer>
+  <script src="assets/yaazhai-ai.js?v=28" defer></script>
+  <script>
+    (function(){
+      var button=document.createElement('button');button.id='languageToggle';button.className='language-toggle';button.type='button';button.textContent=localStorage.getItem('yaazhai_lang')==='ta'?'English':'தமிழ்';
+      button.addEventListener('click',function(){var next=localStorage.getItem('yaazhai_lang')==='ta'?'en':'ta';localStorage.setItem('yaazhai_lang',next);button.textContent=next==='ta'?'English':'தமிழ்';window.dispatchEvent(new CustomEvent('yaazhai-language-change',{detail:{lang:next}}));});document.body.appendChild(button);
+    })();
+  </script>
+<link rel="stylesheet" href="assets/mobile-compact-controls.css?v=3">
+</body>
+</html>

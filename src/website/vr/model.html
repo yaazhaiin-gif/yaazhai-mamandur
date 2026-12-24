@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#bc8c68">
+<title>YAAZHAI 3D Experience | Mamandur</title>
+<meta name="description" content="Explore photogrammetry 3D models of the Mamandur caves in English and Tamil.">
+<script>document.documentElement.classList.add("vr-page");</script>
+<script>(function(){try{var s=JSON.parse((localStorage.getItem('yaazhai_session_v3')||sessionStorage.getItem('yaazhai_session_v3'))||'null');if(!s){location.replace('../login.html?next='+encodeURIComponent('vr/index.htm'));}}catch(e){location.replace('../login.html?next='+encodeURIComponent('vr/index.htm'));}})();</script>
+<script>(function(){
+try{var s=JSON.parse((localStorage.getItem('yaazhai_session_v3')||sessionStorage.getItem('yaazhai_session_v3'))||'null');if(!s||!s.email)return;
+var email=String(s.email).toLowerCase(),KEY='yaazhai_time_spent_v3';
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function write(v){localStorage.setItem(KEY,JSON.stringify(v))}
+var all=read(),row=all[email]||{totalMs:0,sessions:0,lastActiveAt:null,vrLaunches:0,vrTimeMs:0,progress:[],features:{}};
+row.vrLaunches=(row.vrLaunches||0)+1;row.lastActiveAt=new Date().toISOString();all[email]=row;write(all);
+var last=Date.now(),active=true;
+function save(){var now=Date.now(),delta=active?Math.max(0,now-last):0;last=now;if(delta<=0)return;var a=read(),r=a[email]||row;r.vrTimeMs=(r.vrTimeMs||0)+delta;r.totalMs=(r.totalMs||0)+delta;r.lastActiveAt=new Date(now).toISOString();a[email]=r;write(a);}
+setInterval(function(){if(document.visibilityState==='visible'){active=true;save()}},10000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){save();active=false}else{active=true;last=Date.now()}});
+window.addEventListener('pagehide',save);window.addEventListener('beforeunload',save);
+window.__yaazhaiVRAnalytics={save:save,email:email};}catch(e){}})();</script>
+<script>window.YAAZHAI_SITE_ROOT='../';</script>
+<link rel="stylesheet" href="css/vr.css?v=2">
+<link rel="stylesheet" href="../assets/accessibility.css?v=2"><link rel="stylesheet" href="../assets/yaazhai-ai.css?v=8">
+<script>window.YAAZHAI_VR_PAGE="3d";</script>
+<script src="../assets/supabase-config.js?v=27"></script><script src="../assets/yaazhai-backend.js?v=27"></script>
+<script src="../language.js" defer></script>
+<script src="../assets/accessibility.js?v=4" defer></script>
+</head>
+<body class="tour model">
+<div id="loader" role="status" aria-live="polite" data-lang-ignore="1">
+  <div class="loader-inner">
+    <img class="loader-logo" src="img/yaazhai-3d.png" alt="YAAZHAI 3D Experience" width="300" height="246">
+    <div class="loader-bar"><i id="loadBar"></i></div>
+    <p class="loader-line"><span id="loadMsg">Loading the 3D model</span><b id="loadPct">0%</b></p>
+    <p class="loader-sub" id="loadSub"></p>
+  </div>
+</div>
+<div class="stage" aria-hidden="true"><i class="halo"></i><i class="floor"></i><i class="grain"></i></div>
+<canvas id="gl" tabindex="0" role="img" data-i-label data-label-en="Interactive 3D model. Drag to rotate, scroll or pinch to zoom, use the arrow keys to turn it." data-label-ta="முப்பரிமாண மாதிரி. சுழற்ற இழுக்கவும், பெரிதாக்க உருட்டவும் அல்லது கிள்ளவும்; திருப்ப அம்புக்குறி விசைகளைப் பயன்படுத்தவும்." aria-label="Interactive 3D model"></canvas>
+
+<header id="hud-top" data-lang-ignore="1">
+  <a id="backLink" class="back glass dbtn" href="index.htm" data-i-label data-label-en="Back to the caves" data-label-ta="குகைகளுக்குத் திரும்பு" aria-label="Back to the caves"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="logo3d glass"><img src="img/yaazhai-3d.png" alt="YAAZHAI 3D Experience" width="1005" height="825"></div>
+  <span id="mTitlePill" class="glass"></span>
+</header>
+
+<section id="info" class="glass" data-lang-ignore="1" aria-live="polite">
+  <p class="mplace" id="mPlace"></p>
+  <h1 id="mName"></h1>
+  <p class="mdesc" id="mDesc"></p>
+  <p class="mhint" data-i data-en="Drag to rotate. Scroll or pinch to zoom. Right-drag or two fingers to move. Double-click to reset." data-ta="சுழற்ற இழுக்கவும். பெரிதாக்க உருட்டவும் அல்லது கிள்ளவும். நகர்த்த வலது-இழுப்பு அல்லது இரு விரல்கள். மீட்டமைக்க இருமுறை சொடுக்கவும்.">Drag to rotate. Scroll or pinch to zoom. Right-drag or two fingers to move. Double-click to reset.</p>
+  <p class="mstat" id="mStat"></p>
+</section>
+<div id="mStrip" class="glass" role="group" data-lang-ignore="1" data-i-label data-label-en="Models in this cave" data-label-ta="இந்தக் குகையின் மாதிரிகள்"></div>
+
+<nav id="dock" aria-label="Viewer controls" data-lang-ignore="1" data-i-label data-label-en="Viewer controls" data-label-ta="காட்சி கட்டுப்பாடுகள்">
+  <button id="btnAR" type="button" class="vrbtn arbtn" hidden data-i-label data-label-en="View in your space (AR)" data-label-ta="உங்கள் இடத்தில் காண்க (AR)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span data-i data-en="AR" data-ta="AR">AR</span></button>
+  <div class="zoomgrp glass" role="group">
+    <button id="zoomIn" type="button" class="dbtn" data-i-label data-label-en="Zoom in" data-label-ta="பெரிதாக்கு"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zoomOut" type="button" class="dbtn" data-i-label data-label-en="Zoom out" data-label-ta="சிறிதாக்கு"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  </div>
+  <button id="btnDetails" type="button" class="glass dbtn" aria-pressed="false" data-i-label data-label-en="About this model" data-label-ta="இந்த மாதிரி பற்றி"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+  <button id="btnSpin" type="button" class="glass dbtn on" aria-pressed="true" data-i-label data-label-en="Auto-rotate" data-label-ta="தானியங்கிச் சுழற்சி"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+  <button id="btnReset" type="button" class="glass dbtn" data-i-label data-label-en="Reset view" data-label-ta="காட்சியை மீட்டமை"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+  <button id="btnHide" type="button" class="glass dbtn" data-i-label data-label-en="Hide controls" data-label-ta="கட்டுப்பாடுகளை மறை"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button>
+  <button id="btnFull" type="button" class="glass dbtn" data-i-label data-label-en="Full screen" data-label-ta="முழுத்திரை"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<div id="arOverlay" data-lang-ignore="1">
+  <p id="arHint" class="glass" hidden data-i data-en="Move your phone slowly to find the floor, then tap to place the model." data-ta="தரையைக் கண்டறிய தொலைபேசியை மெதுவாக நகர்த்துங்கள்; பிறகு மாதிரியை வைக்க தொடுங்கள்.">Move your phone slowly to find the floor, then tap to place the model.</p>
+  <div class="ar-bar glass"><button id="arSmaller" type="button" data-i-label data-label-en="Smaller" data-label-ta="சிறிதாக்கு">&minus;</button><button id="arBigger" type="button" data-i-label data-label-en="Larger" data-label-ta="பெரிதாக்கு">+</button><button id="arRotL" type="button" data-i-label data-label-en="Rotate left" data-label-ta="இடப்புறம் சுழற்று">&#8630;</button><button id="arRotR" type="button" data-i-label data-label-en="Rotate right" data-label-ta="வலப்புறம் சுழற்று">&#8631;</button><button id="arMove" type="button" data-i data-en="Move" data-ta="நகர்த்து">Move</button><button id="arExit" type="button" data-i data-en="Exit AR" data-ta="AR-இலிருந்து வெளியேறு">Exit AR</button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="btnShow" type="button" class="glass dbtn" data-i-label data-label-en="Show controls" data-label-ta="கட்டுப்பாடுகளைக் காட்டு"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button>
+<script src="js/models.js"></script>
+<script src="js/model.js"></script>
+<script src="../assets/yaazhai-ai.js?v=28" defer></script>
+<link rel="stylesheet" href="../assets/mobile-compact-controls.css?v=3">
+</body>
+</html>

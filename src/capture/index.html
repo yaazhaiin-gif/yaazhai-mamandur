@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>360° Capture</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#efe6d3;--ink:#2a2622;--mut:#6d6455;--acc:#b8341f;--card:#e3d8c1;--line:#c9bca0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1b1d;--ink:#eadfca;--mut:#a89f8d;--acc:#e5573f;--card:#26272a;--line:#3a3b3e}}
+:root[data-theme="dark"]{--bg:#1a1b1d;--ink:#eadfca;--mut:#a89f8d;--acc:#e5573f;--card:#26272a;--line:#3a3b3e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Iowan Old Style",serif}
+h1{font-size:2rem;line-height:1.15;margin:0 0 .5rem}
+p{margin:.4rem 0}.mut{color:var(--mut)}
+.wrap{max-width:36rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem}
+ol{padding-left:1.2rem}li{margin:.45rem 0}
+button,select,input{font:inherit}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:.6rem;padding:.85rem 1.2rem;font-weight:700;width:100%;margin-top:.8rem;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.6rem 0;padding:.6rem .8rem;background:var(--card);border-radius:.6rem}
+.row select,.row input[type=number]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.4rem;padding:.3rem .5rem;width:8rem}
+.row input[type=range]{flex:1;accent-color:var(--acc)}
+.hide{display:none!important}
+#cap{position:fixed;inset:0;background:#000;color:#fff;font-family:system-ui,sans-serif}
+#v,#ov{position:absolute;inset:0;width:100%;height:100%}#v{object-fit:cover}
+#top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + .5rem) .7rem .8rem;display:flex;flex-wrap:wrap;gap:.5rem .7rem;align-items:center;background:linear-gradient(#000c,#0000)}
+#map{border:1px solid #fff5;border-radius:4px;background:#0006}
+#cnt{font-weight:700;font-size:1.1rem}
+#secs{flex-basis:100%;display:flex;gap:.3rem;flex-wrap:wrap}
+#secs span{font-size:.72rem;padding:.2rem .5rem;border-radius:99px;background:#0008;border:1px solid #fff4}
+#secs span.on{background:#ffc94d;color:#000;border-color:#ffc94d;font-weight:700}
+#secs span.done{background:#2f7d4f;border-color:#2f7d4f}
+#banner{position:absolute;left:1rem;right:1rem;top:calc(env(safe-area-inset-top,0px) + 8.2rem);background:#000c;border:1px solid #ffc94d;padding:.7rem 1rem;border-radius:.6rem;text-align:center;font-size:.95rem}
+#hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 5.2rem);text-align:center;font-size:1.35rem;font-weight:700;text-shadow:0 1px 6px #000}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:.8rem .8rem calc(env(safe-area-inset-bottom,0px) + .8rem);display:flex;gap:.6rem;background:linear-gradient(#0000,#000b)}
+#bar button{flex:1;margin:0;width:auto}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#msg,#rm{color:var(--acc);min-height:1.5em}
+canvas#pv{width:100%;aspect-ratio:3/2;border-radius:.6rem;background:#000;touch-action:none;cursor:grab}
+progress{width:100%;height:.6rem;accent-color:var(--acc)}
+</style></head><body>
+
+<main id="intro" class="wrap">
+  <h1>Capture a sharp, full 360° image</h1>
+  <p class="mut">Stand in one spot. The app guides you through five sections, shoots every photo automatically, stitches them into one HD VR image, and exports a ZIP and a single JPG.</p>
+  <ol>
+    <li>Wipe your camera lens first. A smudge is the most common cause of haze.</li>
+    <li>Hold the phone upright (portrait, any photo count) or sideways (landscape, use the Landscape preset), arms close to your body, and turn on the spot. Rotate around the camera lens, not your body, so nearby objects don't shift between photos.</li>
+    <li>Move the centre ring exactly onto the glowing dot until the dot turns green, keep the level bars flat, . A photo is taken automatically every 3 seconds once it is centred.</li>
+    <li>Work through: Horizon → Look up → Ceiling → Look down → Floor (more photos = fewer gaps and a sharper result).</li>
+  </ol>
+  <div class="row"><label for="dens">Photo count</label><select id="dens"><option value="std">Standard – 37 photos</option><option value="dense" selected>Dense – 66 photos (recommended)</option><option value="max">Maximum – 106 photos</option><option value="land">Landscape – 36 photos (hold phone sideways)</option></select></div>
+  <div class="row"><label for="fov">Camera field of view (long side, °)</label><input id="fov" type="number" min="40" max="100" value="70"></div>
+  <p class="mut" style="font-size:.9rem">Only a starting guess. After shooting, the app finds matching details between photos, solves your camera’s true field of view, aligns every photo and matches exposure automatically.</p>
+  <button class="btn" id="go">Start camera</button>
+  <p id="msg" role="status"></p>
+</main>
+
+<section id="cap" class="hide">
+  <video id="v" playsinline muted autoplay></video>
+  <canvas id="ov"></canvas>
+  <div id="top"><canvas id="map" width="120" height="60"></canvas><span id="cnt"></span><div id="secs"></div></div>
+  <div id="banner" class="hide"></div>
+  <div id="hint"></div>
+  <div id="bar"><button class="btn alt" id="fin" style="color:#fff;border-color:#fff8">Finish</button><button class="btn" id="shoot">Shoot now</button></div>
+  <div id="flash"></div>
+</section>
+
+<main id="res" class="wrap hide">
+  <h1>Check the stitch</h1>
+  <p id="pst" class="mut" role="status">Aligning…</p>
+  <canvas id="pv" width="720" height="480" aria-label="360 preview, drag to look around"></canvas><p class="mut" style="font-size:.85rem;margin:.3rem 0">Drag to look around · pinch or scroll to zoom · double-tap to zoom in/out. After export, the viewer shows the full-resolution result.</p>
+  <p class="mut" style="font-size:.9rem">Drag to look around. Slide alignment until seams and doubled edges vanish.</p>
+  <div class="row"><label for="fvs">Alignment (auto-set)</label><input id="fvs" type="range" min="40" max="95" value="70"><b id="fvv">70°</b></div>
+  <div class="row"><label for="osz">Export size</label><select id="osz"><option value="4096">4096 × 2048</option><option value="max" selected>Maximum possible (auto-detects your device)</option><option value="5760">5760 × 2880 (HD)</option><option value="8192">8192 × 4096 (8K, not iPhone)</option><option value="11520">11520 × 5760 (12K, needs a lot of memory)</option></select></div>
+  <div class="row"><label for="clr">Remove haze and sharpen</label><input id="clr" type="checkbox" checked></div>
+  <button class="btn" id="exp">Export HD image</button>
+  <progress id="prog" value="0" max="1" class="hide"></progress>
+  <p id="rs" class="mut" role="status"></p>
+  <button class="btn hide" id="dlw">Download website: one HTML file (under 25 MB)</button>
+  <button class="btn alt hide" id="dlz">Download ZIP: website + full-quality photo + raw photos</button>
+  <button class="btn alt hide" id="dlj">Download 360 photo only (JPG)</button>
+  <p id="rm" role="status"></p>
+  <button class="btn alt" id="again">Capture again</button>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),D=Math.PI/180,wrap=a=>((a+540)%360)-180,sleep=()=>new Promise(r=>setTimeout(r));
+let SEC=[
+{n:'Horizon',p:0,c:15,o:0,m:'Horizon ring: keep the phone level and turn right, one dot at a time.'},
+{n:'Look up',p:45,c:10,o:18,m:'Look-up ring: tilt the phone up about 45° and turn a full circle.'},
+{n:'Ceiling',p:90,c:1,o:0,m:'Ceiling: point the phone straight up.'},
+{n:'Look down',p:-45,c:10,o:18,m:'Look-down ring: tilt down about 45° and turn a full circle.'},
+{n:'Floor',p:-90,c:1,o:0,m:'Floor: point straight down and lean back so your feet stay out of frame.'}];
+const mk=(rings)=>{const L=[];const up=rings.filter(r=>r[0]>0&&r[0]<90),dn=rings.filter(r=>r[0]<0&&r[0]>-90);
+ const add=(p,c,o,n,m)=>L.push({n,p,c,o,m});
+ add(0,rings.find(r=>r[0]===0)[1],0,'Horizon','Horizon ring: keep the phone level and turn right, one dot at a time.');
+ up.sort((a,b)=>a[0]-b[0]).forEach((r,i)=>add(r[0],r[1],i%2?0:180/r[1],'Up '+r[0]+'°','Look-up ring at '+r[0]+'°: tilt the phone up and turn a full circle.'));
+ add(90,1,0,'Ceiling','Ceiling: point the phone straight up.');
+ dn.sort((a,b)=>b[0]-a[0]).forEach((r,i)=>add(r[0],r[1],i%2?0:180/r[1],'Down '+(-r[0])+'°','Look-down ring at '+(-r[0])+'°: tilt the phone down and turn a full circle.'));
+ add(-90,1,0,'Floor','Floor: point straight down and lean back so your feet stay out of frame.');return L};
+const DENS={std:null,dense:mk([[0,20],[30,14],[60,8],[-30,14],[-60,8]]),max:mk([[0,24],[25,20],[50,14],[75,6],[-25,20],[-50,14],[-75,6]]),land:mk([[0,8],[30,8],[60,5],[-30,8],[-60,5]])};
+const SITE="<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>360\u00b0 Panorama<\/title>\n<style>\nhtml,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\ncanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}\n#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;text-align:center;padding:20px;transition:opacity .5s}\n#ui{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px}\nbutton{background:rgba(20,20,24,.62);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 16px;font-size:14px;cursor:pointer;backdrop-filter:blur(8px)}\nbutton.on{background:#fff;color:#111}\n#hint{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:13px;opacity:.85;pointer-events:none;transition:opacity 1s}\nbody.vr #ui,body.vr #hint{display:none}#vx{display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);gap:8px;z-index:5}body.vr #vx{display:flex}\n<\/style><\/head>\n<body>\n<div id=\"msg\">Loading 360\u00b0 photo\u2026<\/div>\n<canvas id=\"c\"><\/canvas>\n<div id=\"ui\"><button id=\"rs\">Reset view<\/button><button id=\"fs\">Fullscreen<\/button><button id=\"vrb\">VR headset<\/button><\/div>\n<div id=\"vx\"><button id=\"vrx\">Exit VR<\/button><button id=\"vrc\">Recenter<\/button><\/div>\n<div id=\"hint\">Drag to look around \u00b7 pinch or scroll to zoom<\/div>\n<script>\nvar IMG=\"__IMG__\";\n(function(){\nvar $=function(i){return document.getElementById(i)},cv=$('c'),msg=$('msg'),gl=cv.getContext('webgl2',{antialias:false});\nif(!gl){msg.textContent='This browser needs WebGL2 to show the 360\u00b0 photo. Try a recent Chrome, Edge, Firefox or Safari.';return}\nfunction sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}\nvar vs='#version 300 es\\nvoid main(){vec2 q=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(q*2.-1.,0.,1.);}';\nvar fs='#version 300 es\\nprecision highp float;uniform sampler2D T;uniform vec2 R;uniform vec2 A;uniform float F;uniform float P;uniform float TW;uniform int VR;uniform mat3 M;out vec4 o;\\n'+\n'void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y*2.*F;vec3 d=normalize(vec3(p,1.));if(VR>0){float hw=R.x*.5;vec2 c=vec2(gl_FragCoord.x<hw?hw*.5:hw*1.5,R.y*.5);float s=min(hw,R.y)*.5;p=(gl_FragCoord.xy-c)/s;float r2=dot(p,p);if(r2>1.15){o=vec4(0.,0.,0.,1.);return;}p*=(1.+.34*r2+.24*r2*r2)*F;d=normalize(M*normalize(vec3(p,1.)));}else{\\n'+\n'float cp=cos(A.y),sp=sin(A.y),cy=cos(A.x),sy=sin(A.x);\\n'+\n'd=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);}\\n'+\n'float u=atan(d.x,d.z)/6.2831853+.5,v=.5-asin(clamp(d.y,-1.,1.))/3.14159265;\\n'+\n'float lod=max(0.,log2(TW*P/(6.2831853*max(sqrt(1.-d.y*d.y),.15))));\\n'+\n'o=vec4(textureLod(T,vec2(u,v),lod).rgb,1.);}';\nvar pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);\nvar U=function(n){return gl.getUniformLocation(pr,n)},uR=U('R'),uA=U('A'),uF=U('F'),uP=U('P'),uW=U('TW'),uV=U('VR'),uM=U('M');\nvar yaw=0,pit=0,fv=80,auto=false,drag=false,vyaw=0,TW=4096,P=new Map(),px=0,py=0,d0=0,z0=80,ready=false;\nvar im=new Image();\nim.onerror=function(){msg.textContent='Could not load the panorama image.'};\nim.onload=function(){\n var src=im,mt=gl.getParameter(gl.MAX_TEXTURE_SIZE);\n if(im.width>mt){var c=document.createElement('canvas');c.width=mt;c.height=mt/2;var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);src=c}\n TW=src.width;var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);\n gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);gl.generateMipmap(gl.TEXTURE_2D);\n gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);\n gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);\n gl.uniform1i(U('T'),0);ready=true;msg.style.opacity=0;msg.style.pointerEvents='none';setTimeout(function(){$('hint').style.opacity=0},5000)};\nim.src=IMG;\nfunction cz(z){return Math.min(100,Math.max(12,z))}\nvar vr=false,Mv=null,h0=null;\nfunction sang(){return(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?(window.orientation+360)%360:90)}\nfunction onO(e){if(e.alpha==null)return;var D=Math.PI/180,a=e.alpha*D,b=e.beta*D,g=e.gamma*D,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g),\nx=[ca*cg-sa*sb*sg,sa*cg+ca*sb*sg,-cb*sg],y=[-sa*cb,ca*cb,sb],z=[ca*sg+sa*sb*cg,sa*sg-ca*sb*cg,cb*cg],f=[-z[0],-z[1],-z[2]],n=function(q){return[-q[0],-q[1],-q[2]]},an=sang(),r,u;\nif(an===90){r=n(y);u=x}else if(an===180){r=n(x);u=n(y)}else if(an===270){r=y;u=n(x)}else{r=x;u=y}\nif(h0===null)h0=Math.atan2(f[0],f[1]);var c=Math.cos(h0),s=Math.sin(h0),w=function(q){return[q[0]*c-q[1]*s,q[2],q[0]*s+q[1]*c]},R3=w(r),U3=w(u),F3=w(f);\nMv=new Float32Array([R3[0],R3[1],R3[2],U3[0],U3[1],U3[2],F3[0],F3[1],F3[2]])}\nasync function enterVR(){try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')return}catch(e){}\ntry{var el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(e){}\ntry{await screen.orientation.lock('landscape')}catch(e){}\ntry{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}\nh0=null;Mv=null;window.addEventListener('deviceorientation',onO);vr=true;document.body.classList.add('vr');setAuto(false)}\nfunction exitVR(){vr=false;window.removeEventListener('deviceorientation',onO);document.body.classList.remove('vr');try{screen.orientation.unlock()}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}\nfunction draw(){var dpr=Math.min(window.devicePixelRatio||1,2),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);\n if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);var F=Math.tan(fv*Math.PI/360);\n gl.uniform2f(uR,w,h);gl.uniform2f(uA,yaw,pit);gl.uniform1f(uF,F);gl.uniform1f(uP,2*F/h);gl.uniform1f(uW,TW);gl.uniform1i(uV,vr&&Mv?1:0);if(vr&&Mv){gl.uniformMatrix3fv(uM,false,Mv);gl.uniform1f(uF,1);gl.uniform1f(uP,3/Math.min(w/2,h))}gl.drawArrays(gl.TRIANGLES,0,3)}\nfunction loop(){if(ready){if(!drag){if(auto)yaw+=.0016;else{yaw+=vyaw;vyaw*=.93}}draw()}requestAnimationFrame(loop)}loop();\nfunction k(){return 2*Math.tan(fv*Math.PI/360)/innerHeight}\ncv.onpointerdown=function(e){cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);px=e.clientX;py=e.clientY;drag=true;vyaw=0;setAuto(false);\n if(P.size===2){var a=Array.from(P.values());d0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);z0=fv}};\ncv.onpointerup=cv.onpointercancel=function(e){P.delete(e.pointerId);var v=Array.from(P.values())[0];if(v){px=v[0];py=v[1]}else drag=false};\ncv.onpointermove=function(e){if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);\n if(P.size===2){var a=Array.from(P.values()),dd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(d0>0&&dd>0)fv=cz(z0*d0/dd);return}\n var dx=e.clientX-px,dy=e.clientY-py;yaw-=dx*k();vyaw=-dx*k();pit=Math.max(-1.55,Math.min(1.55,pit+dy*k()));px=e.clientX;py=e.clientY};\ncv.onwheel=function(e){e.preventDefault();fv=cz(fv*Math.exp(e.deltaY*.0015))};\ncv.ondblclick=function(){fv=fv>50?35:80};\nfunction setAuto(v){auto=v}\n$('vrb').onclick=enterVR;$('vrx').onclick=exitVR;$('vrc').onclick=function(){h0=null};\n$('rs').onclick=function(){yaw=0;pit=0;fv=80;vyaw=0};\n$('fs').onclick=function(){var d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else if(e.requestFullscreen)e.requestFullscreen();else if(e.webkitRequestFullscreen)e.webkitRequestFullscreen()};\n})();\n<\/script>\n<\/body><\/html>\n";
+let hist=[],jit=99,outCv=null,liteB=null,stream,R=null,az0=0,shots=[],T=[],ti=0,hold=0,lastF=null,lastT=0,speed=0,fov=70,running=false,busy=false,last=0,stTok=0,pd=null,zipB=null,jpgB=null,jpgRaw=null,bt;
+const V=$('#v'),ov=$('#ov'),oc=ov.getContext('2d'),mc=$('#map').getContext('2d');
+
+function rot(a,b,g){a*=D;b*=D;g*=D;const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+ return[[ca*cg-sa*sb*sg,-sa*cb,ca*sg+sa*sb*cg],[sa*cg+ca*sb*sg,ca*cb,sa*sg-ca*sb*cg],[-cb*sg,sb,cb*cg]]}
+let oa=0;
+const sAng=()=>{const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360};
+// Camera image axes in terms of the phone's sensor axes, for the screen rotation locked at start (0 = portrait, 90/270 = landscape, 180 = upside-down portrait)
+const basis=M=>{const c0=[M[0][0],M[1][0],M[2][0]],c1=[M[0][1],M[1][1],M[2][1]],f=[-M[0][2],-M[1][2],-M[2][2]],n=v=>[-v[0],-v[1],-v[2]];
+ return oa===90?{r:n(c1),u:c0,f}:oa===180?{r:n(c0),u:n(c1),f}:oa===270?{r:c1,u:n(c0),f}:{r:c0,u:c1,f}};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function tdir(t){const a=t.az*D+az0,p=t.p*D;return[Math.cos(p)*Math.sin(a),Math.cos(p)*Math.cos(a),Math.sin(p)]}
+function onOri(e){if(e.alpha==null)return;R=rot(e.alpha,e.beta,e.gamma);const f=basis(R).f,now=performance.now();
+ if(lastF){const a=Math.acos(Math.min(1,dot(f,lastF)))/D,dt=(now-lastT)/1000;if(dt>0)speed=speed*.6+.4*(a/dt)}lastF=f;lastT=now;hist.push([f,now]);while(hist.length&&now-hist[0][1]>350)hist.shift();jit=0;for(const h of hist)jit=Math.max(jit,Math.acos(Math.min(1,dot(h[0],f)))/D)}
+const AIM=1.2,GAPMS=3000;let gapUntil=0;
+function lockCam(){try{const tr=stream.getVideoTracks()[0],c=tr.getCapabilities?tr.getCapabilities():{},st=tr.getSettings();if(c.whiteBalanceMode&&c.whiteBalanceMode.includes('manual')&&st.colorTemperature)tr.applyConstraints({advanced:[{whiteBalanceMode:'manual',colorTemperature:st.colorTemperature}]}).catch(()=>{})}catch(e){}}
+function banner(m){const b=$('#banner');b.textContent=m;b.classList.remove('hide');clearTimeout(bt);bt=setTimeout(()=>b.classList.add('hide'),4500)}
+function updSecs(){$('#secs').innerHTML=SEC.map((s,i)=>{const n=shots.filter(x=>x.s===i).length,cls=n>=s.c?'done':(T[ti]&&T[ti].s===i?'on':'');return`<span class="${cls}">${s.n} ${n}/${s.c}</span>`}).join('')}
+
+$('#go').onclick=async()=>{
+ const m=$('#msg');m.textContent='';fov=+$('#fov').value||70;
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){
+   if(await DeviceOrientationEvent.requestPermission()!=='granted')throw Error('Motion access was denied. Allow motion sensors and try again.')}
+  addEventListener('deviceorientation',onOri);
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}},audio:false});
+  try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+  V.srcObject=stream;await V.play();await new Promise(r=>setTimeout(r,900));
+  if(!R)throw Error('No motion sensor data. Open this page on a phone, in its own browser tab.');
+  {const vw=V.videoWidth,vh=V.videoHeight,c0z=R[2][0],c1z=R[2][1],land=vw>vh,sa=sAng();
+   // Frame shape decides portrait vs landscape; gravity (sensors) decides which way up. Screen API is only a fallback when the phone is pointed up/down.
+   oa=land?(Math.abs(c0z)>.3?(c0z>0?90:270):((sa===90||sa===270)?sa:90)):(Math.abs(c1z)>.3?(c1z>0?0:180):((sa===0||sa===180)?sa:0));
+   window.capInfo=vw+'\u00d7'+vh+' \u00b7 '+oa+'\u00b0'}
+  try{await screen.orientation.lock(screen.orientation.type)}catch(e){}
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}
+  az0=Math.atan2(basis(R).f[0],basis(R).f[1]);T=[];if(DENS[$('#dens').value])SEC=DENS[$('#dens').value];SEC.forEach((s,i)=>{for(let k=0;k<s.c;k++)T.push({az:s.o+k*360/s.c,p:s.p,s:i})});
+  ti=0;shots=[];hold=0;gapUntil=0;$('#intro').classList.add('hide');$('#cap').classList.remove('hide');
+  updSecs();banner(SEC[0].m+' ['+window.capInfo+']');running=true;last=performance.now();requestAnimationFrame(loop);
+ }catch(err){m.textContent=err.name==='NotAllowedError'?'Camera blocked. Allow camera access, or open the link directly in Safari/Chrome.':err.message}
+};
+function loop(now){if(!running)return;const dt=now-last;last=now;draw(dt);requestAnimationFrame(loop)}
+
+function draw(dt){
+ const dpr=devicePixelRatio||1,sw=innerWidth,sh=innerHeight;
+ if(ov.width!==Math.round(sw*dpr)){ov.width=Math.round(sw*dpr);ov.height=Math.round(sh*dpr)}
+ oc.setTransform(dpr,0,0,dpr,0,0);oc.clearRect(0,0,sw,sh);
+ const B=basis(R),vw=V.videoWidth||1080,vh=V.videoHeight||1920,sc=Math.max(sw/vw,sh/vh),fs=(Math.max(vw,vh)/2)/Math.tan(fov*D/2)*sc,cx=sw/2,cy=sh/2;
+ const proj=d=>{const x=dot(d,B.r),y=dot(d,B.u),z=dot(d,B.f);return{x,y,z,sx:cx+fs*x/z,sy:cy-fs*y/z}};
+ shots.forEach(s=>{const p=proj(s.dir);if(p.z>.1){oc.beginPath();oc.arc(p.sx,p.sy,8,0,7);oc.fillStyle='#7cc79a88';oc.fill()}});
+ const t=T[ti];if(!t)return;
+ const td=tdir(t),p=proj(td),ang=Math.acos(Math.min(1,dot(B.f,td)))/D,cp=Math.asin(B.f[2])/D,
+  lvl=Math.abs(cp)<70,roll=lvl?Math.asin(Math.max(-1,Math.min(1,B.r[2])))/D:0,rollOk=Math.abs(roll)<6,aimed=ang<AIM,nowT=performance.now(),wait=Math.max(0,gapUntil-nowT),ok=aimed&&rollOk&&wait<=0;
+ if(p.z>.1&&p.sx>20&&p.sx<sw-20&&p.sy>20&&p.sy<sh-20){
+  oc.beginPath();oc.arc(p.sx,p.sy,16+3*Math.sin(performance.now()/180),0,7);oc.fillStyle=aimed?'#7cc79add':'#ffc94dcc';oc.fill();oc.lineWidth=3;oc.strokeStyle='#fff';oc.stroke();
+ }else{let dx=p.x,dy=-p.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const r=Math.min(sw,sh)*.38;
+  oc.save();oc.translate(cx+dx*r,cy+dy*r);oc.rotate(Math.atan2(dy,dx));oc.fillStyle='#ffc94d';oc.beginPath();oc.moveTo(22,0);oc.lineTo(-12,-16);oc.lineTo(-12,16);oc.fill();oc.restore()}
+ hold=GAPMS-wait;
+ oc.lineWidth=4;oc.strokeStyle='#fff';oc.beginPath();oc.arc(cx,cy,26,0,7);oc.stroke();
+ oc.strokeStyle='#7cc79a';oc.beginPath();oc.arc(cx,cy,26,-Math.PI/2,-Math.PI/2+Math.min(1,hold/GAPMS)*2*Math.PI);oc.stroke();
+ if(lvl){oc.save();oc.translate(cx,cy);oc.rotate(roll*D);oc.strokeStyle=rollOk?'#7cc79a':'#ff6b5a';oc.lineWidth=3;oc.beginPath();oc.moveTo(-100,0);oc.lineTo(-45,0);oc.moveTo(45,0);oc.lineTo(100,0);oc.stroke();oc.restore()}
+ const ca=wrap(Math.atan2(B.f[0],B.f[1])/D-az0/D),dA=wrap(t.az-ca),dP=t.p-cp,pole=Math.abs(t.p)===90;
+ $('#hint').textContent=!rollOk?'Keep the phone level':aimed?(wait<=0?'Capturing…':'Next photo in '+Math.ceil(wait/1000)+'s'):(!pole&&Math.abs(dA)>Math.abs(dP)?(dA>0?'Turn right':'Turn left'):(dP>0?'Tilt up':'Tilt down'));
+ $('#cnt').textContent=`${shots.length} / ${T.length}`;
+ drawMap(ca,cp);
+ if(ok)capture(t);
+}
+function drawMap(ca,cp){const W=120,H=60,xy=(a,p)=>[((wrap(a)+180)/360)*W,(.5-p/180)*H];mc.clearRect(0,0,W,H);mc.strokeStyle='#fff4';mc.strokeRect(.5,.5,W-1,H-1);
+ T.forEach((q,i)=>{const[x,y]=xy(q.az,q.p);mc.beginPath();mc.arc(x,y,i===ti?4:2.5,0,7);if(i<ti){mc.fillStyle='#7cc79a';mc.fill()}else{mc.strokeStyle=i===ti?'#ffc94d':'#fff9';mc.lineWidth=1.5;mc.stroke()}});
+ const[x,y]=xy(ca,cp);mc.fillStyle='#fff';mc.fillRect(x-1.5,y-1.5,3,3)}
+
+function capture(t){
+ if(busy)return;if(Math.acos(Math.min(1,dot(basis(R).f,tdir(t))))/D>AIM*1.5){return}busy=true;gapUntil=performance.now()+GAPMS;
+ const vw=V.videoWidth,vh=V.videoHeight,c=document.createElement('canvas');c.width=vw;c.height=vh;c.getContext('2d').drawImage(V,0,0);
+ const k=Math.min(1,1280/Math.max(vw,vh)),s=document.createElement('canvas');s.width=Math.round(vw*k);s.height=Math.round(vh*k);
+ const sx=s.getContext('2d',{willReadFrequently:true});sx.drawImage(c,0,0,s.width,s.height);
+ shots.push({dir:tdir(t),az:t.az,p:t.p,s:t.s,B:basis(R),img:sx.getImageData(0,0,s.width,s.height),blob:new Promise(r=>c.toBlob(r,'image/jpeg',.98)),n:shots.length+1});
+ ti++;if(shots.length===1)lockCam();navigator.vibrate&&navigator.vibrate(150);
+ const f=$('#flash');f.style.transition='none';f.style.opacity=.8;requestAnimationFrame(()=>{f.style.transition='opacity .25s';f.style.opacity=0});
+ setTimeout(()=>{busy=false},400);
+ if(ti>=T.length)finish();else{if(T[ti].s!==t.s)banner(SEC[T[ti].s].m);updSecs()}
+}
+$('#shoot').onclick=()=>{const t=T[ti];if(!t||!R)return;if(Math.acos(Math.min(1,dot(basis(R).f,tdir(t))))/D<AIM)capture(t);else $('#hint').textContent='Centre the dot in the ring'};
+$('#fin').onclick=()=>{if(shots.length<6){$('#hint').textContent='Take a few more shots first';return}finish()};
+
+// ---- stitching: sharp "best frame wins" blend (weight^6) ----
+
+// ---- auto-calibration: feature matching + bundle adjustment + exposure ----
+// ---- auto-calibration: true field of view, per-photo orientation fix, exposure match ----
+const PW=1024,PH=512;
+function blur(a,w,h,r){const t=new Float32Array(a.length),o=new Float32Array(a.length),n=2*r+1,col=new Float64Array(w);
+ for(let y=0;y<h;y++){const q=y*w;let s=0;for(let x=-r;x<=r;x++)s+=a[q+(x<0?0:x>=w?w-1:x)];for(let x=0;x<w;x++){t[q+x]=s/n;const xa=x+r+1,xs=x-r;s+=a[q+(xa>=w?w-1:xa)]-a[q+(xs<0?0:xs)]}}
+ for(let y=-r;y<=r;y++){const q=(y<0?0:y>=h?h-1:y)*w;for(let x=0;x<w;x++)col[x]+=t[q+x]}
+ for(let y=0;y<h;y++){const q=y*w,qa=(y+r+1>=h?h-1:y+r+1)*w,qs=(y-r<0?0:y-r)*w;for(let x=0;x<w;x++){o[q+x]=col[x]/n;col[x]+=t[qa+x]-t[qs+x]}}return o}
+function rv(v,w){const th=Math.hypot(w[0],w[1],w[2]);if(th<1e-9)return v;const k=[w[0]/th,w[1]/th,w[2]/th],c=Math.cos(th),s=Math.sin(th),d=dot(k,v)*(1-c),
+ x=[k[1]*v[2]-k[2]*v[1],k[2]*v[0]-k[0]*v[2],k[0]*v[1]-k[1]*v[0]];return[v[0]*c+x[0]*s+k[0]*d,v[1]*c+x[1]*s+k[1]*d,v[2]*c+x[2]*s+k[2]*d]}
+const rotB=(B,w)=>({r:rv(B.r,w),u:rv(B.u,w),f:rv(B.f,w)});
+function prep(){const P={vx:new Float32Array(PW*PH),vy:new Float32Array(PW*PH),vz:new Float32Array(PW*PH)};
+ for(let y=0;y<PH;y++){const lat=(.5-(y+.5)/PH)*Math.PI,c=Math.cos(lat),z=Math.sin(lat);for(let x=0;x<PW;x++){const a=az0+((x+.5)/PW-.5)*2*Math.PI,i=y*PW+x;P.vx[i]=c*Math.sin(a);P.vy[i]=c*Math.cos(a);P.vz[i]=z}}
+ P.G=shots.map(s=>{const w0=s.img.width,h0=s.img.height,w=w0>>2,h=h0>>2,g=new Float32Array(w*h),d=s.img.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let a=0;for(let j=0;j<4;j++)for(let i=0;i<4;i++){const q=((y*4+j)*w0+x*4+i)*4;a+=d[q]*.3+d[q+1]*.59+d[q+2]*.11}g[y*w+x]=a/16}
+  const b=blur(g,w,h,3);return{w,h,g,hp:g.map((v,i)=>v-b[i])}});
+ P.fp=f=>(Math.max(P.G[0].w,P.G[0].h)/2)/Math.tan(f*D/2);
+ P.idx=shots.map((s,k)=>{const g=P.G[k],B=s.B,fp=P.fp(84),L=[];for(let p=0;p<PW*PH;p++){const x=P.vx[p],y=P.vy[p],z=P.vz[p],d=x*B.f[0]+y*B.f[1]+z*B.f[2];if(d<.3)continue;
+  const px=g.w/2+(x*B.r[0]+y*B.r[1]+z*B.r[2])/d*fp,py=g.h/2-(x*B.u[0]+y*B.u[1]+z*B.u[2])/d*fp;if(px>=0&&py>=0&&px<g.w&&py<g.h)L.push(p)}return Int32Array.from(L)});
+ return P}
+function samp(P,k,B,fp,arr,ov,ow){const I=P.idx[k],g=P.G[k],n=I.length;
+ for(let t=0;t<n;t++){const p=I[t],x=P.vx[p],y=P.vy[p],z=P.vz[p],d=x*B.f[0]+y*B.f[1]+z*B.f[2];ow[t]=0;if(d<.3)continue;
+  const px=g.w/2+(x*B.r[0]+y*B.r[1]+z*B.r[2])/d*fp-.5,py=g.h/2-(x*B.u[0]+y*B.u[1]+z*B.u[2])/d*fp-.5;
+  if(px<0||py<0||px>=g.w-1||py>=g.h-1)continue;
+  const i=px|0,j=py|0,fx=px-i,fy=py-j,o=j*g.w+i,nx=(px+.5)/g.w*2-1,ny=(py+.5)/g.h*2-1,w=(1-nx*nx)*(1-ny*ny);
+  ov[t]=arr[o]*(1-fx)*(1-fy)+arr[o+1]*fx*(1-fy)+arr[o+g.w]*(1-fx)*fy+arr[o+g.w+1]*fx*fy;ow[t]=w*w}}
+function accum(P,Bs,fov,key,gn){const L=PW*PH,A={A0:new Float32Array(L),A1:new Float32Array(L),A2:new Float32Array(L),C:new Uint8Array(L)},fp=P.fp(fov);
+ shots.forEach((s,k)=>{const I=P.idx[k],n=I.length,ov=new Float32Array(n),ow=new Float32Array(n),gk=gn?gn[k]:1;samp(P,k,Bs[k],fp,P.G[k][key],ov,ow);
+  for(let t=0;t<n;t++){const w=ow[t];if(w>0){const p=I[t],v=ov[t]*gk;A.A0[p]+=w;A.A1[p]+=w*v;A.A2[p]+=w*v*v;if(w>.02)A.C[p]++}}});return A}
+async function calibrate(){
+ const r=await alignFeatures();
+ const st=$('#pst'),P=prep(),N=shots.length,Bs=shots.map(s=>s.B2||s.B);
+ st.textContent='Matching exposure between photos…';
+ const G=shots.map(()=>1),fp=P.fp(fov);
+ for(let it=0;it<4;it++){const A=accum(P,Bs,fov,'g',G),R=G.map((g,k)=>{const I=P.idx[k],n=I.length,ov=new Float32Array(n),ow=new Float32Array(n);samp(P,k,Bs[k],fp,P.G[k].g,ov,ow);let a=0,b=0;
+   for(let t=0;t<n;t++){const p=I[t],w=ow[t],o=A.A0[p]-w;if(w>.05&&o>.05){a+=w*(A.A1[p]-w*ov[t]*g)/o;b+=w*ov[t]*g}}return b>0?a/b:1});
+  R.forEach((r,k)=>G[k]=Math.min(1.6,Math.max(.6,G[k]*r)));const m=G.reduce((a,b)=>a+b)/N;G.forEach((g,k)=>G[k]=g/m)}
+ shots.forEach((s,k)=>s.gain=G[k]);
+ $('#fvs').value=Math.round(fov);$('#fvv').textContent=fov.toFixed(1)+'°'}
+
+// ---- feature-based alignment: corners + descriptors, guided matching, robust bundle adjustment ----
+const PAT=(()=>{let s=12345;const r=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff*28-14,p=[];for(let i=0;i<256;i++)p.push([r(),r(),r(),r()]);return p})();
+const pc=x=>{x-=(x>>>1)&0x55555555;x=(x&0x33333333)+((x>>>2)&0x33333333);return(((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24};
+function features(img){const w=img.width,h=img.height,n=w*h,d=img.data,g=new Float32Array(n);
+ for(let i=0;i<n;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
+ const g1=blur(g,w,h,1),g2=blur(g,w,h,2),Ixx=new Float32Array(n),Iyy=new Float32Array(n),Ixy=new Float32Array(n);
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,ix=g1[i+1]-g1[i-1],iy=g1[i+w]-g1[i-w];Ixx[i]=ix*ix;Iyy[i]=iy*iy;Ixy[i]=ix*iy}
+ const a=blur(Ixx,w,h,2),b=blur(Iyy,w,h,2),c=blur(Ixy,w,h,2),R=new Float32Array(n);
+ for(let i=0;i<n;i++)R[i]=a[i]*b[i]-c[i]*c[i]-.04*(a[i]+b[i])**2;
+ const cell=40,cw=Math.ceil(w/cell),best=new Map(),M=22;
+ for(let y=M;y<h-M;y++)for(let x=M;x<w-M;x++){const i=y*w+x,v=R[i];if(v<=0)continue;
+  if(v<R[i-1]||v<R[i+1]||v<R[i-w]||v<R[i+w]||v<R[i-w-1]||v<R[i-w+1]||v<R[i+w-1]||v<R[i+w+1])continue;
+  const k=((y/cell)|0)*cw+((x/cell)|0),L=best.get(k)||[];L.push([v,x,y]);if(L.length>3){L.sort((p,q)=>q[0]-p[0]);L.pop()}best.set(k,L)}
+ const kp=[];best.forEach(L=>L.forEach(q=>kp.push(q)));kp.sort((p,q)=>q[0]-p[0]);kp.length=Math.min(kp.length,2200);
+ const X=new Float32Array(kp.length),Y=new Float32Array(kp.length),De=new Uint32Array(kp.length*8);
+ kp.forEach(([v,x,y],k)=>{let m10=0,m01=0;for(let dy=-12;dy<=12;dy++)for(let dx=-12;dx<=12;dx++)if(dx*dx+dy*dy<=144){const q=g1[(y+dy)*w+x+dx];m10+=dx*q;m01+=dy*q}
+  const t=Math.atan2(m01,m10),ct=Math.cos(t),st=Math.sin(t);X[k]=x;Y[k]=y;
+  for(let i=0;i<256;i++){const p=PAT[i],x1=Math.round(x+ct*p[0]-st*p[1]),y1=Math.round(y+st*p[0]+ct*p[1]),x2=Math.round(x+ct*p[2]-st*p[3]),y2=Math.round(y+st*p[2]+ct*p[3]);
+   if(g2[y1*w+x1]<g2[y2*w+x2])De[k*8+(i>>5)]|=1<<(i&31)}});
+ return{X,Y,De,n:kp.length,w,h}}
+function rays(F,B,fp){const r=new Float32Array(F.n*3);for(let k=0;k<F.n;k++){const a=(F.X[k]-F.w/2)/fp,b=-(F.Y[k]-F.h/2)/fp;let x=a*B.r[0]+b*B.u[0]+B.f[0],y=a*B.r[1]+b*B.u[1]+B.f[1],z=a*B.r[2]+b*B.u[2]+B.f[2];const l=Math.hypot(x,y,z);r[k*3]=x/l;r[k*3+1]=y/l;r[k*3+2]=z/l}return r}
+function matchPair(Fa,Ra,Fb,Rb,cosT){const na=Fa.n,nb=Fb.n,bA=new Int32Array(na).fill(-1),dA=new Int32Array(na).fill(999),d2A=new Int32Array(na).fill(999),bB=new Int32Array(nb).fill(-1),dB=new Int32Array(nb).fill(999);
+ for(let a=0;a<na;a++){const x=Ra[a*3],y=Ra[a*3+1],z=Ra[a*3+2];
+  for(let b=0;b<nb;b++){if(x*Rb[b*3]+y*Rb[b*3+1]+z*Rb[b*3+2]<cosT)continue;let d=0;for(let q=0;q<8;q++)d+=pc(Fa.De[a*8+q]^Fb.De[b*8+q]);
+   if(d<dA[a]){d2A[a]=dA[a];dA[a]=d;bA[a]=b}else if(d<d2A[a])d2A[a]=d;if(d<dB[b]){dB[b]=d;bB[b]=a}}}
+ const m=[];for(let a=0;a<na;a++){const b=bA[a];if(b>=0&&dA[a]<70&&dA[a]<.8*d2A[a]&&bB[b]===a)m.push([a,b,dA[a]])}
+ m.sort((p,q)=>p[2]-q[2]);return m.slice(0,450)}
+function chol(H,g,n){const L=new Float64Array(n*n);for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=H[i*n+j];for(let k=0;k<j;k++)s-=L[i*n+k]*L[j*n+k];if(i===j){if(s<=1e-12)return null;L[i*n+i]=Math.sqrt(s)}else L[i*n+j]=s/L[j*n+j]}
+ const y=new Float64Array(n),x=new Float64Array(n);for(let i=0;i<n;i++){let s=g[i];for(let k=0;k<i;k++)s-=L[i*n+k]*y[k];y[i]=s/L[i*n+i]}
+ for(let i=n-1;i>=0;i--){let s=y[i];for(let k=i+1;k<n;k++)s-=L[k*n+i]*x[k];x[i]=s/L[i*n+i]}return x}
+function bundle(F,Bs,M,lnf,c){
+ const N=Bs.length,n=3*N+1,F0=lnf,cr=w=>[[0,-w[2],w[1]],[w[2],0,-w[0]],[-w[1],w[0],0]];let mu=1e-3;
+ const pt=(Fk,k,B,fp)=>{const a=(Fk.X[k]-Fk.w/2)/fp,b=-(Fk.Y[k]-Fk.h/2)/fp,q=[a*B.r[0]+b*B.u[0]+B.f[0],a*B.r[1]+b*B.u[1]+B.f[1],a*B.r[2]+b*B.u[2]+B.f[2]],l=Math.hypot(q[0],q[1],q[2]);return{w:[q[0]/l,q[1]/l,q[2]/l],l,a,b}};
+ const df=(p,B)=>{const dq=[-(p.a*B.r[0]+p.b*B.u[0]),-(p.a*B.r[1]+p.b*B.u[1]),-(p.a*B.r[2]+p.b*B.u[2])],pr=dq[0]*p.w[0]+dq[1]*p.w[1]+dq[2]*p.w[2];return[(dq[0]-pr*p.w[0])/p.l,(dq[1]-pr*p.w[1])/p.l,(dq[2]-pr*p.w[2])/p.l]};
+ const run=(Bv,lf,jac)=>{const fp=Math.exp(lf),H=jac?new Float64Array(n*n):null,g=jac?new Float64Array(n):null;let cs=0;
+  for(const m of M){const Bi=Bv[m.i],Bj=Bv[m.j],pi=pt(F[m.i],m.a,Bi,fp),pj=pt(F[m.j],m.b,Bj,fp),r=[pi.w[0]-pj.w[0],pi.w[1]-pj.w[1],pi.w[2]-pj.w[2]],s=Math.hypot(r[0],r[1],r[2]);
+   if(s>4*c)continue;const om=s<c?1:c/s;cs+=om*s*s;if(!jac)continue;
+   const Ji=cr(pi.w).map(q=>q.map(v=>-v)),Jj=cr(pj.w),fi=df(pi,Bi),fj=df(pj,Bj),P=[];
+   for(const[o,J]of[[3*m.i,Ji],[3*m.j,Jj]])for(let p=0;p<3;p++)P.push([o+p,[J[0][p],J[1][p],J[2][p]]]);
+   P.push([n-1,[fi[0]-fj[0],fi[1]-fj[1],fi[2]-fj[2]]]);
+   for(const[a,ca]of P){g[a]+=om*(ca[0]*r[0]+ca[1]*r[1]+ca[2]*r[2]);for(const[b,cb]of P)H[a*n+b]+=om*(ca[0]*cb[0]+ca[1]*cb[1]+ca[2]*cb[2])}}
+  return{cs,H,g}};
+ let cur=run(Bs,lnf,false).cs;
+ for(let it=0;it<30;it++){const E=run(Bs,lnf,true);for(let i=0;i<n-1;i++)E.H[i*n+i]+=5;E.H[n*n-1]+=1e-3;let ok=false;
+  for(let tr=0;tr<8&&!ok;tr++){const Hd=Float64Array.from(E.H);for(let i=0;i<n;i++)Hd[i*n+i]*=1+mu;const x=chol(Hd,E.g.map(v=>-v),n);if(!x){mu*=10;continue}
+   const nb=Bs.map((B,k)=>rotB(B,[x[3*k],x[3*k+1],x[3*k+2]])),nl=Math.min(F0+.35,Math.max(F0-.35,lnf+x[n-1])),nc=run(nb,nl,false).cs;
+   if(nc<cur-1e-12){for(let k=0;k<N;k++)Bs[k]=nb[k];lnf=nl;cur=nc;mu=Math.max(1e-7,mu/3);ok=true}else mu*=10}
+  if(!ok)break}
+ return lnf}
+async function alignFeatures(){
+ const st=$('#pst'),N=shots.length,W=shots[0].img.width,H=shots[0].img.height,fp0=(Math.max(W,H)/2)/Math.tan(fov*D/2),B0=shots.map(s=>s.B),F=[];
+ for(let k=0;k<N;k++){st.textContent=`Finding details in photo ${k+1} of ${N}…`;F.push(features(shots[k].img));await sleep()}
+ const R0=F.map((f,k)=>rays(f,B0[k],fp0)),M=[],cT=Math.cos(14*D),cP=Math.cos((N>60?42:62)*D);
+ st.textContent='Matching overlapping photos…';
+ for(let i=0;i<N;i++){for(let j=i+1;j<N;j++)if(dot(B0[i].f,B0[j].f)>cP){const m=matchPair(F[i],R0[i],F[j],R0[j],cT);if(m.length>=12)for(const[a,b]of m)M.push({i,j,a,b})}await sleep()}
+ st.textContent='Solving true camera angle and photo positions…';await sleep();
+ const Bs=B0.slice();let lnf=Math.log(fp0);
+ for(const c of [.06,.03,.015,.008,.004,.002,.001]){lnf=bundle(F,Bs,M,lnf,c);await sleep()}
+ const nf=2*Math.atan((Math.max(W,H)/2)/Math.exp(lnf))/D;
+ if(M.length>150&&nf>52&&nf<92){fov=nf;shots.forEach((s,k)=>s.B2=Bs[k])}
+ return{matches:M.length,fov:nf}}
+
+async function stitch(W,S,fv,tok){
+ // Streams photos one at a time (memory no longer grows with photo count) so full-resolution sources can be used.
+ const H=W/2,SQ=4,Wq=Math.floor(W/SQ),Hq=Math.floor(H/SQ),img=new ImageData(W,H),o=img.data,BW=new Float32Array(W*H),QA=new Float32Array(Wq*Hq*3),QW=new Float32Array(Wq*Hq);
+ const tab=w=>{const s=new Float32Array(w),c=new Float32Array(w);for(let x=0;x<w;x++){const a=az0+((x+.5)/w-.5)*2*Math.PI;s[x]=Math.sin(a);c[x]=Math.cos(a)}return[s,c]};
+ const[sl,cl]=tab(W),[sq,cq]=tab(Wq);
+ const bound=(q,Wd,Hd)=>{const{r,u,f,fp,w,h}=q,ac=Math.atan2(f[0],f[1]),pts=[];let lmin=9,lmax=-9,dmin=9,dmax=-9,full=false;
+  for(let t=0;t<=16;t++){const s=t/16;pts.push([s*w,0],[s*w,h],[0,s*h],[w,s*h])}
+  for(const[px,py]of pts){const a=(px-w/2)/fp,b=-(py-h/2)/fp,x=a*r[0]+b*u[0]+f[0],y=a*r[1]+b*u[1]+f[1],z=a*r[2]+b*u[2]+f[2],lat=Math.asin(z/Math.hypot(x,y,z));
+   let da=Math.atan2(x,y)-ac;da-=2*Math.PI*Math.round(da/(2*Math.PI));lmin=Math.min(lmin,lat);lmax=Math.max(lmax,lat);dmin=Math.min(dmin,da);dmax=Math.max(dmax,da)}
+  for(const sg of[1,-1]){const d=sg*f[2];if(d>.3){const px=w/2+sg*r[2]/d*fp,py=h/2-sg*u[2]/d*fp;if(px>=0&&py>=0&&px<w&&py<h){full=true;if(sg>0)lmax=Math.PI/2;else lmin=-Math.PI/2}}}
+  const y0=Math.max(0,Math.floor((.5-lmax/Math.PI)*Hd)-2),y1=Math.min(Hd-1,Math.ceil((.5-lmin/Math.PI)*Hd)+2);
+  if(full||dmax-dmin>3)return{y0,y1,x0:0,n:Wd};
+  return{y0,y1,x0:Math.floor((((ac-az0)/(2*Math.PI)+.5)+dmin/(2*Math.PI))*Wd)-2,n:Math.min(Wd,Math.ceil((dmax-dmin)/(2*Math.PI)*Wd)+5)}};
+ const boxdown=(q,s)=>{if(s<2)return q;const w=Math.floor(q.w/s),h=Math.floor(q.h/s),d=new Uint8ClampedArray(w*h*4),n=s*s;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let a=0,b=0,c=0;for(let j=0;j<s;j++){let i=((y*s+j)*q.w+x*s)*4;for(let k=0;k<s;k++,i+=4){a+=q.d[i];b+=q.d[i+1];c+=q.d[i+2]}}const i=(y*w+x)*4;d[i]=a/n;d[i+1]=b/n;d[i+2]=c/n;d[i+3]=255}
+  return{...q,d,w,h,fp:q.fp/s}};
+ const N=S.n;
+ for(let k=0;k<N;k++){
+  if(tok!==stTok)return null;
+  const q=await S.get(k);q.fp=(Math.max(q.w,q.h)/2)/Math.tan(fv*D/2);
+  // sharp layer: each output pixel keeps the photo where it is best centred
+  let bd=bound(q,W,H);
+  for(let y=bd.y0;y<=bd.y1;y++){const lat=(.5-(y+.5)/H)*Math.PI,cL=Math.cos(lat),vz=Math.sin(lat);
+   for(let xi=0;xi<bd.n;xi++){const x=((bd.x0+xi)%W+W)%W,vx=cL*sl[x],vy=cL*cl[x],d=vx*q.f[0]+vy*q.f[1]+vz*q.f[2];if(d<.3)continue;
+    const px=q.w/2+(vx*q.r[0]+vy*q.r[1]+vz*q.r[2])/d*q.fp,py=q.h/2-(vx*q.u[0]+vy*q.u[1]+vz*q.u[2])/d*q.fp;if(px<1||py<1||px>=q.w-2||py>=q.h-2)continue;
+    const nx=px/q.w*2-1,ny=py/q.h*2-1,w0=(1-nx*nx)*(1-ny*ny),bi=y*W+x,wf=Math.exp(160*(w0-1));
+    const ix=px|0,iy=py|0,fx=px-ix,fy=py-iy,i0=(iy*q.w+ix)*4,i1=i0+q.w*4,dd=q.d,a=(1-fx)*(1-fy),b=fx*(1-fy),c=(1-fx)*fy,e=fx*fy;
+    const g=q.gn,j=bi*4,tw=BW[bi]+wf,al=wf/tw;BW[bi]=tw;
+    const v0=(dd[i0]*a+dd[i0+4]*b+dd[i1]*c+dd[i1+4]*e)*g,v1=(dd[i0+1]*a+dd[i0+5]*b+dd[i1+1]*c+dd[i1+5]*e)*g,v2=(dd[i0+2]*a+dd[i0+6]*b+dd[i1+2]*c+dd[i1+6]*e)*g;
+    if(o[j+3]){o[j]+=(v0-o[j])*al;o[j+1]+=(v1-o[j+1])*al;o[j+2]+=(v2-o[j+2])*al}else{o[j]=v0;o[j+1]=v1;o[j+2]=v2;o[j+3]=255}}}
+  // smooth layer at 1/4 resolution from a pre-filtered copy of the photo (no aliasing)
+  const p=boxdown(q,Math.max(1,Math.floor(q.fp*Math.PI/180/(Wq/360))));bd=bound(p,Wq,Hq);
+  for(let y=bd.y0;y<=bd.y1;y++){const lat=(.5-(y+.5)/Hq)*Math.PI,cL=Math.cos(lat),vz=Math.sin(lat);
+   for(let xi=0;xi<bd.n;xi++){const x=((bd.x0+xi)%Wq+Wq)%Wq,vx=cL*sq[x],vy=cL*cq[x],d=vx*p.f[0]+vy*p.f[1]+vz*p.f[2];if(d<.3)continue;
+    const px=p.w/2+(vx*p.r[0]+vy*p.r[1]+vz*p.r[2])/d*p.fp,py=p.h/2-(vx*p.u[0]+vy*p.u[1]+vz*p.u[2])/d*p.fp;if(px<1||py<1||px>=p.w-2||py>=p.h-2)continue;
+    const nx=px/p.w*2-1,ny=py/p.h*2-1;let w0=Math.exp(80*((1-nx*nx)*(1-ny*ny)-1));
+    const ix=px|0,iy=py|0,fx=px-ix,fy=py-iy,i0=(iy*p.w+ix)*4,i1=i0+p.w*4,dd=p.d,a=(1-fx)*(1-fy),b=fx*(1-fy),c=(1-fx)*fy,e=fx*fy;
+    const g=p.gn*w0,m=y*Wq+x;
+    QA[m*3]+=(dd[i0]*a+dd[i0+4]*b+dd[i1]*c+dd[i1+4]*e)*g;QA[m*3+1]+=(dd[i0+1]*a+dd[i0+5]*b+dd[i1+1]*c+dd[i1+5]*e)*g;QA[m*3+2]+=(dd[i0+2]*a+dd[i0+6]*b+dd[i1+2]*c+dd[i1+6]*e)*g;QW[m]+=w0}}
+  $('#prog').value=(k+1)/N*.9;await sleep()}
+ const Q=new Float32Array(Wq*Hq*3),QV=new Uint8Array(Wq*Hq);
+ for(let m=0;m<Wq*Hq;m++)if(QW[m]>0){Q[m*3]=QA[m*3]/QW[m];Q[m*3+1]=QA[m*3+1]/QW[m];Q[m*3+2]=QA[m*3+2]/QW[m];QV[m]=1}
+ for(let it=0;it<60;it++){let left=0;const set=[];
+  for(let y=0;y<Hq;y++)for(let x=0;x<Wq;x++){const i=y*Wq+x;if(QV[i])continue;let r=0,g=0,b=0,c=0;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy;if(yy<0||yy>=Hq)continue;const j=yy*Wq+((x+dx+Wq)%Wq);if(QV[j]){r+=Q[j*3];g+=Q[j*3+1];b+=Q[j*3+2];c++}}
+   if(c)set.push([i,r/c,g/c,b/c]);else left++}
+  set.forEach(([i,r,g,b])=>{Q[i*3]=r;Q[i*3+1]=g;Q[i*3+2]=b;QV[i]=1});if(!left)break}
+ const up=(A,x,y,c)=>{const u=(x+.5)/SQ-.5,v=(y+.5)/SQ-.5,x0=Math.floor(u),y0=Math.floor(v),fx=u-x0,fy=v-y0,xa=(x0+Wq)%Wq,xb=(x0+1+Wq)%Wq,ya=Math.min(Hq-1,Math.max(0,y0)),yb=Math.min(Hq-1,Math.max(0,y0+1));
+  return(A[(ya*Wq+xa)*3+c]*(1-fx)+A[(ya*Wq+xb)*3+c]*fx)*(1-fy)+(A[(yb*Wq+xa)*3+c]*(1-fx)+A[(yb*Wq+xb)*3+c]*fx)*fy};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=(y*W+x)*4;if(!o[j+3]){o[j]=up(Q,x,y,0);o[j+1]=up(Q,x,y,1);o[j+2]=up(Q,x,y,2);o[j+3]=255}}
+ const HQ=new Float32Array(Wq*Hq*3);
+ for(let y=0;y<Hq;y++)for(let x=0;x<Wq;x++){let r=0,g=0,b=0;for(let dy=0;dy<SQ;dy++)for(let dx=0;dx<SQ;dx++){const i=((y*SQ+dy)*W+x*SQ+dx)*4;r+=o[i];g+=o[i+1];b+=o[i+2]}const j=(y*Wq+x)*3;HQ[j]=r/16;HQ[j+1]=g/16;HQ[j+2]=b/16}
+ for(let y=0;y<H;y++){for(let x=0;x<W;x++){const i=(y*W+x)*4;for(let c=0;c<3;c++)o[i+c]=up(Q,x,y,c)+o[i+c]-up(HQ,x,y,c)}if(y%64===0){if(tok!==stTok)return null;await sleep()}}
+ return img}
+
+function enhance(img){const d=img.data,h=new Uint32Array(256);let n=0;
+ for(let i=0;i<d.length;i+=64){h[(d[i]*.3+d[i+1]*.59+d[i+2]*.11)|0]++;n++}
+ let lo=0,hi=255,c=0;for(let i=0;i<256;i++){c+=h[i];if(c>=n*.005){lo=i;break}}c=0;for(let i=0;i<256;i++){c+=h[i];if(c>=n*.997){hi=i;break}}
+ if(hi-lo<40){lo=0;hi=255}
+ const L=new Uint8Array(256);for(let v=0;v<256;v++){let t=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));const s=t*t*(3-2*t);L[v]=(t*.65+s*.35)*255}
+ for(let i=0;i<d.length;i+=4){d[i]=L[d[i]];d[i+1]=L[d[i+1]];d[i+2]=L[d[i+2]]}}
+function sharpen(img,W,H,a){const s=img.data,c=new Uint8ClampedArray(s),r=W*4;
+ for(let y=1;y<H-1;y++)for(let x=1,i=y*r+4;x<W-1;x++,i+=4)for(let k=0;k<3;k++){const j=i+k;s[j]=c[j]*(1+4*a)-a*(c[j-4]+c[j+4]+c[j-r]+c[j+r])}}
+
+// ---- result page ----
+async function finish(){
+ if(!running)return;running=false;removeEventListener('deviceorientation',onOri);stream&&stream.getTracks().forEach(t=>t.stop());
+ $('#cap').classList.add('hide');$('#res').classList.remove('hide');$('#fvs').value=fov;$('#fvv').textContent=fov+'°';initView();try{if(shots.length>=6)await calibrate()}catch(e){console.error(e)}preview()}
+async function preview(){const tok=++stTok;$('#pst').textContent='Aligning…';
+ const F=shots.map(s=>({r:(s.B2||s.B).r,u:(s.B2||s.B).u,f:(s.B2||s.B).f,gn:s.gain||1,lo:s.p===-90,d:s.img.data,w:s.img.width,h:s.img.height})),img=await stitch(2048,{n:F.length,get:async i=>F[i]},fov,tok);
+ if(!img)return;enhance(img);pd=img.data;pdW=2048;pdH=1024;render();$('#pst').textContent=''}
+let dbt;$('#fvs').oninput=e=>{fov=+e.target.value;$('#fvv').textContent=fov+'°';clearTimeout(dbt);dbt=setTimeout(preview,300)};
+
+let yaw=0,pit=0,zm=80,pdW=2048,pdH=1024;
+function render(){if(!pd)return;const pc=$('#pv').getContext('2d'),vw=960,vh=640,im=pc.createImageData(vw,vh),d=im.data,f=(vh/2)/Math.tan(zm*D/2),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),W=pdW,Hh=pdH;
+ for(let y=0;y<vh;y++)for(let x=0;x<vw;x++){const a=x-vw/2,b=vh/2-y,y2=b*cp+f*sp,z2=f*cp-b*sp,e=a*cy+z2*sy,n=z2*cy-a*sy,
+  u=(Math.atan2(e,n)/(2*Math.PI)+.5)*W-.5,v=Math.min(Hh-1.001,Math.max(0,(.5-Math.atan2(y2,Math.hypot(e,n))/Math.PI)*Hh-.5)),
+  u0=Math.floor(u),fx=u-u0,v0=v|0,fy=v-v0,ua=((u0%W)+W)%W,ub=(ua+1)%W,j00=(v0*W+ua)*4,j01=(v0*W+ub)*4,j10=j00+W*4,j11=j01+W*4,i=(y*vw+x)*4;
+  for(let c=0;c<3;c++)d[i+c]=(pd[j00+c]*(1-fx)+pd[j01+c]*fx)*(1-fy)+(pd[j10+c]*(1-fx)+pd[j11+c]*fx)*fy;d[i+3]=255}
+ pc.putImageData(im,0,0)}
+function initView(){const pv=$('#pv'),P=new Map();let px=0,py=0,pd0=0,z0=80,pend=false;const rq=()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;render()})}},cz=z=>Math.min(100,Math.max(10,z));
+ pv.onpointerdown=e=>{pv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);px=e.clientX;py=e.clientY;if(P.size===2){const[a,b]=[...P.values()];pd0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=zm}};
+ pv.onpointerup=pv.onpointercancel=e=>{P.delete(e.pointerId);const v=[...P.values()][0];if(v){px=v[0];py=v[1]}};
+ pv.onpointermove=e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size===2){const[a,b]=[...P.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd0>0&&dd>0){zm=cz(z0*pd0/dd);rq()}return}
+  const k=.006*zm/80;yaw-=(e.clientX-px)*k;pit=Math.max(-1.5,Math.min(1.5,pit+(e.clientY-py)*k));px=e.clientX;py=e.clientY;rq()};
+ pv.onwheel=e=>{e.preventDefault();zm=cz(zm*Math.exp(e.deltaY*.0015));rq()};
+ pv.ondblclick=()=>{zm=zm>50?30:80;rq()}}
+
+async function pickSize(v){const L=v==='max'?[11520,8192,5760,4096]:[11520,8192,5760,4096].filter(n=>n<=+v);
+ for(const W of L){try{const c=document.createElement('canvas');c.width=W;c.height=W/2;const x=c.getContext('2d');if(!x)continue;x.fillStyle='#fff';x.fillRect(W-1,W/2-1,1,1);if(x.getImageData(W-1,W/2-1,1,1).data[0]===255&&(W<=8192||(navigator.deviceMemory||0)>=8))return W}catch(e){}}return 4096}
+$('#exp').onclick=async()=>{
+ const W=await pickSize($('#osz').value),H=W/2,st=$('#rs'),tok=++stTok;$('#exp').disabled=true;$('#prog').classList.remove('hide');['#dlw','#dlz','#dlj'].forEach(s=>$(s).classList.add('hide'));
+ try{
+  const out=document.createElement('canvas');out.width=W;out.height=H;outCv=out;liteB=null;const g=out.getContext('2d');if(!g)throw Error('too big');
+  const px=W/360*fov*2.2;let done=0;
+  const S={n:shots.length,get:async i=>{const s=shots[i];st.textContent=`Stitching photo ${++done} of ${shots.length} in full quality…`;
+   const bm=await createImageBitmap(await s.blob),k=Math.min(1,px/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
+   const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(bm,0,0,w,h);bm.close&&bm.close();
+   const d=x.getImageData(0,0,w,h).data;c.width=c.height=1;return{r:(s.B2||s.B).r,u:(s.B2||s.B).u,f:(s.B2||s.B).f,gn:s.gain||1,lo:s.p===-90,d,w,h}}};
+  st.textContent='Stitching in HD…';const img=await stitch(W,S,fov,tok);if(!img)return;
+  if($('#clr').checked){st.textContent='Removing haze and sharpening…';await sleep();enhance(img);sharpen(img,W,H,.3)}
+  g.putImageData(img,0,0);pd=img.data;pdW=W;pdH=H;render();st.textContent='Building files…';await sleep();
+  const jb=await new Promise(r=>out.toBlob(r,'image/jpeg',.98)),jpg=withXmp(await jb.arrayBuffer(),W,H);jpgB=new Blob([jpg],{type:'image/jpeg'});
+  zipB=null;jpgRaw=jpg;
+  st.textContent=`Done · ${W}×${H} · 360 photo ${(jpgB.size/1048576).toFixed(1)} MB`;
+  ['#dlw','#dlz','#dlj'].forEach(s=>$(s).classList.remove('hide'));
+ }catch(e){st.textContent='Export failed. This size may be too large for your device. Choose a smaller export size and try again.'}
+ $('#exp').disabled=false;$('#prog').classList.add('hide')};
+
+function withXmp(buf,W,H){
+ const x=`<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:GPano="http://ns.google.com/photos/1.0/panorama/"><GPano:UsePanoramaViewer>True</GPano:UsePanoramaViewer><GPano:ProjectionType>equirectangular</GPano:ProjectionType><GPano:FullPanoWidthPixels>${W}</GPano:FullPanoWidthPixels><GPano:FullPanoHeightPixels>${H}</GPano:FullPanoHeightPixels><GPano:CroppedAreaImageWidthPixels>${W}</GPano:CroppedAreaImageWidthPixels><GPano:CroppedAreaImageHeightPixels>${H}</GPano:CroppedAreaImageHeightPixels><GPano:CroppedAreaLeftPixels>0</GPano:CroppedAreaLeftPixels><GPano:CroppedAreaTopPixels>0</GPano:CroppedAreaTopPixels></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
+ const e=new TextEncoder(),h=e.encode('http://ns.adobe.com/xap/1.0/\0'),b=e.encode(x),len=2+h.length+b.length,s=new Uint8Array(buf),o=new Uint8Array(s.length+len+2);
+ o.set(s.subarray(0,2));o[2]=255;o[3]=225;o[4]=len>>8;o[5]=len&255;o.set(h,6);o.set(b,6+h.length);o.set(s.subarray(2),6+h.length+b.length);return o}
+
+async function save(name,blob,type){
+ const m=$('#rm');m.textContent='';
+ try{const d=window.claude?await window.claude.use('downloads'):null;if(d){await d.save({filename:name,data:blob});m.textContent='Saved.';return}}
+ catch(e){if(e&&e.code==='declined'){m.textContent='Download cancelled.';return}}
+ try{const f=new File([blob],name,{type});if(/iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}
+ catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+ m.textContent='Download started. Check your browser Downloads.'}
+async function liteJpg(){if(liteB)return liteB;const cv=outCv,W0=cv.width,LIM=24.2e6,over=SITE.length+1000;
+ for(const w of [...new Set([W0,8192,6144,4096,3072].map(m=>Math.min(W0,m)))]){let c=cv;if(w<W0){c=document.createElement('canvas');c.width=w;c.height=w/2;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,w,w/2)}
+  for(const q of [.95,.92,.88,.82,.76,.7,.64]){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&Math.ceil(b.size/3)*4+over<LIM){b.dim=w+'×'+w/2;return liteB=b}}}
+ return liteB=null}
+async function siteHtml(blob){const url=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(blob)});return SITE.split('__IMG__').join(url)}
+async function buildZip(){const z=new JSZip(),lb=await liteJpg()||jpgB;
+ z.file('index.html',await siteHtml(lb),{compression:'DEFLATE',compressionOptions:{level:6}});z.file('panorama_360.jpg',jpgRaw);
+ z.file('README.txt','HOW TO RUN AS A WEBSITE\n\nDouble-click index.html. It opens in your browser and works offline. Drag or swipe to look around, pinch or scroll to zoom, Reset view and Fullscreen buttons included. To put it online, upload index.html to any host (Netlify Drop, GitHub Pages, Vercel, Cloudflare Pages).\n\nindex.html is a lightweight viewer (under 25 MB) with the 360 photo inside. panorama_360.jpg is the full-quality 2:1 equirectangular image for Facebook, Google Photos or VR headsets. raw_shots holds the original photos; capture_data.json holds the calibrated camera data.');
+ const rf=z.folder('raw_shots');for(const s of shots)rf.file(`shot_${String(s.n).padStart(2,'0')}_az${Math.round(s.az)}_pitch${s.p}.jpg`,await s.blob);
+ z.file('capture_data.json',JSON.stringify({fovLongSideDeg:fov,calibrated:true,startHeadingRad:az0,shots:shots.map(s=>({n:s.n,azimuthDeg:s.az,pitchDeg:s.p,right:(s.B2||s.B).r,up:(s.B2||s.B).u,forward:(s.B2||s.B).f,exposureGain:s.gain||1}))},null,1));
+ return z.generateAsync({type:'blob',compression:'STORE'})}
+$('#dlw').onclick=async()=>{const m=$('#rm');m.textContent='Building a lightweight website…';const lb=await liteJpg()||jpgB,h=await siteHtml(lb),blob=new Blob([h],{type:'text/html'});const info=`Website ${(blob.size/1048576).toFixed(1)} MB`+(lb.dim?` · ${lb.dim}`:'');await save('index.html',blob,'text/html');m.textContent=info+' · '+m.textContent};
+$('#dlz').onclick=async()=>{const m=$('#rm');if(!zipB){m.textContent='Packing everything…';zipB=await buildZip()}save('360-website-and-raw-photos.zip',zipB,'application/zip')};
+$('#dlj').onclick=()=>save('panorama_360.jpg',jpgB,'image/jpeg');
+$('#again').onclick=()=>location.reload();
+</script>
+</body></html>

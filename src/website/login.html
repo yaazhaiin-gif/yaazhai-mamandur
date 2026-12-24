@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#bc8c68"><meta name="description" content="Sign in or create a free YAAZHAI account to access the Mamandur heritage experience.">
+<title>YAAZHAI — Heritage Access</title>
+<link rel="canonical" href="https://yaazhaisite.vercel.app/login">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YAAZHAI Publication">
+<meta property="og:title" content="Enter YAAZHAI — Heritage Access">
+<meta property="og:description" content="Sign in to explore the Mamandur Caves in 360° VR.">
+<meta property="og:url" content="https://yaazhaisite.vercel.app/login">
+<meta property="og:image" content="https://yaazhaisite.vercel.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mamandur rock-cut caves with the YAAZHAI Publication logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enter YAAZHAI — Heritage Access">
+<meta name="twitter:description" content="Sign in to explore the Mamandur Caves in 360° VR.">
+<meta name="twitter:image" content="https://yaazhaisite.vercel.app/assets/og-image.jpg">
+<meta name="theme-color" content="#8b5e3c">
+
+<style>
+:root{--brown:#bc8c68;--dark:#8e6347;--cream:#fbf1e9;--cream2:#f5e5d9;--white:#fffaf6;--text:#49382e;--muted:#806b5d;--line:#e8d3c3;--danger:#9b3e2e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,#fffaf6 0,#fbf1e9 45%,#f5e5d9 100%);font-family:Arial,sans-serif;color:var(--text);padding:28px 0}
+.box{width:min(500px,92vw);background:rgba(255,250,246,.97);border:1px solid var(--line);border-radius:28px;padding:38px;box-shadow:0 24px 70px rgba(70,45,30,.14)}
+.logo{display:block;width:155px;max-width:70%;margin:0 auto 18px}h1{font-family:Georgia,serif;color:var(--dark);text-align:center;margin:0;font-size:34px}.eyebrow{text-align:center;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:var(--brown);margin:4px 0 8px}p{text-align:center;color:var(--muted);line-height:1.6}
+label{display:block;font-weight:700;font-size:13px;margin:18px 0 7px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fffdfb}button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:999px;background:var(--brown);color:#fff;font-weight:700;letter-spacing:.06em;cursor:pointer}button:hover{background:var(--dark)}button.secondary{background:transparent;color:var(--dark);border:1px solid var(--line)}button.secondary:hover{background:var(--cream2)}.links{display:flex;justify-content:center;gap:18px;margin-top:17px;flex-wrap:wrap}.link-btn{background:none;border:0;width:auto;margin:0;padding:0;color:var(--dark);font-weight:700;cursor:pointer}.panel{display:none}.panel.active{display:block}.back{display:block;text-align:center;margin-top:20px;color:var(--dark);text-decoration:none;font-size:13px}.note{font-size:12px;margin-top:18px}.msg{display:none;padding:11px 13px;border-radius:12px;margin-top:14px;font-size:13px;text-align:center;line-height:1.45}.msg.show{display:block}.msg.error{background:#fff0ed;color:var(--danger);border:1px solid #edc9c0}.msg.success{background:#eef8f0;color:#38633e;border:1px solid #cce4d0}.password-row{position:relative}.password-row input{padding-right:80px}.showpass{position:absolute;right:10px;bottom:8px;width:auto;margin:0;padding:7px 9px;background:transparent;color:var(--dark);font-size:11px;letter-spacing:0}.language-toggle{position:fixed!important;top:20px!important;right:20px!important;z-index:10000!important;width:auto!important;margin:0!important;padding:10px 16px!important;border:1px solid #bc8c68!important;background:#bc8c68!important;color:#fffaf6!important;border-radius:999px!important;font:700 12px/1 Arial,sans-serif!important;cursor:pointer!important}
+/* Keep shared accessibility controls independent from the login page's global button styling. */
+#a11y-widget,#yaazhai-controls-dock{position:fixed!important;z-index:2147483000!important}
+#a11y-widget button{width:auto;margin:0;letter-spacing:normal;line-height:1.25;box-sizing:border-box}
+#yaazhai-controls-dock button{width:auto;margin:0;letter-spacing:normal;font-weight:600;line-height:1.2;box-sizing:border-box}
+#a11y-panel{width:min(340px,calc(100vw - 30px));max-height:min(78vh,680px);overflow-y:auto}
+#a11y-options button{width:auto}
+#a11y-widget .a11y-options{display:flex;gap:6px;flex-wrap:wrap}
+#a11y-widget .a11y-options button{flex:1 1 calc(50% - 6px);min-height:38px;padding:9px 10px;font:700 12px/1.2 Arial,sans-serif}
+#a11y-widget #a11y-reset{width:100%;margin-top:8px}
+@media(max-width:700px){.language-toggle{top:14px!important;right:14px!important}.box{padding:28px 22px}}
+</style>
+<script src="assets/supabase-config.js?v=27"></script><script src="assets/yaazhai-backend.js?v=27"></script><script src="language.js" defer></script><link rel="stylesheet" href="assets/accessibility.css?v=1"><link rel="stylesheet" href="assets/mobile-text-polish.css?v=1"><script src="assets/accessibility.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/yaazhai-ai.css?v=8">
+<link rel="stylesheet" href="assets/yaazhai-privacy.css?v=27">
+<script src="assets/yaazhai-privacy.js?v=27" data-gate="require"></script>
+<style id="yaazhai-google">
+.gbtn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;margin:22px 0 0;padding:13px 16px;border:1px solid #dadce0;border-radius:999px;background:#fff;color:#3c4043;font:600 15px/1.2 Arial,sans-serif;letter-spacing:0;cursor:pointer;box-shadow:0 2px 8px rgba(70,45,30,.08)}
+.gbtn:hover{background:#f8f9fa;box-shadow:0 4px 14px rgba(70,45,30,.14)}.gbtn svg{width:20px;height:20px;flex:0 0 20px}.gbtn[disabled]{opacity:.6}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0 0;color:#806b5d;font:700 11px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.or:before,.or:after{content:"";flex:1;height:1px;background:#e8d3c3}
+.gbtn .ta,.or .ta{display:none}.tamil-mode .gbtn .en,.tamil-mode .or .en{display:none!important}.tamil-mode .gbtn .ta,.tamil-mode .or .ta{display:inline!important}
+</style>
+<style id="yaazhai-consent">
+.ta{display:none}.tamil-mode .en{display:none!important}.tamil-mode .ta{display:inline!important}
+.consent{margin:14px 0 0;font:400 11px/1.55 Arial,sans-serif;color:#806b5d;text-align:center}
+.consent a,.consent .plink{color:#8e6347;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.consent a:hover,.consent .plink:hover{color:#bc8c68}
+.pp-overlay{position:fixed;inset:0;z-index:2147483200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(35,25,20,.7);backdrop-filter:blur(8px)}
+.pp-overlay.open{display:flex}
+.pp-sheet{position:relative;width:min(760px,100%);max-height:92vh;display:flex;flex-direction:column;background:#fffaf6;border:1px solid #e8d3c3;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.pp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid #e8d3c3;background:#fbf1e9}
+.pp-head b{font:700 12px Arial,sans-serif;letter-spacing:.12em;color:#8e6347;text-transform:uppercase}
+.pp-x{width:38px;height:38px;border-radius:50%;border:1px solid #d8b99f;background:#fffaf6;color:#8e6347;font:400 22px/1 Arial;cursor:pointer}
+.pp-body{overflow:auto;padding:22px 24px 26px;font:400 14px/1.7 Arial,sans-serif;color:#49382e;-webkit-overflow-scrolling:touch}
+.pp-body h2{margin:0 0 4px;font:800 24px/1.1 Arial,sans-serif;color:#8e6347}.pp-org{margin:0 0 14px;font:700 13px Arial;letter-spacing:.14em;color:#bc8c68}
+.pp-body h3{margin:22px 0 8px;font:700 16px Arial,sans-serif;color:#8e6347}.pp-body h4{margin:16px 0 6px;font:700 14px Arial,sans-serif;color:#bc8c68}
+.pp-body p{margin:0 0 10px}.pp-body ul,.pp-body ol{margin:0 0 12px;padding-left:22px}.pp-body li{margin:0 0 4px}.pp-body hr{border:0;border-top:1px solid #e8d3c3;margin:20px 0}.pp-body a{color:#8e6347;word-break:break-word}
+.pp-note{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#f5e5d9;font:400 12px/1.5 Arial,sans-serif;color:#806b5d}
+@media(max-width:600px){.pp-body{padding:16px 16px 20px;font-size:13.5px}}
+</style>
+</head>
+<body><main class="box">
+<img class="logo" src="assets/ai/yaazhai-publication-logo.png" alt="YAAZHAI Publication" width="155" height="64"><div class="eyebrow">Digital Heritage Experience</div>
+<h1 id="pageTitle">Enter YAAZHAI</h1><p id="pageIntro">Sign in to continue to the Mamandur heritage experience.</p>
+<section id="loginPanel" class="panel active"><button type="button" class="gbtn" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span class="en">Continue with Google</span><span class="ta" data-lang-ignore="1">Google மூலம் தொடரவும்</span></button><div class="or"><span class="en">or use email</span><span class="ta">அல்லது மின்னஞ்சல்</span></div><form id="loginForm" autocomplete="on">
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="yourname@gmail.com" required>
+<label for="password">Password</label><div class="password-row"><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Enter your password" required><button type="button" class="showpass" data-target="password">SHOW</button></div>
+<button type="submit">ENTER YAAZHAI</button></form><div class="links"><button class="link-btn" id="forgotBtn" type="button">Forgot password?</button><button class="link-btn" id="signupBtn" type="button">Create account</button></div></section>
+<section id="signupPanel" class="panel"><p>Create your YAAZHAI account to access the heritage experience.</p><button type="button" class="gbtn" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span class="en">Continue with Google</span><span class="ta" data-lang-ignore="1">Google மூலம் தொடரவும்</span></button><div class="or"><span class="en">or use email</span><span class="ta">அல்லது மின்னஞ்சல்</span></div><form id="signupForm">
+<label for="signupEmail">Email</label><input id="signupEmail" type="email" autocomplete="email" placeholder="yourname@gmail.com" required>
+<label for="signupPassword">Create password</label><div class="password-row"><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="showpass" data-target="signupPassword">SHOW</button></div>
+<button type="submit">CREATE ACCOUNT</button></form><div class="links"><button class="link-btn" id="backLogin1" type="button">← Back to sign in</button></div></section>
+<section id="forgotPanel" class="panel"><p>Enter your account email and we will send you a link to choose a new password.</p><form id="forgotForm">
+<label for="forgotEmail">Email</label><input id="forgotEmail" type="email" placeholder="yourname@gmail.com" required>
+<button type="submit">SEND RESET LINK</button></form><div class="links"><button class="link-btn" id="backLogin2" type="button">← Back to sign in</button></div></section>
+<section id="resetPanel" class="panel"><p id="resetIntro">Choose a new password for your YAAZHAI account.</p><form id="resetForm">
+<label for="newPassword">New password</label><div class="password-row"><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="showpass" data-target="newPassword">SHOW</button></div>
+<label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password" required>
+<button type="submit">SAVE NEW PASSWORD</button></form></section>
+<div id="message" class="msg" aria-live="polite"></div><p class="note">Your account is managed securely by YAAZHAI. Passwords are never stored in your browser.</p><p class="consent" data-lang-ignore="1"><span class="en">By signing in or creating an account, you confirm that you have read and accepted this website&rsquo;s <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span><span class="ta">உள்நுழைவதன் மூலம் அல்லது கணக்கை உருவாக்குவதன் மூலம், இந்த இணையதளத்தின் <a href="terms.html" target="_blank" rel="noopener">விதிமுறைகள் மற்றும் நிபந்தனைகள்</a> மற்றும் <a href="privacy.html" target="_blank" rel="noopener">தனியுரிமைக் கொள்கையை</a> நீங்கள் படித்து ஏற்றுக்கொண்டதாக உறுதிப்படுத்துகிறீர்கள்.</span></p>
+<a class="back" href="index.html">← Back to YAAZHAI</a>
+</main>
+<script>
+const $=id=>document.getElementById(id), panels={login:$('loginPanel'),signup:$('signupPanel'),forgot:$('forgotPanel'),reset:$('resetPanel')}, message=$('message');
+function showMessage(t,type='error'){message.textContent=t;message.className='msg show '+type} function clearMessage(){message.className='msg';message.textContent=''}
+function showPanel(n){Object.values(panels).forEach(p=>p.classList.remove('active'));panels[n].classList.add('active');clearMessage()}
+const busy=(form,on)=>form.querySelectorAll('button[type=submit]').forEach(b=>b.disabled=on);
+const friendly=e=>/Invalid login/i.test(e.message)?'Incorrect email or password.':/not confirmed/i.test(e.message)?'Please confirm your email first — check your inbox.':e.message;
+document.querySelectorAll('.showpass').forEach(btn=>btn.addEventListener('click',()=>{const i=$(btn.dataset.target);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'SHOW':'HIDE'}));
+$('forgotBtn').onclick=()=>{$('forgotEmail').value=$('email').value.trim().toLowerCase();showPanel('forgot')};$('signupBtn').onclick=()=>{$('signupEmail').value=$('email').value.trim().toLowerCase();showPanel('signup')};$('backLogin1').onclick=$('backLogin2').onclick=()=>showPanel('login');
+if(!YB.ready)showMessage('Sign-in is not configured yet. Add your Supabase URL and key in assets/supabase-config.js.');
+const safeNext=()=>{try{const n=new URLSearchParams(location.search).get('next')||'';return /^(heritage\.html|privacy-centre\.html|vr\/index\.htm|vr\/tour\.html\?[A-Za-z0-9_=&-]{1,80}|vr\/model\.html\?[A-Za-z0-9_=&-]{1,60})(#[A-Za-z0-9_-]{1,60})?$/.test(n)?n:'heritage.html'}catch(e){return 'heritage.html'}};
+(function(){try{const q=new URLSearchParams(location.search);if(q.get('next')&&!q.get('confirmed')){const to=(q.get('to')||'').slice(0,90);showMessage(to?('Please sign in to continue to: '+to):'Please sign in to continue.','success')}}catch(e){}})();
+$('loginForm').onsubmit=async e=>{e.preventDefault();clearMessage();busy(e.target,true);try{const email=$('email').value.trim().toLowerCase(),r=await YB.signIn(email,$('password').value);location.replace(r.isAdmin?'admin.html':safeNext())}catch(err){showMessage(friendly(err))}busy(e.target,false)};
+$('signupForm').onsubmit=async e=>{e.preventDefault();clearMessage();busy(e.target,true);try{const email=$('signupEmail').value.trim().toLowerCase(),pass=$('signupPassword').value;if(pass.length<8)throw new Error('Please use a password with at least 8 characters.');const r=await YB.signUp(email,pass);$('email').value=email;showPanel('login');showMessage(r.needsConfirm?'Account created. Please confirm your email, then sign in.':'Account created. You can now sign in.','success')}catch(err){showMessage(friendly(err))}busy(e.target,false)};
+$('forgotForm').onsubmit=async e=>{e.preventDefault();clearMessage();busy(e.target,true);try{await YB.recover($('forgotEmail').value.trim().toLowerCase(),location.origin+location.pathname);showMessage('If that email has an account, a reset link is on its way.','success')}catch(err){showMessage(friendly(err))}busy(e.target,false)};
+$('resetForm').onsubmit=async e=>{e.preventDefault();clearMessage();const a=$('newPassword').value,b=$('confirmPassword').value;if(a.length<8){showMessage('Please use a password with at least 8 characters.');return}if(a!==b){showMessage('The two passwords do not match.');return}busy(e.target,true);try{await YB.setNewPassword(a);$('pageTitle').textContent='Enter YAAZHAI';$('pageIntro').textContent='Sign in to continue to the Mamandur heritage experience.';showPanel('login');showMessage('Password updated. You can now sign in.','success')}catch(err){showMessage(friendly(err))}busy(e.target,false)};
+(function(){try{const h=location.hash||'',q=new URLSearchParams(location.search);if(/access_token=|type=recovery/.test(h)||q.get('confirmed')!==null)return;if(!(YB.signedIn&&YB.signedIn()))return;showMessage('You are already signed in. Taking you in…','success');YB.isAdmin().then(a=>location.replace(a?'admin.html':safeNext())).catch(()=>location.replace(safeNext()))}catch(e){}})();
+if(YB.acceptRecoveryHash()){$('pageTitle').textContent='Create a New Password';$('pageIntro').textContent='Set your new YAAZHAI password.';showPanel('reset')}
+
+document.querySelectorAll('[data-google]').forEach(b=>b.addEventListener('click',()=>{clearMessage();try{YB.signInWithGoogle(safeNext())}catch(e){showMessage(e.message)}}));
+(function(){const cleanNext=n=>/^(heritage\.html|privacy-centre\.html|vr\/index\.htm|vr\/tour\.html\?[A-Za-z0-9_=&-]{1,80}|vr\/model\.html\?[A-Za-z0-9_=&-]{1,60})(#[A-Za-z0-9_-]{1,60})?$/.test(n||'')?n:'heritage.html';let oa=null;try{oa=YB.completeOAuth()}catch(e){showMessage(friendly(e));return}if(!oa)return;showMessage('Signing you in with Google…','success');oa.then(r=>location.replace(r.isAdmin?'admin.html':cleanNext(r.next))).catch(e=>showMessage(friendly(e)))})();
+</script><script>(function(){var q=new URLSearchParams(location.search),c=q.get('confirmed'),m=document.getElementById('message');if(!m||c===null)return;
+m.textContent=c==='1'?'Email confirmed. Please log in to enter the Mamandur experience.':'That link is invalid or has expired. Please sign up again or request a new link.';m.className='msg '+(c==='1'?'ok':'');})();</script>
+<div id="privacyModal" class="pp-overlay" role="dialog" aria-modal="true" aria-labelledby="ppHead" data-lang-ignore="1" hidden>
+  <div class="pp-sheet">
+    <div class="pp-head"><b id="ppHead"><span class="en">Privacy Policy</span><span class="ta">தனியுரிமைக் கொள்கை</span></b><button type="button" class="pp-x" id="ppClose" aria-label="Close">&times;</button></div>
+    <div class="pp-body" id="ppBody" tabindex="0">
+      <p class="pp-note ta">இந்தக் கொள்கை ஆங்கிலத்தில் வழங்கப்படுகிறது. கேள்விகளுக்கு admin@yaazhai.in என்ற மின்னஞ்சலில் தொடர்பு கொள்ளவும்.</p>
+<h2 class="pp-title">PRIVACY POLICY</h2>
+<p class="pp-org">YAAZHAI PUBLICATION</p>
+<p>Website: <a href="https://yaazhai.in" target="_blank" rel="noopener">https://yaazhai.in</a><br>Effective Date: 28 November 2026<br>Last Updated: 13 December 2026</p>
+<h3>1. Introduction</h3>
+<p>YAAZHAI PUBLICATION (&quot;YAAZHAI&quot;, &quot;we&quot;, &quot;our&quot; or &quot;us&quot;) is an independently operated digital heritage platform dedicated to documenting, preserving and presenting India&#x27;s cultural heritage through digital technologies.</p>
+<p>Our services include:</p>
+<ul><li>360° Virtual Reality (VR) experiences.</li><li>Augmented Reality (AR) experiences.</li><li>3D digital models and interactive experiences.</li><li>Historical and archaeological documentation.</li><li>Digital publications and heritage resources.</li><li>Subscription-based access to digital content.</li></ul>
+<p>This Privacy Policy explains how we collect, use, process, store and protect personal information when visitors access our website and services.</p>
+<p>By using our website, you acknowledge this Privacy Policy. Where consent is legally required, we will request it separately and appropriately.</p>
+<h3>2. Information We Collect</h3>
+<p>We collect only information reasonably necessary to operate our website and provide our services.</p>
+<h4>2.1 Account and Registration Information</h4>
+<p>When users create accounts through our website, we may collect:</p>
+<ul><li>Name, where provided.</li><li>Email address.</li><li>Account identification details.</li><li>Authentication and login records.</li><li>Account creation and access timestamps.</li></ul>
+<p>Our website uses Supabase infrastructure for authentication and related account-management functions.</p>
+<p>Authentication credentials are handled through the authentication system rather than being intentionally collected as plain-text passwords by YAAZHAI.</p>
+<h4>2.2 Technical and Website Activity Information</h4>
+<p>To maintain website functionality, security and performance, we may collect:</p>
+<ul><li>IP address, where available in system logs.</li><li>Browser and device information.</li><li>Operating system information.</li><li>Pages and sections visited.</li><li>Session duration and access timestamps.</li><li>Website interaction and navigation information.</li><li>Technical errors and diagnostic records.</li></ul>
+<p>This information helps us understand website usage, improve performance and identify suspicious or unauthorised activity.</p>
+<h4>2.3 Payment and Subscription Information</h4>
+<p>YAAZHAI currently facilitates payments through UPI QR-based payment methods with manual verification.</p>
+<p>During subscription registration or payment verification, we may collect:</p>
+<ul><li>Selected pass or subscription details.</li><li>Transaction reference or UPI transaction ID.</li><li>Payment confirmation screenshots voluntarily submitted by users.</li><li>Registered email address.</li><li>Subscription activation and expiry information.</li><li>Payment verification status.</li></ul>
+<p>YAAZHAI does not intentionally request or collect UPI PINs, banking passwords, debit card PINs or other confidential banking authentication credentials.</p>
+<p>Users should never share such credentials with YAAZHAI.</p>
+<h4>2.4 Communication Information</h4>
+<p>If users contact us through email, website forms or other official communication channels, we may collect their name, email address, enquiry details and information voluntarily provided in their communications.</p>
+<h3>3. Purpose of Data Collection</h3>
+<p>Personal information may be processed for the following purposes:</p>
+<ol><li>Account creation and authentication.</li><li>Providing access to digital heritage experiences.</li><li>Managing VR, AR and 3D content access.</li><li>Verifying UPI payments manually.</li><li>Activating and managing subscription passes.</li><li>Monitoring website performance and usage.</li><li>Identifying technical problems and security threats.</li><li>Responding to user enquiries.</li><li>Maintaining administrative and financial records.</li><li>Complying with applicable legal obligations.</li></ol>
+<p>We will not knowingly process personal information for unrelated purposes without an appropriate legal basis.</p>
+<h3>4. Third-Party Technology and Service Providers</h3>
+<p>YAAZHAI uses third-party technology services to support its website and operations.</p>
+<p>These may include:</p>
+<p>Authentication apps: Used for user authentication and related account-management and database services.</p>
+<p>Website Hosting Providers: Used to host and deliver website content and digital experiences.</p>
+<p>Email Service Providers: Used for account-related communications and user enquiries.</p>
+<p>Payment Platforms: UPI applications and banking/payment service providers may independently process payment information when users make transactions.</p>
+<p>These providers may process information necessary to deliver their services, subject to their respective terms and privacy practices.</p>
+<p>YAAZHAI does not sell or rent personal information to third parties for their independent marketing purposes.</p>
+<h3>5. Website Monitoring and Analytics</h3>
+<p>YAAZHAI monitors certain website activities to understand user engagement, improve the website and maintain security.</p>
+<p>This may include:</p>
+<ul><li>Pages visited.</li><li>Duration of website sessions.</li><li>Login and logout activity.</li><li>General navigation patterns.</li><li>Technical performance and errors.</li></ul>
+<p>Such information may be used for internal website administration and service improvement.</p>
+<p>Where cookies or similar technologies are used, they may support login sessions, user preferences and website functionality.</p>
+<p>Non-essential tracking technologies will be subject to consent requirements where applicable.</p>
+<h3>6. Cookies</h3>
+<p>Our website may use cookies or similar technologies to:</p>
+<ul><li>Maintain authentication sessions.</li><li>Support secure login functionality.</li><li>Remember website preferences.</li><li>Improve website performance.</li><li>Understand website usage.</li></ul>
+<p>Users may manage cookies through their browser settings. Disabling certain cookies may affect the availability of some website features.</p>
+<h3>7. Data Sharing and Disclosure</h3>
+<p>YAAZHAI does not sell personal information.</p>
+<p>Information may be shared where reasonably necessary:</p>
+<ul><li>With technology and hosting service providers.</li><li>With payment service providers for transaction-related verification.</li><li>When required by applicable laws or lawful government requests.</li><li>To investigate fraud, unauthorised access or security incidents.</li><li>To protect the rights and security of YAAZHAI and its users.</li></ul>
+<p>Information shared will be limited to what is reasonably necessary for the relevant purpose.</p>
+<h3>8. Data Storage and Security</h3>
+<p>We take reasonable technical and organisational measures to protect personal information against unauthorised access, disclosure, alteration, loss or misuse.</p>
+<p>These measures may include:</p>
+<ul><li>Authentication and access controls.</li><li>Restricted administrative access.</li><li>Secure communication protocols where supported.</li><li>Database security configurations.</li><li>Monitoring of suspicious access.</li><li>Appropriate backup and recovery procedures.</li></ul>
+<p>However, no internet-based platform can guarantee absolute security.</p>
+<p>YAAZHAI will take appropriate steps to investigate and address security incidents and comply with applicable personal data breach notification requirements.</p>
+<h3>9. Data Retention and Deletion</h3>
+<p>Personal information will be retained only for as long as reasonably necessary for the purposes for which it was collected, including account administration, subscription management, financial recordkeeping, security and legal compliance.</p>
+<p>Users may request account deletion or erasure of their personal information by contacting our official email address, or may delete their account directly from the Privacy Centre in their account.</p>
+<p>When an account is deleted, YAAZHAI removes the account and its associated personal information from its active records and retains only a minimal deletion record (the account email address, the account creation date and the deletion date) for administration, security and legal-compliance purposes.</p>
+<p>Certain information may need to be retained where required by applicable law, for legitimate financial records, dispute resolution or security purposes.</p>
+<p>Where retention is no longer necessary, appropriate deletion or anonymisation measures will be taken.</p>
+<h3>10. User Privacy Rights</h3>
+<p>Subject to applicable law, users may request:</p>
+<ul><li>Information about personal data being processed.</li><li>Correction of inaccurate or incomplete information.</li><li>Erasure of personal information where legally applicable.</li><li>Withdrawal of consent previously provided.</li><li>Resolution of privacy-related complaints.</li><li>Exercise of other rights available under applicable data protection laws.</li></ul>
+<p><strong>Right to Nominate:</strong> Users may nominate another individual to exercise their rights under applicable data protection laws in the event of their death or incapacity, subject to applicable legal requirements.</p>
+<p><strong>Withdrawal of Consent:</strong> Users may withdraw their consent through the designated account settings or by contacting admin@yaazhai.in. Withdrawal of consent shall not affect the lawfulness of processing carried out before such withdrawal. Upon receiving a valid withdrawal request, YAAZHAI will cease the relevant processing unless continued processing is authorised or required by applicable law.</p>
+<p>Registered users can view their account details, review their consent and submit requests through the Privacy Centre in their account. Requests may also be submitted using the contact details provided in this policy.</p>
+<p>We will respond within the applicable statutory time limits.</p>
+<h3>11. Children&#x27;s Privacy and Data Protection</h3>
+<p>YAAZHAI PUBLICATION recognises the importance of protecting the personal data and privacy of children who may access our website and digital heritage services.</p>
+<h4>11.1 Definition of a Child</h4>
+<p>For the purposes of the Digital Personal Data Protection Act, 2023 (DPDP Act), a child means an individual who has not completed eighteen (18) years of age.</p>
+<h4>11.2 Parental or Guardian Consent</h4>
+<p>Where YAAZHAI processes the personal data of a child, we will obtain verifiable consent from the child&#x27;s parent or lawful guardian before processing such personal data, as required under applicable data protection laws.</p>
+<p>We will take appropriate technical and organisational measures to verify that the individual providing parental consent is an identifiable adult, in accordance with applicable requirements.</p>
+<h4>11.3 Collection and Use of Children&#x27;s Personal Data</h4>
+<p>YAAZHAI is intended for a general audience and is not directed at children. We do not knowingly collect personal data from children.</p>
+<p>If we learn that personal data of a child has been collected, we will delete it or obtain verifiable consent from the child&#x27;s parent or lawful guardian, as required by applicable law. We will collect only the personal data reasonably necessary for the specified purposes.</p>
+<h4>11.4 Restrictions on Tracking and Advertising</h4>
+<p>YAAZHAI will not undertake tracking or behavioural monitoring of children or direct targeted advertising towards children, except where a specific exemption under applicable law permits such processing.</p>
+<p>We will implement appropriate safeguards to prevent prohibited processing of children&#x27;s personal data.</p>
+<h4>11.5 Parental Rights and Requests</h4>
+<p>A parent or lawful guardian may contact YAAZHAI to:</p>
+<ul><li>Request information about the child&#x27;s personal data being processed.</li><li>Request correction or updating of inaccurate information.</li><li>Request erasure of the child&#x27;s personal data, subject to applicable legal retention requirements.</li><li>Withdraw parental consent.</li><li>Raise privacy-related concerns or complaints.</li></ul>
+<h4>11.6 Protection and Security</h4>
+<p>YAAZHAI implements reasonable technical and organisational security measures to protect personal data against unauthorised access, disclosure, alteration, loss or misuse.</p>
+<p>Access to children&#x27;s personal data will be restricted to authorised personnel and service providers where necessary for legitimate operational purposes.</p>
+<h4>11.7 Retention and Deletion</h4>
+<p>Children&#x27;s personal data will be retained only for the period necessary to fulfil the specified purpose or as required under applicable laws. Upon a valid request for erasure, YAAZHAI will take appropriate steps to delete the information, subject to lawful retention obligations.</p>
+<h4>11.8 Contact Regarding Children&#x27;s Privacy</h4>
+<p>Parents and lawful guardians who have questions, concerns or requests regarding children&#x27;s personal data may contact YAAZHAI PUBLICATION through the privacy contact details published on our website.</p>
+<p>YAAZHAI is committed to handling such requests responsibly and in accordance with applicable data protection laws and regulations.</p>
+<h3>12. International Data Processing</h3>
+<p>Certain third-party service providers may store or process information using infrastructure located outside India.</p>
+<p>Where such processing or transfer occurs, YAAZHAI will take reasonable steps to comply with applicable Indian data protection requirements and restrictions.</p>
+<h3>13. External Websites</h3>
+<p>Our website may contain links to external websites, research publications, government resources and other third-party platforms.</p>
+<p>YAAZHAI does not control the privacy policies, security practices or content of these external websites.</p>
+<p>Users are encouraged to review the applicable policies before sharing information with external services.</p>
+<h3>14. Changes to This Policy</h3>
+<p>YAAZHAI reserves the right to revise this Privacy Policy to reflect changes in its website, services, technology or applicable laws.</p>
+<p>Updated versions will be published on this page with the revised effective or updated date.</p>
+<p>Users are encouraged to periodically review this policy.</p>
+<h3>15. Contact and Grievance Redressal</h3>
+<p>For questions concerning personal data, consent withdrawal, data correction, deletion requests or privacy complaints:</p>
+<p>Organisation: YAAZHAI PUBLICATION<br>Website: <a href="https://yaazhai.in" target="_blank" rel="noopener">https://yaazhai.in</a><br>Email: <a href="mailto:admin@yaazhai.in">admin@yaazhai.in</a><br>Grievance mechanism: Online privacy request form (available in the Privacy Centre of your account)</p>
+<p>Grievance Officer contact:<br>Mail: <a href="mailto:admin@yaazhai.in">admin@yaazhai.in</a><br>Mobile: <a href="tel:+919444138282">+91 9444138282</a></p>
+<p>We will acknowledge and address privacy-related complaints in accordance with applicable laws.</p>
+<hr>
+<p>© 2026 YAAZHAI PUBLICATION. All Rights Reserved.</p>
+<p>This policy applies to the YAAZHAI website and its associated digital services.</p>
+    </div>
+  </div>
+</div>
+<script>(function(){var m=document.getElementById('privacyModal'),last=null;function open(){last=document.activeElement;m.hidden=false;m.classList.add('open');document.getElementById('ppBody').scrollTop=0;document.getElementById('ppClose').focus();}
+function close(){m.classList.remove('open');m.hidden=true;try{last&&last.focus();}catch(e){}}
+document.querySelectorAll('[data-open-privacy]').forEach(function(b){b.addEventListener('click',open);});
+document.getElementById('ppClose').addEventListener('click',close);m.addEventListener('pointerdown',function(e){if(e.target===m)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});})();</script>
+<script src="assets/yaazhai-ai.js?v=28" defer></script>
+<link rel="stylesheet" href="assets/mobile-compact-controls.css?v=3">
+</body></html>

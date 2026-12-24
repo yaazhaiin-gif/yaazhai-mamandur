@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#bc8c68"><meta name="robots" content="noindex,nofollow">
+<title>YAAZHAI — Privacy Centre</title>
+<meta name="description" content="Your YAAZHAI Privacy Centre: account details, the data we store, consent, data requests and grievance contact.">
+<style>
+:root{--brown:#bc8c68;--dark:#8e6347;--deep:#6d4328;--cream:#fbf1e9;--cream2:#f5e5d9;--white:#fffaf6;--text:#49382e;--muted:#806b5d;--line:#e8d3c3;--danger:#a54635;--ok:#47714d;--okbg:#eef4ec;--okline:#c9dcc6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 18% 0,#fffaf6 0,#fbf1e9 46%,#f5e5d9 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--dark)}
+button{font-family:inherit}
+.sans{font-family:Arial,Helvetica,sans-serif}
+
+/* header — same bar as the rest of the site */
+header.top{position:static;z-index:20;background:rgba(251,241,233,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top nav{max-width:1100px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+header.top .logo{display:block;width:150px;height:auto}
+.navlinks{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a,.navlinks button{font:600 13px Arial,sans-serif;color:var(--dark);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.navlinks a:hover,.navlinks button:hover{color:var(--brown)}
+.navlinks .pill{background:var(--brown);color:#fff;padding:10px 16px;border-radius:999px}
+.navlinks .pill:hover{background:var(--dark);color:#fff}
+@media(min-width:801px){header.top nav{padding-right:170px}}
+@media(max-width:800px){header.top nav{flex-wrap:wrap;padding:10px 16px;padding-right:128px;row-gap:6px}header.top .logo{width:120px}.navlinks{order:3;flex:0 0 100%;margin:46px 0 0!important;padding:2px 0 6px!important;justify-content:flex-start;gap:14px;flex-wrap:wrap!important;overflow:visible;white-space:normal}}
+
+.pc{max-width:760px;margin:0 auto;padding:30px 18px 70px}
+.card{background:rgba(255,250,246,.97);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 70px rgba(70,45,30,.12)}
+
+/* hero */
+.hero{position:relative;padding:30px 28px 26px;margin-bottom:18px;overflow:hidden}
+.hero:before{content:"";position:absolute;left:28px;right:28px;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--brown),var(--dark),var(--brown))}
+.hero-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.eyebrow{font:700 11px/1.2 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);margin:0 0 8px}
+.hero h1{margin:0;font:500 clamp(30px,6vw,40px)/1.1 Georgia,"Times New Roman",serif;color:var(--dark);letter-spacing:.01em}
+.hero p{margin:10px 0 0;color:var(--muted);line-height:1.6;font-size:14.5px;max-width:520px}
+.badge{flex:0 0 auto;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#fffaf6,#f5e5d9);border:1px solid var(--line);box-shadow:0 8px 20px rgba(142,99,71,.16)}
+.badge svg{width:28px;height:28px;stroke:var(--dark)}
+.who{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.who .mini{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--cream2);border:1px solid var(--line)}
+.who .mini img,.who .mini svg{width:100%;height:100%;display:block;object-fit:cover}
+.who b{display:block;font:700 14px Arial,sans-serif;color:var(--text);overflow-wrap:anywhere}
+.who span{font:400 12px Arial,sans-serif;color:var(--muted)}
+
+/* menu list (as in the reference dashboard) */
+.menu{list-style:none;margin:0;padding:6px 0;overflow:hidden}
+.menu li+li{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:16px;padding:20px 22px;text-decoration:none;color:inherit;transition:background .2s;cursor:pointer;width:100%;background:none;border:0;text-align:left}
+.row:hover,.row:focus-visible{background:#fbf1e9;outline:none}
+.row .ic{flex:0 0 auto;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--cream2);border:1px solid var(--line)}
+.row .ic svg{width:23px;height:23px;stroke:var(--dark)}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;font:500 21px/1.25 Georgia,"Times New Roman",serif;color:var(--dark)}
+.row .tx span{display:block;margin-top:3px;font:400 13.5px/1.45 Arial,sans-serif;color:var(--muted)}
+.row .chev{flex:0 0 auto;width:20px;height:20px;stroke:var(--brown);transition:transform .2s}
+.row:hover .chev{transform:translateX(3px)}
+
+/* detail views */
+.view[hidden]{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;margin:2px 0 16px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--dark);text-decoration:none;font:700 12.5px Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
+.back:hover{background:var(--cream2)}
+.back svg{width:15px;height:15px;stroke:var(--dark)}
+.panel{padding:28px 26px 26px;margin-bottom:16px}
+.panel h2{margin:0 0 6px;font:500 28px/1.2 Georgia,"Times New Roman",serif;color:var(--dark)}
+.panel .lead{margin:0 0 20px;color:var(--muted);line-height:1.65;font-size:14.5px}
+.panel h3{margin:24px 0 8px;font:700 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+.panel p{line-height:1.7;font-size:14.5px;margin:0 0 12px}
+.panel ul.pts{margin:0 0 6px;padding-left:20px;line-height:1.7;font-size:14.5px}
+.panel ul.pts li{margin:0 0 3px}
+
+/* personal info */
+.me{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 22px}
+.avatar{position:relative;width:104px;height:104px;border-radius:50%;margin-bottom:14px}
+.avatar:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--brown);opacity:.45;animation:ring 3.2s ease-out infinite}
+.avatar .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#fffaf6,#f1dfd1);border:2px solid #fff;box-shadow:0 10px 26px rgba(142,99,71,.28)}
+.avatar img,.avatar svg{width:100%;height:100%;display:block;object-fit:cover}
+.avatar .ppl{animation:bob 4s ease-in-out infinite;transform-origin:50% 100%}
+.avatar .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes ring{0%{transform:scale(.94);opacity:.55}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){.avatar:before,.avatar .ppl,.avatar .eye{animation:none}}
+.me .nm{font:500 25px/1.2 Georgia,"Times New Roman",serif;color:var(--dark);overflow-wrap:anywhere}
+.me .em{margin-top:4px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.facts{margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.fact{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px}
+.fact+.fact{border-top:1px solid var(--line)}
+.fact dt{margin:0;font:700 11.5px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex:0 0 auto}
+.fact dd{margin:0;font:600 14.5px/1.4 Arial,sans-serif;color:var(--text);text-align:right;overflow-wrap:anywhere;min-width:0}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font:700 12px Arial,sans-serif;letter-spacing:.03em;background:var(--okbg);border:1px solid var(--okline);color:#27432c}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.tag.warn{background:#fff3e8;border-color:#edd2b8;color:#8a5a2c}.tag.warn:before{background:#c98a4b}
+.tag.off{background:#fff0ed;border-color:#edc9c0;color:var(--danger)}.tag.off:before{background:var(--danger)}
+.danger-zone{margin-top:22px;border:1px solid #e6c4bb;background:#fff7f4;border-radius:20px;padding:18px 20px}
+.danger-zone b{display:flex;align-items:center;gap:9px;font:700 14.5px Arial,sans-serif;color:var(--danger)}
+.danger-zone b svg{width:18px;height:18px;stroke:var(--danger)}
+.danger-zone p{margin:8px 0 14px;font-size:13.5px;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-block;border:1px solid var(--brown);background:var(--brown);color:#fff;padding:13px 22px;border-radius:999px;font:700 12.5px/1.1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn.ghost{background:transparent;color:var(--dark);border-color:#d8b99f}.btn.ghost:hover{background:var(--cream2);color:var(--dark)}
+.btn.danger{background:#fff;color:var(--danger);border-color:#dfb5ab}.btn.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn.solid-danger{background:var(--danger);border-color:var(--danger);color:#fff}.btn.solid-danger:hover{background:#8a3629;border-color:#8a3629}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* data cards */
+.dgrid{display:grid;gap:12px}
+.dcard{border:1px solid var(--line);border-radius:20px;background:#fff;padding:16px 18px}
+.dcard b{display:flex;align-items:center;gap:10px;font:500 18px Georgia,serif;color:var(--dark)}
+.dcard b i{width:30px;height:30px;border-radius:10px;background:var(--cream2);display:grid;place-items:center;flex:0 0 auto}
+.dcard b i svg{width:16px;height:16px;stroke:var(--dark)}
+.dcard ul{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.65;color:var(--text)}
+.dcard .note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.callout{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--cream2);border:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--muted)}
+.callout b{color:var(--text)}
+
+/* consent */
+.crow{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.crow+.crow{margin-top:12px}
+.crow .ic{flex:0 0 auto;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--cream2);border:1px solid var(--line)}
+.crow .ic svg{width:21px;height:21px;stroke:var(--dark)}
+.crow .tx{flex:1;min-width:0}
+.crow .tx b{display:block;font:500 18px Georgia,serif;color:var(--dark)}
+.crow .tx small{display:block;margin-top:5px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.crow .act{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+.crow .btn{padding:9px 16px;font-size:11.5px}
+@media(max-width:560px){.crow{flex-wrap:wrap}.crow .act{flex-direction:row;align-items:center;width:100%;justify-content:space-between;padding-left:56px}}
+
+/* contact block + form */
+.contact{border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
+.contact .intro{padding:16px 18px;background:var(--cream2);border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--text)}
+.contact dl{margin:0}
+.contact .r{display:flex;gap:14px;padding:13px 18px;border-top:1px solid var(--line)}
+.contact .r:first-of-type{border-top:0}
+.contact dt{flex:0 0 150px;font:700 11.5px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.contact dd{margin:0;font:600 14.5px/1.5 Arial,sans-serif;color:var(--text);min-width:0;overflow-wrap:anywhere}
+.contact .sub{padding:11px 18px 4px;font:700 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);border-top:1px solid var(--line);background:#fffdfb}
+@media(max-width:560px){.contact .r{flex-direction:column;gap:3px}.contact dt{flex:none}}
+.form{margin-top:22px;border:1px solid var(--line);border-radius:20px;background:#fff;padding:20px 18px}
+.form h3{margin:0 0 4px!important}
+.form label{display:block;font:700 12.5px Arial,sans-serif;margin:14px 0 6px;color:var(--text)}
+.form select,.form textarea,.form input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:15px Arial,sans-serif;background:#fffdfb;color:var(--text)}
+.form textarea{min-height:110px;resize:vertical}
+.msg{display:none;margin-top:14px;padding:11px 13px;border-radius:12px;font-size:13.5px;line-height:1.5}
+.msg.show{display:block}.msg.ok{background:#eef8f0;border:1px solid #cce4d0;color:#38633e}.msg.err{background:#fff0ed;border:1px solid #edc9c0;color:var(--danger)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:2147483200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(35,25,20,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:auto}
+.modal.open{display:flex}
+.sheet{width:min(480px,100%);margin:auto;background:#fffaf6;border:1px solid var(--line);border-radius:26px;padding:28px 24px 22px;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.sheet h2{margin:0 0 8px;font:500 24px/1.2 Georgia,serif;color:var(--danger)}
+.sheet p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.65}
+.sheet ul{margin:0 0 14px;padding-left:20px;font-size:13.5px;line-height:1.65;color:var(--text)}
+.sheet label{display:block;font:700 12.5px Arial,sans-serif;margin:14px 0 6px}
+.sheet input,.sheet select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:15px Arial,sans-serif;background:#fffdfb}
+.sheet .btns{justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:12px 18px;border-radius:999px;font:13px Arial,sans-serif;z-index:2147483300;max-width:90vw;text-align:center}
+.foot{margin-top:26px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
+.foot a{margin:0 8px}
+.loading{padding:40px 10px;text-align:center;color:var(--muted)}
+.ta{display:none}
+
+/* ---- v29 fixes: nav row, wrapping/hyphenation, language button ---- */
+.language-toggle{position:fixed!important;top:20px!important;right:20px!important;bottom:auto!important;left:auto!important;z-index:10000!important;width:auto!important;margin:0!important;padding:10px 16px!important;border:1px solid #bc8c68!important;background:#bc8c68!important;color:#fffaf6!important;border-radius:999px!important;font:700 12px/1 Arial,sans-serif!important;cursor:pointer!important}
+.navlinks{flex-wrap:nowrap!important}
+.navlinks>*{flex:0 0 auto!important;width:auto!important;max-width:none!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;letter-spacing:0!important;hyphens:none!important;-webkit-hyphens:none!important}
+.navlinks .pill{padding:9px 14px!important;line-height:1.1!important;margin:0!important}
+#pc p,#pc li,#pc b,#pc span,#pc h1,#pc h2,#pc h3,#pc dd,#pc dt,#pc small,#pc a{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important}
+#pc p,#pc li,#pc .lead{text-align:left!important}
+.row .tx b{font-size:19px}
+@media(max-width:560px){.row{padding:17px 16px;gap:13px}.row .ic{width:42px;height:42px}.row .tx b{font-size:17.5px}.row .tx span{font-size:13px}.hero h1{font-size:30px}.panel{padding:24px 18px 22px}.panel h2{font-size:25px}}
+</style>
+<script src="assets/supabase-config.js?v=27"></script><script src="assets/yaazhai-backend.js?v=27"></script>
+<script>/* Not signed in → sign in first, then come straight back here. */
+(function(){try{var s=JSON.parse(localStorage.getItem('yaazhai_session_v3')||'null');if(!s||!s.email){location.replace('login.html?next='+encodeURIComponent('privacy-centre.html')+'&to='+encodeURIComponent('Privacy Centre'));}}catch(e){location.replace('login.html?next='+encodeURIComponent('privacy-centre.html'));}})();</script>
+<script src="language.js" defer></script><link rel="stylesheet" href="assets/accessibility.css?v=2"><link rel="stylesheet" href="assets/mobile-text-polish.css?v=1"><script src="assets/accessibility.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/yaazhai-ai.css?v=8">
+<link rel="stylesheet" href="assets/yaazhai-privacy.css?v=27">
+<script src="assets/yaazhai-privacy.js?v=27"></script>
+</head>
+<body>
+<header class="top"><nav>
+  <a href="index.html" aria-label="YAAZHAI Publication"><img class="logo" src="assets/ai/yaazhai-publication-logo.png" alt="YAAZHAI Publication" width="150" height="62"></a>
+  <div class="navlinks" data-lang-ignore="1" id="navlinks"></div>
+</nav></header>
+
+<main class="pc" id="pc" data-lang-ignore="1">
+  <section class="card hero" id="hero"></section>
+  <div id="views"><div class="card panel loading">…</div></div>
+  <p class="foot" id="foot"></p>
+</main>
+
+<div class="modal" id="delModal" role="dialog" aria-modal="true" aria-labelledby="delTitle" data-lang-ignore="1"><div class="sheet" id="delSheet"></div></div>
+
+<script>
+(function(){
+'use strict';
+var EMAIL='admin@yaazhai.in', PHONE='+91 9444138282', SITE='https://yaazhai.in';
+var I={
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/></svg>',
+ data:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h.01M9 14h.01M9 18h.01M12.5 10H16M12.5 14H16M12.5 18H16"/></svg>',
+ consent:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/><path d="M12 8.5v3.2M12 14h.01"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/></svg>',
+ chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+ left:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+};
+var AVATAR='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="avbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf6"/><stop offset="1" stop-color="#ecd5c4"/></linearGradient></defs><rect width="100" height="100" fill="url(#avbg)"/><g class="ppl"><path d="M14 100c2-22 17-33 36-33s34 11 36 33z" fill="#bc8c68"/><path d="M38 67c3 6 7 9 12 9s9-3 12-9c-3-2-7-3-12-3s-9 1-12 3z" fill="#f0d9c6"/><rect x="43.5" y="55" width="13" height="14" rx="5" fill="#e4c3a8"/><ellipse cx="50" cy="40" rx="15.5" ry="18" fill="#f0d9c6"/><path d="M33.5 38c-1-13 7-20 17-20s18 7 16.5 20c-3-6-7-9-12-10-6 5-14 5-21 10z" fill="#8e6347"/><ellipse class="eye" cx="44.3" cy="42" rx="1.7" ry="2.1" fill="#49382e"/><ellipse class="eye" cx="55.7" cy="42" rx="1.7" ry="2.1" fill="#49382e"/><path d="M45.5 49.5c2.8 2.4 6.2 2.4 9 0" fill="none" stroke="#a5654a" stroke-width="1.6" stroke-linecap="round"/></g></svg>';
+
+var L={
+en:{pcTitle:'Privacy Centre',pcSub:'See what YAAZHAI holds about you, review your consent, and exercise your data rights — all in one place.',
+ home:'Home',exp:'Mamandur Experience',out:'Log out',
+ m_personal:'Personal information',m_personal_s:'View registered account information',
+ m_data:'My data',m_data_s:'Understand what information YAAZHAI stores',
+ m_consent:'Consent preferences',m_consent_s:'Review the policies you have agreed to',
+ m_download:'Download my data',m_download_s:'Request a copy of personal data',
+ m_grv:'Grievance redressal & privacy contact',m_grv_s:'Questions, requests or privacy complaints',
+ back:'Privacy Centre',
+ name:'Name',email:'Email',status:'Account status',active:'Active',disabled:'Disabled',created:'Account created',verified:'Email verification',verifiedV:'Verified',unver:'Not verified',method:'Sign-in method',google:'Google',pwd:'Email & password',noname:'Not provided',
+ delT:'Delete my account',delP:'Permanently delete your YAAZHAI account and personal data. This cannot be undone.',
+ agreed:'Agreed',pending:'Not yet recorded',review:'Review',reviewAgree:'Review & agree',on:'on',
+ pol:'Privacy Policy',terms:'Terms and Conditions',
+ dlT:'Download my data',dlBtn:'Email admin@yaazhai.in',
+ grvT:'Grievance Redressal and Privacy Contact',
+ loading:'Loading your account…',loadFail:'We could not load every detail right now. Showing what is available.'},
+ta:{pcTitle:'தனியுரிமை மையம்',pcSub:'YAAZHAI உங்களைப் பற்றி என்ன வைத்திருக்கிறது என்பதைப் பாருங்கள்; உங்கள் ஒப்புதலை மதிப்பாய்வு செய்து, தரவு உரிமைகளை ஒரே இடத்தில் பயன்படுத்துங்கள்.',
+ home:'முகப்பு',exp:'மாமண்டூர் அனுபவம்',out:'வெளியேறு',
+ m_personal:'தனிப்பட்ட தகவல்',m_personal_s:'பதிவு செய்யப்பட்ட கணக்கு விவரங்களைக் காண',
+ m_data:'எனது தரவு',m_data_s:'YAAZHAI எதைச் சேமிக்கிறது என்பதைப் புரிந்துகொள்ள',
+ m_consent:'ஒப்புதல் விருப்பத்தேர்வுகள்',m_consent_s:'நீங்கள் ஒப்புக்கொண்ட கொள்கைகளை மதிப்பாய்வு செய்ய',
+ m_download:'எனது தரவைப் பெற',m_download_s:'தனிப்பட்ட தரவின் நகலைக் கோர',
+ m_grv:'குறை தீர்வு & தனியுரிமைத் தொடர்பு',m_grv_s:'கேள்விகள், கோரிக்கைகள் அல்லது தனியுரிமைப் புகார்கள்',
+ back:'தனியுரிமை மையம்',
+ name:'பெயர்',email:'மின்னஞ்சல்',status:'கணக்கு நிலை',active:'செயலில்',disabled:'முடக்கப்பட்டது',created:'கணக்கு உருவாக்கிய நாள்',verified:'மின்னஞ்சல் சரிபார்ப்பு',verifiedV:'சரிபார்க்கப்பட்டது',unver:'சரிபார்க்கப்படவில்லை',method:'உள்நுழைவு முறை',google:'Google',pwd:'மின்னஞ்சல் & கடவுச்சொல்',noname:'வழங்கப்படவில்லை',
+ delT:'எனது கணக்கை நீக்கு',delP:'உங்கள் YAAZHAI கணக்கையும் தனிப்பட்ட தரவையும் நிரந்தரமாக நீக்குங்கள். இதைத் திரும்பப் பெற இயலாது.',
+ agreed:'ஒப்புக்கொள்ளப்பட்டது',pending:'இன்னும் பதிவாகவில்லை',review:'மதிப்பாய்வு',reviewAgree:'மதிப்பாய்வு செய்து ஒப்புக்கொள்',on:'நாள்',
+ pol:'தனியுரிமைக் கொள்கை',terms:'விதிமுறைகள் மற்றும் நிபந்தனைகள்',
+ dlT:'எனது தரவைப் பெற',dlBtn:'admin@yaazhai.in க்கு மின்னஞ்சல்',
+ grvT:'குறை தீர்வு மற்றும் தனியுரிமைத் தொடர்பு',
+ loading:'உங்கள் கணக்கு ஏற்றப்படுகிறது…',loadFail:'எல்லா விவரங்களையும் இப்போது ஏற்ற இயலவில்லை. கிடைத்தவற்றைக் காட்டுகிறோம்.'}
+};
+function ta(){return document.documentElement.lang==='ta'||localStorage.getItem('yaazhai_lang')==='ta'}
+function T(k){var d=L[ta()?'ta':'en'];return d[k]!=null?d[k]:L.en[k]}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+function fmtDate(v){if(!v)return null;var d=new Date(v);return isNaN(d)?null:d.toLocaleDateString(ta()?'ta-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})}
+
+var S={user:null,profile:null,email:'',loaded:false,failed:false,view:'home'};
+function ses(){try{return JSON.parse(localStorage.getItem('yaazhai_session_v3')||'null')}catch(e){return null}}
+function meta(){return (S.user&&S.user.user_metadata)||{}}
+function nameOf(){var m=meta();return (S.profile&&S.profile.full_name)||m.full_name||m.name||''}
+function avatarUrl(){var m=meta();return (S.profile&&S.profile.avatar_url)||m.avatar_url||m.picture||''}
+function isGoogle(){var a=(S.user&&S.user.app_metadata)||{};return a.provider==='google'||(a.providers||[]).indexOf('google')>-1||(S.profile&&S.profile.provider==='google')}
+function avatarHTML(){var u=avatarUrl();return u?'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__avatarSvg">':AVATAR}
+window.__avatarSvg=AVATAR;
+
+/* ---------- chrome ---------- */
+function renderNav(){
+  $('navlinks').innerHTML='<a href="index.html">'+esc(T('home'))+'</a><a href="heritage.html">'+esc(T('exp'))+'</a><button type="button" id="navOut" class="pill">'+esc(T('out'))+'</button>';
+  $('navOut').onclick=async function(){try{await YB.signOut()}catch(e){}location.href='login.html'};
+}
+function renderHero(){
+  var nm=nameOf();
+  $('hero').innerHTML='<div class="hero-row"><div><div class="eyebrow">YAAZHAI</div><h1>'+esc(T('pcTitle'))+'</h1><p>'+esc(T('pcSub'))+'</p></div><div class="badge" aria-hidden="true">'+I.shield+'</div></div>'+
+   '<div class="who"><div class="mini">'+avatarHTML()+'</div><div style="min-width:0"><b>'+esc(nm||S.email)+'</b><span>'+esc(nm?S.email:T('active'))+'</span></div></div>';
+}
+function menu(){
+  var rows=[['personal','user'],['data','data'],['consent','consent'],['download','down'],['grievance','chat']];
+  var key={personal:'m_personal',data:'m_data',consent:'m_consent',download:'m_download',grievance:'m_grv'};
+  return '<ul class="card menu" role="list">'+rows.map(function(r){return '<li><a class="row" href="#'+r[0]+'"><span class="ic">'+I[r[1]]+'</span><span class="tx"><b>'+esc(T(key[r[0]]))+'</b><span>'+esc(T(key[r[0]]+'_s'))+'</span></span>'+I.chev+'</a></li>'}).join('')+'</ul>';
+}
+function backBtn(){return '<a class="back" href="#">'+I.left+esc(T('back'))+'</a>'}
+
+/* ---------- views ---------- */
+function vPersonal(){
+  var nm=nameOf(),created=fmtDate((S.user&&S.user.created_at)||(S.profile&&S.profile.created_at)),verified=!!(S.user&&(S.user.email_confirmed_at||S.user.confirmed_at))||isGoogle();
+  var blocked=!!(S.profile&&S.profile.blocked);
+  return backBtn()+'<section class="card panel"><h2>'+esc(T('m_personal'))+'</h2><p class="lead">'+esc(ta()?'நாங்கள் சேகரித்த உங்கள் பதிவு செய்யப்பட்ட கணக்கு விவரங்கள் இவை.':'The registered account details we have collected from you.')+'</p>'+
+   '<div class="me"><div class="avatar"><div class="face">'+avatarHTML()+'</div></div><div class="nm">'+esc(nm||T('noname'))+'</div><div class="em">'+esc(S.email)+'</div></div>'+
+   '<dl class="facts">'+
+   '<div class="fact"><dt>'+esc(T('name'))+'</dt><dd>'+esc(nm||T('noname'))+'</dd></div>'+
+   '<div class="fact"><dt>'+esc(T('email'))+'</dt><dd>'+esc(S.email)+'</dd></div>'+
+   '<div class="fact"><dt>'+esc(T('status'))+'</dt><dd><span class="tag'+(blocked?' off':'')+'">'+esc(blocked?T('disabled'):T('active'))+'</span></dd></div>'+
+   '<div class="fact"><dt>'+esc(T('created'))+'</dt><dd>'+esc(created||'—')+'</dd></div>'+
+   '<div class="fact"><dt>'+esc(T('verified'))+'</dt><dd><span class="tag'+(verified?'':' warn')+'">'+esc(verified?T('verifiedV'):T('unver'))+'</span></dd></div>'+
+   '<div class="fact"><dt>'+esc(T('method'))+'</dt><dd>'+esc(isGoogle()?T('google'):T('pwd'))+'</dd></div>'+
+   '</dl>'+
+   '<div class="danger-zone"><b>'+I.trash+esc(T('delT'))+'</b><p>'+esc(T('delP'))+'</p><button type="button" class="btn danger" id="openDel">'+esc(T('delT'))+'</button></div></section>';
+}
+function dcard(icon,title,items,note){return '<div class="dcard"><b><i>'+I[icon]+'</i>'+esc(title)+'</b><ul>'+items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(note?'<p class="note">'+esc(note)+'</p>':'')+'</div>'}
+function vData(){
+  return backBtn()+'<section class="card panel"><h2>'+esc(T('m_data'))+'</h2><p class="lead">Here is what YAAZHAI stores about you, as described in our Privacy Policy. We collect only what is reasonably necessary to run the website and provide our services.</p>'+
+   '<div class="dgrid">'+
+   dcard('user','Account and registration information',['Name, where provided (for example from Google sign-in)','Email address','Account identification details','Authentication and login records','Account creation and access timestamps'],'Passwords are handled by the authentication system (Supabase); YAAZHAI does not collect them as plain text.')+
+   dcard('data','Technical and website activity information',['IP address, where available in system logs','Browser, device and operating-system information','Pages and sections visited','Session duration and access timestamps','Website interaction and navigation information','Technical errors and diagnostic records'])+
+   dcard('doc','Payment and subscription information',['Selected pass or subscription details','Transaction reference or UPI transaction ID','Payment confirmation screenshots you voluntarily submit','Registered email address','Subscription activation and expiry information','Payment verification status'],'YAAZHAI never asks for UPI PINs, banking passwords, debit-card PINs or other banking credentials. Please never share them.')+
+   dcard('chat','Communication information',['Name and email address when you contact us','Enquiry details and anything you choose to tell us'])+
+   '</div>'+
+   '<h3>Why we use it</h3><ul class="pts"><li>Account creation, sign-in and access to heritage, VR, AR and 3D experiences</li><li>Verifying UPI payments manually and managing subscription passes</li><li>Monitoring performance and usage, and detecting technical problems or security threats</li><li>Responding to your enquiries, keeping administrative and financial records, and meeting legal obligations</li></ul>'+
+   '<h3>Who helps us process it</h3><p>Authentication and database, website hosting and email service providers, and payment platforms (UPI apps and banks process payment information independently). YAAZHAI does not sell or rent personal information.</p>'+
+   '<div class="callout"><b>Retention.</b> Information is kept only as long as reasonably necessary for the purposes it was collected, and some records may need to be kept where the law, financial records, dispute resolution or security require it.</div>'+
+   '<div class="btns"><button type="button" class="btn ghost" data-yp-open="privacy">'+esc(ta()?'முழு தனியுரிமைக் கொள்கையைப் படிக்க':'Read the full Privacy Policy')+'</button></div></section>';
+}
+function consentRow(kind){
+  var p=S.profile||{},lc=(window.YP&&YP.consent&&YP.consent())||null;
+  var at=(kind==='privacy'?p.privacy_accepted_at:p.terms_accepted_at)||(lc&&lc.status==='agreed'?lc.at:null);
+  var ok=!!at, d=fmtDate(at);
+  return '<div class="crow"><span class="ic">'+(kind==='privacy'?I.shield:I.doc)+'</span><div class="tx"><b>'+esc(kind==='privacy'?T('pol'):T('terms'))+'</b><small>'+(ok?esc(T('agreed'))+(d?' · '+esc(T('on'))+' '+esc(d):''):esc(T('pending')))+'</small></div>'+
+   '<div class="act"><span class="tag'+(ok?'':' warn')+'">'+esc(ok?T('agreed'):T('pending'))+'</span><button type="button" class="btn ghost" data-yp-open="'+kind+'">'+esc(T('review'))+'</button></div></div>';
+}
+function vConsent(){
+  var p=S.profile||{},lc=(window.YP&&YP.consent&&YP.consent())||null;
+  var recorded=!!(p.privacy_accepted_at&&p.terms_accepted_at)||!!(lc&&lc.status==='agreed');
+  return backBtn()+'<section class="card panel"><h2>'+esc(T('m_consent'))+'</h2><p class="lead">The policies you have agreed to while using YAAZHAI. You can read both at any time.</p>'+
+   consentRow('privacy')+consentRow('terms')+
+   (recorded?'':'<div class="btns"><button type="button" class="btn" id="agreeNow">'+esc(T('reviewAgree'))+'</button></div>')+
+   '<h3>Withdraw consent</h3><p>You may withdraw your consent through your account or by writing to <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>. Withdrawal does not affect the lawfulness of processing carried out before the withdrawal. Once we receive a valid request, YAAZHAI will stop the relevant processing unless continued processing is authorised or required by law.</p>'+
+   '<div class="btns"><button type="button" class="btn ghost" data-go-form="consent_withdrawal">'+esc(ta()?'ஒப்புதலைத் திரும்பப் பெறக் கோரு':'Request consent withdrawal')+'</button></div>'+
+   '<h3>Right to nominate</h3><p>You may nominate another individual to exercise your rights under applicable data protection laws in the event of your death or incapacity, subject to applicable legal requirements.</p>'+
+   '<div class="btns"><button type="button" class="btn ghost" data-go-form="nomination">'+esc(ta()?'ஒருவரை நியமிக்க':'Nominate a person')+'</button></div></section>';
+}
+function mailDownload(){
+  var body='Hello YAAZHAI team,\n\nPlease send me a copy of the personal data YAAZHAI holds about me.\n\nRegistered email: '+S.email+'\n\nThank you.';
+  return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Request for a copy of my personal data')+'&body='+encodeURIComponent(body);
+}
+function vDownload(){
+  return backBtn()+'<section class="card panel"><h2>'+esc(T('dlT'))+'</h2><p class="lead">To retrieve a copy of your personal data, please send an email to our privacy team.</p>'+
+   '<div class="contact"><div class="intro">To retrieve your data, mail <b>'+EMAIL+'</b> from your registered email address (<b>'+esc(S.email)+'</b>). We will verify your request and respond within the applicable statutory time limits.</div></div>'+
+   '<div class="btns"><a class="btn" href="'+mailDownload()+'">'+esc(T('dlBtn'))+'</a><button type="button" class="btn ghost" id="copyMail">'+esc(ta()?'முகவரியை நகலெடு':'Copy email address')+'</button></div></section>';
+}
+function vGrievance(){
+  var opts=[['access','Access — a copy of my data'],['correction','Correct my data'],['erasure','Erase my data'],['consent_withdrawal','Withdraw consent'],['nomination','Nominate a person'],['complaint','Privacy complaint'],['other','Something else']];
+  return backBtn()+'<section class="card panel"><h2>'+esc(T('grvT'))+'</h2><p class="lead">For questions concerning personal data, consent withdrawal, data correction, deletion requests or privacy complaints:</p>'+
+   '<div class="contact"><dl>'+
+   '<div class="r"><dt>Organisation</dt><dd>YAAZHAI PUBLICATION</dd></div>'+
+   '<div class="r"><dt>Website</dt><dd><a href="'+SITE+'" target="_blank" rel="noopener">'+SITE+'</a></dd></div>'+
+   '<div class="r"><dt>Email</dt><dd><a href="mailto:'+EMAIL+'">'+EMAIL+'</a></dd></div>'+
+   '<div class="r"><dt>Grievance mechanism</dt><dd>Online privacy request form</dd></div>'+
+   '<div class="sub">Grievance Officer contact</div>'+
+   '<div class="r"><dt>Mail</dt><dd><a href="mailto:'+EMAIL+'">'+EMAIL+'</a></dd></div>'+
+   '<div class="r"><dt>Mobile</dt><dd><a href="tel:+919444138282">'+PHONE+'</a></dd></div>'+
+   '</dl></div>'+
+   '<form class="form" id="reqForm" novalidate><h3>Online privacy request form</h3><p style="font-size:13.5px;color:var(--muted);margin:0">Submit a request or complaint straight to YAAZHAI. We will reply to <b>'+esc(S.email)+'</b>.</p>'+
+   '<label for="reqType">Request type</label><select id="reqType">'+opts.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'}).join('')+'</select>'+
+   '<label for="reqMsg">Details</label><textarea id="reqMsg" maxlength="2000" placeholder="Tell us what you need (optional for access and erasure requests)"></textarea>'+
+   '<div class="btns"><button class="btn" type="submit" id="reqSend">Submit request</button></div><div class="msg" id="reqMsgBox" role="status"></div></form></section>';
+}
+
+function renderViews(){
+  var h=S.view;
+  var html='';
+  if(h==='home')html=menu();
+  else if(h==='personal')html=vPersonal();
+  else if(h==='data')html=vData();
+  else if(h==='consent')html=vConsent();
+  else if(h==='download')html=vDownload();
+  else if(h==='grievance')html=vGrievance();
+  $('views').innerHTML=html;
+  $('hero').style.display=(h==='home')?'':'none';
+  bind();
+}
+function render(){
+  document.documentElement.classList.toggle('yp-is-ta',ta());
+  renderNav();renderHero();renderViews();
+  $('foot').innerHTML='© 2026 YAAZHAI PUBLICATION · <a href="#" data-yp-open="privacy">'+esc(T('pol'))+'</a> · <a href="#" data-yp-open="terms">'+esc(T('terms'))+'</a>';
+}
+
+/* ---------- interactions ---------- */
+function route(){
+  var h=(location.hash||'').replace('#','');
+  S.view=['personal','data','consent','download','grievance'].indexOf(h)>-1?h:'home';
+  renderViews();$('hero').style.display=(S.view==='home')?'':'none';
+  window.scrollTo(0,0);
+}
+function goForm(type){
+  location.hash='#grievance';
+  setTimeout(function(){var s=$('reqType');if(s){s.value=type;var f=$('reqForm');f&&f.scrollIntoView({behavior:'smooth',block:'center'});var m=$('reqMsg');m&&m.focus({preventScroll:true})}},60);
+}
+function bind(){
+  var q=function(s){return document.querySelector(s)};
+  var od=q('#openDel');if(od)od.onclick=openDelete;
+  document.querySelectorAll('[data-go-form]').forEach(function(b){b.onclick=function(){goForm(b.getAttribute('data-go-form'))}});
+  var an=q('#agreeNow');if(an)an.onclick=function(){YP.showGate('ask',function(){try{YB.syncConsent().then(refreshProfile)}catch(e){}render()})};
+  var cm=q('#copyMail');if(cm)cm.onclick=function(){var d=function(){toast(ta()?'நகலெடுக்கப்பட்டது':'Email address copied')};if(navigator.clipboard)navigator.clipboard.writeText(EMAIL).then(d,function(){toast(EMAIL)});else toast(EMAIL)};
+  var f=q('#reqForm');if(f)f.onsubmit=submitReq;
+}
+async function submitReq(e){
+  e.preventDefault();
+  var type=$('reqType').value,msg=$('reqMsg').value.trim(),box=$('reqMsgBox'),btn=$('reqSend');
+  box.className='msg';btn.disabled=true;
+  try{
+    await YB.sendPrivacyRequest(type,msg);
+    box.className='msg show ok';box.textContent='Thank you. Your request has been sent to the YAAZHAI Grievance Officer. We will reply to '+S.email+'.';$('reqMsg').value='';
+  }catch(err){
+    var sub='Privacy request: '+$('reqType').selectedOptions[0].textContent,body=msg+'\n\nRegistered email: '+S.email;
+    box.className='msg show err';
+    box.innerHTML='We could not submit the form online just now. Please <a href="mailto:'+EMAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)+'">email '+EMAIL+'</a> instead.';
+  }
+  btn.disabled=false;
+}
+
+/* delete my account */
+function openDelete(){
+  var m=$('delModal'),sh=$('delSheet');
+  sh.innerHTML='<h2 id="delTitle">'+esc(T('delT'))+'</h2><p>This will permanently delete your YAAZHAI account (<b>'+esc(S.email)+'</b>) and sign you out everywhere.</p>'+
+   '<ul><li>Your login, profile, progress, activity, feedback and pass pre-registrations are removed from YAAZHAI\'s active records.</li><li>YAAZHAI keeps a minimal deletion record — your email, account-creation date and deletion date — for administration and legal compliance, as explained in the Privacy Policy.</li><li>You can create a new account later, but you will not be able to recover this one.</li></ul>'+
+   '<label for="delReason">Reason (optional)</label><select id="delReason"><option value="">Prefer not to say</option><option>I no longer use YAAZHAI</option><option>Privacy concerns</option><option>I created a duplicate account</option><option>Other</option></select>'+
+   '<label for="delConfirm">Type <b>DELETE</b> to confirm</label><input id="delConfirm" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">'+
+   '<div class="msg" id="delMsg" role="alert"></div>'+
+   '<div class="btns"><button type="button" class="btn ghost" id="delCancel">'+(ta()?'ரத்து':'Cancel')+'</button><button type="button" class="btn solid-danger" id="delGo" disabled>'+esc(T('delT'))+'</button></div>';
+  m.classList.add('open');
+  var inp=$('delConfirm'),go=$('delGo');
+  inp.oninput=function(){go.disabled=inp.value.trim().toUpperCase()!=='DELETE'};
+  $('delCancel').onclick=function(){m.classList.remove('open')};
+  m.onpointerdown=function(e){if(e.target===m)m.classList.remove('open')};
+  go.onclick=async function(){
+    var box=$('delMsg');box.className='msg';go.disabled=true;go.textContent='…';
+    try{
+      await YB.deleteMyAccount($('delReason').value);
+      sh.innerHTML='<div style="text-align:center"><div style="width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#eef4ec;border:1px solid #c9dcc6"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#47714d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2 style="color:#8e6347">'+(ta()?'உங்கள் கணக்கு நீக்கப்பட்டது':'Your account has been deleted')+'</h2><p>'+(ta()?'YAAZHAI-ஐப் பயன்படுத்தியதற்கு நன்றி. உங்களை முகப்புப் பக்கத்திற்கு அழைத்துச் செல்கிறோம்.':'Thank you for being part of YAAZHAI. Taking you back to the home page…')+'</p></div>';
+      setTimeout(function(){location.replace('index.html')},2600);
+    }catch(err){
+      var missing=/delete_my_account|function|schema cache|404|PGRST/i.test(String(err&&err.message));
+      box.className='msg show err';
+      box.innerHTML=(missing?'Account deletion is not switched on for this site yet. ':'We could not delete your account just now ('+esc(err&&err.message||'error')+'). ')+'Please email <a href="mailto:'+EMAIL+'?subject='+encodeURIComponent('Delete my YAAZHAI account')+'&body='+encodeURIComponent('Please delete my YAAZHAI account.\nRegistered email: '+S.email)+'">'+EMAIL+'</a> and we will delete it for you.';
+      go.textContent=T('delT');go.disabled=false;
+    }
+  };
+  setTimeout(function(){inp.focus({preventScroll:true})},60);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('delModal').classList.remove('open')});
+
+/* ---------- load ---------- */
+async function refreshProfile(){try{S.profile=await YB.profile();}catch(e){}if(S.view==='consent'||S.view==='personal')renderViews()}
+async function load(){
+  var s=ses();S.email=(s&&s.email)||'';render();
+  var res=await Promise.allSettled([YB.authUser(),YB.profile()]);
+  if(res[0].status==='fulfilled')S.user=res[0].value;else S.failed=true;
+  if(res[1].status==='fulfilled')S.profile=res[1].value;
+  if(S.user&&S.user.email)S.email=String(S.user.email).toLowerCase();
+  if(S.failed&&!S.user&&YB.signedIn&&!YB.signedIn()){location.replace('login.html?next='+encodeURIComponent('privacy-centre.html'));return}
+  S.loaded=true;route();render_hero_only();
+  try{YB.syncConsent().then(function(){return YB.profile()}).then(function(p){if(p){S.profile=p;if(S.view==='consent')renderViews()}})}catch(e){}
+}
+function render_hero_only(){renderNav();renderHero();$('foot').innerHTML='© 2026 YAAZHAI PUBLICATION · <a href="#" data-yp-open="privacy">'+esc(T('pol'))+'</a> · <a href="#" data-yp-open="terms">'+esc(T('terms'))+'</a>'}
+window.addEventListener('hashchange',route);
+new MutationObserver(function(){render();route()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window.addEventListener('yaazhai-language-change',function(){setTimeout(function(){render();route()},30)});
+if(!YB.ready){$('views').innerHTML='<div class="card panel"><p>Sign-in is not configured yet. Add your Supabase URL and key in assets/supabase-config.js.</p></div>'}else{load()}
+})();
+</script>
+<script src="assets/yaazhai-ai.js?v=27" defer></script>
+<link rel="stylesheet" href="assets/mobile-compact-controls.css?v=3">
+</body></html>

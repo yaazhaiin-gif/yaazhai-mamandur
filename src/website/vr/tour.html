@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#bc8c68">
+<title>Mamandur Experience | VR tour</title>
+<meta name="description" content="Full-resolution 360° panoramas of the Mamandur caves.">
+<script>document.documentElement.classList.add("vr-page");</script>
+<script>(function(){try{var s=JSON.parse((localStorage.getItem('yaazhai_session_v3')||sessionStorage.getItem('yaazhai_session_v3'))||'null');if(!s){location.replace('../login.html?next='+encodeURIComponent('vr/index.htm'));}}catch(e){location.replace('../login.html?next='+encodeURIComponent('vr/index.htm'));}})();</script>
+<script>(function(){
+try{var s=JSON.parse((localStorage.getItem('yaazhai_session_v3')||sessionStorage.getItem('yaazhai_session_v3'))||'null');if(!s||!s.email)return;
+var email=String(s.email).toLowerCase(),KEY='yaazhai_time_spent_v3';
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function write(v){localStorage.setItem(KEY,JSON.stringify(v))}
+var all=read(),row=all[email]||{totalMs:0,sessions:0,lastActiveAt:null,vrLaunches:0,vrTimeMs:0,progress:[],features:{}};
+row.vrLaunches=(row.vrLaunches||0)+1;row.lastActiveAt=new Date().toISOString();all[email]=row;write(all);
+var last=Date.now(),active=true;
+function save(){var now=Date.now(),delta=active?Math.max(0,now-last):0;last=now;if(delta<=0)return;var a=read(),r=a[email]||row;r.vrTimeMs=(r.vrTimeMs||0)+delta;r.totalMs=(r.totalMs||0)+delta;r.lastActiveAt=new Date(now).toISOString();a[email]=r;write(a);}
+setInterval(function(){if(document.visibilityState==='visible'){active=true;save()}},10000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){save();active=false}else{active=true;last=Date.now()}});
+window.addEventListener('pagehide',save);window.addEventListener('beforeunload',save);
+window.__yaazhaiVRAnalytics={save:save,email:email};}catch(e){}})();</script>
+<script>window.YAAZHAI_SITE_ROOT='../';</script>
+<link rel="stylesheet" href="css/vr.css?v=2">
+<script src="js/loader-hint.js?v=1"></script>
+<link rel="stylesheet" href="../assets/accessibility.css?v=2"><link rel="stylesheet" href="../assets/yaazhai-ai.css?v=8">
+<script src="../assets/supabase-config.js?v=27"></script><script src="../assets/yaazhai-backend.js?v=27"></script>
+<script src="../language.js" defer></script>
+<script src="../assets/accessibility.js?v=4" defer></script>
+</head>
+<body class="tour">
+<div id="loader" role="status" aria-live="polite" data-lang-ignore="1">
+  <div class="loader-inner">
+    <img class="loader-logo" src="../assets/ai/yaazhai-vr-logo.png" alt="YAAZHAI Virtual Reality" width="290" height="246">
+    <div class="loader-bar"><i id="loadBar"></i></div>
+    <p class="loader-line"><span id="loadMsg">Preparing the tour</span><b id="loadPct">0%</b></p>
+    <p class="loader-sub" id="loadSub"></p>
+    <div class="lh" id="loaderHint" data-lang-ignore="1">
+      <div class="lh-stage" aria-hidden="true">
+        <svg class="lh-cave" viewBox="0 0 440 130" preserveAspectRatio="xMidYMid slice" focusable="false"><g fill="none" stroke="#bc8c68" stroke-opacity=".32" stroke-width="1.4"><path d="M20 130V58c0-30 40-30 40 0v72M90 130V50c0-34 46-34 46 0v80M300 130V50c0-34 46-34 46 0v80M376 130V58c0-30 40-30 40 0v72"/><path d="M0 100h440" stroke-opacity=".18"/></g></svg>
+        <span class="lh-sheen"></span>
+        <span class="lh-spot">
+          <i class="lh-ring r1"></i><i class="lh-ring r2"></i><i class="lh-tap"></i>
+          <svg class="lh-dot" viewBox="-34 -34 68 68" aria-hidden="true" focusable="false"><defs><linearGradient id="lhRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d3b4"/><stop offset=".5" stop-color="#bc8c68"/><stop offset="1" stop-color="#7a5238"/></linearGradient><radialGradient id="lhDisc" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fffaf4"/><stop offset=".7" stop-color="#f6e3d1"/><stop offset="1" stop-color="#e6c9ae"/></radialGradient><path id="lhPetal" d="M0,-12 C5.2,-16.8 5.2,-22.4 0,-25.2 C-5.2,-22.4 -5.2,-16.8 0,-12Z"/></defs><circle r="30" fill="url(#lhRim)"/><circle r="26.4" fill="url(#lhDisc)"/><g fill="none" stroke="rgba(142,99,71,.55)" stroke-width=".8"><use href="#lhPetal" transform="rotate(0)"/><use href="#lhPetal" transform="rotate(30)"/><use href="#lhPetal" transform="rotate(60)"/><use href="#lhPetal" transform="rotate(90)"/><use href="#lhPetal" transform="rotate(120)"/><use href="#lhPetal" transform="rotate(150)"/><use href="#lhPetal" transform="rotate(180)"/><use href="#lhPetal" transform="rotate(210)"/><use href="#lhPetal" transform="rotate(240)"/><use href="#lhPetal" transform="rotate(270)"/><use href="#lhPetal" transform="rotate(300)"/><use href="#lhPetal" transform="rotate(330)"/></g><circle r="12.4" fill="#8e6347" stroke="#fbf1e9" stroke-width=".9"/><text y="5.6" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="#fbf1e9">i</text></svg>
+        </span>
+        <span class="lh-card"><span class="lh-pic"></span><span class="lh-lines"><b class="l0"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b></span></span>
+        <span class="lh-finger"><svg viewBox="0 0 64 64" width="44" height="44"><path d="M27 8c2.4 0 4 1.8 4 4v17l2-.6c2-.6 4 .4 4.6 2.2l.4 1.1 2.4-.7c1.9-.5 3.8.5 4.4 2.3l.3.9 2-.4c2-.4 3.8.9 4.1 2.8.8 5.1.2 9.4-1.7 13.3-1.7 3.4-4.6 5.9-8.4 7.3l-.5.2H27c-3.6-1.4-6.3-3.9-8.3-7.4l-6.4-11.3c-1-1.8-.4-3.9 1.3-4.9 1.6-1-.1-1.2 3.7.6l3.2 1.8V12c0-2.2 1.6-4 4-4z" fill="#fffaf6" stroke="#6d472e" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+      </div>
+      <p class="lh-title"><span class="lh-en">Tap a hotspot to reveal its story</span><span class="lh-ta">கதையை அறிய தகவல் புள்ளியைத் தொடுங்கள்</span></p>
+      <p class="lh-text"><span class="lh-en">Look for the glowing <b class="lh-i">i</b> markers inside the 360° view. Tap one and its information opens.</span><span class="lh-ta">360° காட்சியில் ஒளிரும் <b class="lh-i">i</b> குறிகளைத் தேடுங்கள். ஒன்றைத் தொட்டால் அதன் தகவல் திறக்கும்.</span></p>
+    </div>
+  </div>
+</div>
+<canvas id="gl" tabindex="0" aria-label="360 degree panorama. Drag to look around." data-i-label data-label-en="360 degree panorama. Drag to look around, or use the arrow keys." data-label-ta="360° பனோரமா. சுற்றிப் பார்க்க இழுக்கவும் அல்லது அம்புக்குறி விசைகளைப் பயன்படுத்தவும்."></canvas>
+
+<header id="hud-top" data-lang-ignore="1">
+  <a class="back glass dbtn" href="index.htm" data-i-label data-label-en="Back to the caves" data-label-ta="குகைகளுக்குத் திரும்பு" aria-label="Back to the caves"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="titleblock glass">
+    <button id="caveBtn" type="button" aria-haspopup="true"><span id="caveName">Cave 1</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <span id="sceneName"></span><span id="counter"></span>
+    <div id="caveMenu" role="menu"></div>
+  </div>
+</header>
+
+<nav id="dock" aria-label="Viewer controls" data-lang-ignore="1" data-i-label data-label-en="Viewer controls" data-label-ta="காட்சி கட்டுப்பாடுகள்">
+  <button id="btnVR" type="button" class="vrbtn" data-i-label data-label-en="View in a VR headset" data-label-ta="VR ஹெட்செட்டில் காண்க"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/><circle cx="8" cy="11.5" r=".6" fill="currentColor"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/></svg><span>VR</span></button>
+  <div class="zoomgrp glass" role="group">
+    <button id="zoomIn" type="button" class="dbtn" data-i-label data-label-en="Zoom in" data-label-ta="பெரிதாக்கு"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zoomOut" type="button" class="dbtn" data-i-label data-label-en="Zoom out" data-label-ta="சிறிதாக்கு"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div class="infowrap"><button id="btnInfo" type="button" class="glass dbtn" aria-haspopup="true" data-i-label data-label-en="Information points" data-label-ta="தகவல் புள்ளிகள்"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span id="infoCount" class="badge"></span></button><div id="infoMenu" class="glass" role="menu"></div></div>
+  <button id="btnGyro" type="button" class="glass dbtn" aria-pressed="false" data-i-label data-label-en="Gyro mode" data-label-ta="கைரோ முறை"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="13" rx="1.8"/><path d="M4 9a8 8 0 0 1 4-5M20 9a8 8 0 0 0-4-5"/></svg></button>
+  <button id="btnHide" type="button" class="glass dbtn" data-i-label data-label-en="Hide controls" data-label-ta="கட்டுப்பாடுகளை மறை"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button>
+  <button id="btnSettings" type="button" class="glass dbtn" data-i-label data-label-en="Settings" data-label-ta="அமைப்புகள்"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+  <button id="btnFull" type="button" class="glass dbtn" data-i-label data-label-en="Full screen" data-label-ta="முழுத்திரை"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<div id="strip" class="glass" role="group" data-lang-ignore="1" data-i-label data-label-en="Panoramas in this cave" data-label-ta="இந்தக் குகையின் பனோரமாக்கள்"></div>
+
+<aside id="settings" class="glass" data-lang-ignore="1" data-i-label data-label-en="Settings" data-label-ta="அமைப்புகள்">
+  <div class="set-head"><h2 data-i data-en="Settings" data-ta="அமைப்புகள்">Settings</h2><button id="closeSettings" type="button" class="dbtn" data-i-label data-label-en="Close settings" data-label-ta="அமைப்புகளை மூடு"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="row"><label data-i data-en="Image quality" data-ta="படத் தரம்">Image quality</label>
+    <div class="seg" id="qualitySeg"><button type="button" data-q="auto" data-i data-en="Auto" data-ta="தானியங்கி">Auto</button><button type="button" data-q="ultra">16K</button><button type="button" data-q="high">8K</button></div>
+    <p class="note" id="qualityNote"></p></div>
+  <div class="row"><label for="zoomRange" data-i data-en="Zoom" data-ta="பெரிதாக்கம்">Zoom</label><input id="zoomRange" type="range" min="1" max="4" step="0.01" value="1"><p class="note" data-i data-en="You can also pinch the screen or scroll the mouse wheel." data-ta="திரையைக் கிள்ளியும் (பிஞ்ச்) சுட்டிச் சக்கரத்தை உருட்டியும் பெரிதாக்கலாம்.">You can also pinch the screen or scroll the mouse wheel.</p></div>
+  <div class="row switch"><label for="optArrows" data-i data-en="Guide arrows" data-ta="வழிகாட்டும் அம்புகள்">Guide arrows</label><input id="optArrows" type="checkbox"></div>
+  <div class="row switch"><label for="optHotspots" data-i data-en="Information points" data-ta="தகவல் புள்ளிகள்">Information points</label><input id="optHotspots" type="checkbox"></div>
+  <div class="row switch"><label for="optRotate" data-i data-en="Slow auto-rotate" data-ta="மெதுவான தானியங்கி சுழற்சி">Slow auto-rotate</label><input id="optRotate" type="checkbox"></div>
+  <div class="row switch" id="gyroRow"><label for="optGyro" data-i data-en="Look by moving the phone" data-ta="தொலைபேசியை நகர்த்திப் பார்க்க">Look by moving the phone</label><input id="optGyro" type="checkbox"></div>
+</aside>
+
+<div id="hsOverlay" class="hs-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="hsTitle" data-lang-ignore="1">
+  <div class="hs-card" id="hsCard"><div class="hs-plate">
+    <button id="hsLang" type="button" class="hs-lang" aria-label="Language">தமிழ்</button>
+    <button id="hsClose" type="button" class="hs-x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="hs-media"><div class="hs-stage"><img id="hsImg" alt="" draggable="false"><button id="hsPrev" type="button" class="hs-nav prev" hidden>&#8249;</button><button id="hsNext" type="button" class="hs-nav next" hidden>&#8250;</button></div><p id="hsCap" class="hs-cap"></p><div id="hsDots" class="hs-dots" aria-hidden="true"></div></div>
+    <div class="hs-text"><h2 id="hsTitle"></h2><p id="hsSub" class="hs-sub"></p><div id="hsBody" class="hs-body" tabindex="0"></div></div>
+    <footer class="hs-foot"><button id="hsAudio" type="button" class="hs-audio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#8e6347"/><path d="M9.5 7.5l7 4.5-7 4.5z" fill="#fbf1e9"/></svg><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="hsAudioTxt">AUDIO EXPERIENCE</b></button><img class="hs-logo" src="img/yaazhai-publication.png" alt="YAAZHAI Publication"><button id="hsBack" type="button" class="hs-back"><svg viewBox="0 0 64 40" width="46" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><text x="32" y="22" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="currentColor" stroke="none">360°</text><path d="M8 28c14 8 34 8 48 0"/><path d="M52 24l5 3-6 3"/></svg><b id="hsBackTxt">BACK</b></button></footer>
+  </div></div>
+</div>
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="hint" class="glass" data-lang-ignore="1" data-i data-en="Drag to look around. Pinch or scroll to zoom. Tap an arrow on the ground to move." data-ta="சுற்றிப் பார்க்க இழுக்கவும். பெரிதாக்க கிள்ளவும் அல்லது உருட்டவும். நகர்வதற்கு தரையிலுள்ள அம்பைத் தொடவும்.">Drag to look around. Pinch or scroll to zoom. Tap an arrow on the ground to move.</div>
+<button id="exitCardboard" type="button" class="glass dbtn" data-i-label data-label-en="Exit VR" data-label-ta="VR-இலிருந்து வெளியேறு"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button id="btnShow" type="button" class="glass dbtn" data-i-label data-label-en="Show controls" data-label-ta="கட்டுப்பாடுகளைக் காட்டு"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button>
+
+<script src="js/hotspots.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/tour.js"></script>
+<script src="../assets/yaazhai-ai.js?v=28" defer></script>
+<link rel="stylesheet" href="../assets/mobile-compact-controls.css?v=3">
+</body>
+</html>

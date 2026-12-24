@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#bc8c68">
+<title>Mamandur VR and 3D Experience | YAAZHAI</title>
+<meta name="description" content="Walk through the four Mamandur caves in 360° and explore 3D models of the temple wall and the dvarapalas, in English and Tamil.">
+<script>document.documentElement.classList.add("vr-page","js");</script>
+<script>(function(){try{var s=JSON.parse((localStorage.getItem('yaazhai_session_v3')||sessionStorage.getItem('yaazhai_session_v3'))||'null');if(!s){location.replace('../login.html?next='+encodeURIComponent('vr/index.htm'));}}catch(e){location.replace('../login.html?next='+encodeURIComponent('vr/index.htm'));}})();</script>
+<script>(function(){
+try{var s=JSON.parse((localStorage.getItem('yaazhai_session_v3')||sessionStorage.getItem('yaazhai_session_v3'))||'null');if(!s||!s.email)return;
+var email=String(s.email).toLowerCase(),KEY='yaazhai_time_spent_v3';
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function write(v){localStorage.setItem(KEY,JSON.stringify(v))}
+var all=read(),row=all[email]||{totalMs:0,sessions:0,lastActiveAt:null,vrLaunches:0,vrTimeMs:0,progress:[],features:{}};
+row.vrLaunches=(row.vrLaunches||0)+1;row.lastActiveAt=new Date().toISOString();all[email]=row;write(all);
+var last=Date.now(),active=true;
+function save(){var now=Date.now(),delta=active?Math.max(0,now-last):0;last=now;if(delta<=0)return;var a=read(),r=a[email]||row;r.vrTimeMs=(r.vrTimeMs||0)+delta;r.totalMs=(r.totalMs||0)+delta;r.lastActiveAt=new Date(now).toISOString();a[email]=r;write(a);}
+setInterval(function(){if(document.visibilityState==='visible'){active=true;save()}},10000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){save();active=false}else{active=true;last=Date.now()}});
+window.addEventListener('pagehide',save);window.addEventListener('beforeunload',save);
+window.__yaazhaiVRAnalytics={save:save,email:email};}catch(e){}})();</script>
+<script>window.YAAZHAI_SITE_ROOT='../';</script>
+<link rel="stylesheet" href="css/vr.css?v=2">
+<link rel="stylesheet" href="css/vr-extras.css?v=1"><link rel="stylesheet" href="../assets/yaazhai-growth.css?v=28">
+<script src="js/loader-hint.js?v=1"></script>
+<link rel="stylesheet" href="../assets/accessibility.css?v=2"><link rel="stylesheet" href="../assets/yaazhai-ai.css?v=8">
+<script src="../assets/supabase-config.js?v=27"></script><script src="../assets/yaazhai-backend.js?v=27"></script>
+<script src="../language.js" defer></script>
+<script src="../assets/accessibility.js?v=4" defer></script>
+</head>
+<body class="catalog immersive">
+<div id="loader" role="status" aria-live="polite" data-lang-ignore="1">
+  <div class="loader-inner">
+    <img class="loader-logo" src="../assets/ai/yaazhai-vr-logo.png" alt="YAAZHAI Virtual Reality" width="290" height="246">
+    <div class="loader-bar"><i id="loadBar"></i></div>
+    <p class="loader-line"><span id="loadMsg">Opening the Mamandur experience</span><b id="loadPct">0%</b></p>
+    <p class="loader-sub" id="loadSub"></p>
+    <div class="lh" id="loaderHint" data-lang-ignore="1">
+      <div class="lh-stage" aria-hidden="true">
+        <svg class="lh-cave" viewBox="0 0 440 130" preserveAspectRatio="xMidYMid slice" focusable="false"><g fill="none" stroke="#bc8c68" stroke-opacity=".32" stroke-width="1.4"><path d="M20 130V58c0-30 40-30 40 0v72M90 130V50c0-34 46-34 46 0v80M300 130V50c0-34 46-34 46 0v80M376 130V58c0-30 40-30 40 0v72"/><path d="M0 100h440" stroke-opacity=".18"/></g></svg>
+        <span class="lh-sheen"></span>
+        <span class="lh-spot">
+          <i class="lh-ring r1"></i><i class="lh-ring r2"></i><i class="lh-tap"></i>
+          <svg class="lh-dot" viewBox="-34 -34 68 68" aria-hidden="true" focusable="false"><defs><linearGradient id="lhRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d3b4"/><stop offset=".5" stop-color="#bc8c68"/><stop offset="1" stop-color="#7a5238"/></linearGradient><radialGradient id="lhDisc" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fffaf4"/><stop offset=".7" stop-color="#f6e3d1"/><stop offset="1" stop-color="#e6c9ae"/></radialGradient><path id="lhPetal" d="M0,-12 C5.2,-16.8 5.2,-22.4 0,-25.2 C-5.2,-22.4 -5.2,-16.8 0,-12Z"/></defs><circle r="30" fill="url(#lhRim)"/><circle r="26.4" fill="url(#lhDisc)"/><g fill="none" stroke="rgba(142,99,71,.55)" stroke-width=".8"><use href="#lhPetal" transform="rotate(0)"/><use href="#lhPetal" transform="rotate(30)"/><use href="#lhPetal" transform="rotate(60)"/><use href="#lhPetal" transform="rotate(90)"/><use href="#lhPetal" transform="rotate(120)"/><use href="#lhPetal" transform="rotate(150)"/><use href="#lhPetal" transform="rotate(180)"/><use href="#lhPetal" transform="rotate(210)"/><use href="#lhPetal" transform="rotate(240)"/><use href="#lhPetal" transform="rotate(270)"/><use href="#lhPetal" transform="rotate(300)"/><use href="#lhPetal" transform="rotate(330)"/></g><circle r="12.4" fill="#8e6347" stroke="#fbf1e9" stroke-width=".9"/><text y="5.6" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="#fbf1e9">i</text></svg>
+        </span>
+        <span class="lh-card"><span class="lh-pic"></span><span class="lh-lines"><b class="l0"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b></span></span>
+        <span class="lh-finger"><svg viewBox="0 0 64 64" width="44" height="44"><path d="M27 8c2.4 0 4 1.8 4 4v17l2-.6c2-.6 4 .4 4.6 2.2l.4 1.1 2.4-.7c1.9-.5 3.8.5 4.4 2.3l.3.9 2-.4c2-.4 3.8.9 4.1 2.8.8 5.1.2 9.4-1.7 13.3-1.7 3.4-4.6 5.9-8.4 7.3l-.5.2H27c-3.6-1.4-6.3-3.9-8.3-7.4l-6.4-11.3c-1-1.8-.4-3.9 1.3-4.9 1.6-1-.1-1.2 3.7.6l3.2 1.8V12c0-2.2 1.6-4 4-4z" fill="#fffaf6" stroke="#6d472e" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+      </div>
+      <p class="lh-title"><span class="lh-en">Tap a hotspot to reveal its story</span><span class="lh-ta">கதையை அறிய தகவல் புள்ளியைத் தொடுங்கள்</span></p>
+      <p class="lh-text"><span class="lh-en">Look for the glowing <b class="lh-i">i</b> markers inside the 360° view. Tap one and its information opens.</span><span class="lh-ta">360° காட்சியில் ஒளிரும் <b class="lh-i">i</b> குறிகளைத் தேடுங்கள். ஒன்றைத் தொட்டால் அதன் தகவல் திறக்கும்.</span></p>
+    </div>
+  </div>
+</div>
+<header class="vhead" id="vhead" data-lang-ignore="1">
+  <a class="vlogo" href="../index.html#vr" aria-label="YAAZHAI Publication"><img src="img/yaazhai-publication.png" alt="YAAZHAI Publication" width="170" height="73"></a>
+  <nav class="vnav" aria-label="VR">
+    <a href="../heritage.html"><span class="en">Heritage</span><span class="ta">பாரம்பரியம்</span></a><a href="#cave-1"><span class="en">The caves</span><span class="ta">குகைகள்</span></a><a href="#explore"><span class="en">How to explore</span><span class="ta">எப்படிப் பார்ப்பது</span></a>
+  </nav>
+</header>
+<main id="top" data-lang-ignore="1">
+  <section class="vhero">
+    <canvas id="heroGL" aria-hidden="true"></canvas><div class="hero-poster" aria-hidden="true"></div><div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-in">
+      <h1 class="rv"><span class="logo-plate"><img class="hero-logo" src="img/mamandur-experience-clean.png" alt="Mamandur Experience" width="1640" height="544"></span></h1>
+      <div class="section-label rv"><span class="en">The VR and 3D experience</span><span class="ta">VR மற்றும் 3D அனுபவம்</span></div>
+      <p class="lede rv"><span class="en">Four rock-cut caves, captured in 360° at full resolution, with 3D models of the temple wall and its guardian figures. Walk in from the approach path, then step close to the carving.</span><span class="ta">நான்கு குடைவரைக் குகைகள் முழுத் தெளிவுத்திறனில் 360°-இல் பதிவு செய்யப்பட்டுள்ளன; கோயில் சுவர் மற்றும் அதன் காவல் உருவங்களின் 3D மாதிரிகளும் உள்ளன. அணுகுபாதையிலிருந்து உள்ளே நடந்து, செதுக்கல்களை அருகில் காணுங்கள்.</span></p>
+      <div class="actions rv"><a class="btn primary" href="tour.html?cave=1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/><circle cx="8" cy="11.5" r=".6" fill="currentColor"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/></svg><span class="en">START WITH CAVE 1</span><span class="ta">குகை 1-இல் தொடங்குக</span></a><a class="btn secondary light" href="#cave-1"><span class="en">BROWSE THE CAVES</span><span class="ta">குகைகளைப் பாருங்கள்</span></a></div>
+      <div class="marks rv" aria-hidden="false"><span class="chip"><img src="../assets/ai/yaazhai-vr-logo.png" alt="YAAZHAI Virtual Reality" width="120" height="102"></span><span class="chip"><img src="img/yaazhai-3d.png" alt="YAAZHAI 3D Experience" width="120" height="98"></span></div>
+    </div>
+    <a class="cue" href="#cave-1" aria-label="Scroll to the caves"><i></i></a>
+  </section>
+  <section class="chapter has3d" id="cave-1">
+    <div class="ch-bg" style="background-image:url(../assets/mamandur/field_photos/cave1/wide_view.webp)" role="img" aria-label="Cave 1 at Mamandur"></div><div class="ch-shade"></div>
+    <div class="ch-inner">
+      <div class="ch-head rv"><span class="ch-num" aria-hidden="true">1</span><div><div class="section-label"><span class="en">Cave 1 of 4</span><span class="ta">4 குகைகளில் 1</span></div><h2><span class="en">Cave 1</span><span class="ta">குகை 1</span></h2><p class="blurb"><span class="en">A Mahendra-style Pallava cave facing east, with an ardha mandapa, two massive pillars carrying lotus medallions, and a shrine with a Vishnu attribution.</span><span class="ta">கிழக்கு நோக்கிய மகேந்திர பாணிப் பல்லவக் குகை. தாமரைப் பதக்கங்களுடன் கூடிய இரண்டு பெரிய தூண்களுடன் அர்த்த மண்டபமும், விஷ்ணுவுடன் இணைத்துக் கூறப்படும் கருவறையும் உள்ளன.</span></p></div></div>
+      <div class="ch-row">
+      <div class="panel pano rv">
+        <header><span class="chip sm"><img class="plogo" src="../assets/ai/yaazhai-vr-logo.png" alt="YAAZHAI Virtual Reality" width="120" height="102"></span><div><h3><span class="en">360° VR tour</span><span class="ta">360° VR சுற்றுப்பயணம்</span></h3><p><span class="en">3 panoramas in full resolution, linked by guide arrows</span><span class="ta">3 பனோரமாக்கள் முழுத் தெளிவுத்திறனில், வழிகாட்டும் அம்புகளால் இணைக்கப்பட்டவை</span></p></div></header>
+        <div class="scenes n3"><a class="scene" href="tour.html?cave=1&amp;scene=1"><img src="img/thumbs/c1s0.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>1</b><span><span class="en">Approach</span><span class="ta">அணுகுபாதை</span></span></a><a class="scene" href="tour.html?cave=1&amp;scene=2"><img src="img/thumbs/c1s1.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>2</b><span><span class="en">Facade</span><span class="ta">முகப்பு</span></span></a><a class="scene" href="tour.html?cave=1&amp;scene=3"><img src="img/thumbs/c1s2.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>3</b><span><span class="en">Inside the cave</span><span class="ta">குகையின் உள்ளே</span></span></a></div>
+        <a class="btn primary" href="tour.html?cave=1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/><circle cx="8" cy="11.5" r=".6" fill="currentColor"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/></svg><span class="en">ENTER THE 360° TOUR</span><span class="ta">360° சுற்றுப்பயணத்தில் நுழைக</span></a>
+      </div>
+      <div class="panel model rv">
+        <header><span class="chip sm"><img class="plogo" src="img/yaazhai-3d.png" alt="YAAZHAI 3D Experience" width="120" height="98"></span><div><h3><span class="en">3D experience</span><span class="ta">3D அனுபவம்</span></h3><p><span class="en">A photogrammetry model of the Cave 1 temple wall. Orbit it, turn it, and zoom into the carved surface.</span><span class="ta">குகை 1 கோயில் சுவரின் ஃபோட்டோகிராமெட்ரி மாதிரி. சுழற்றித் திருப்பி, செதுக்கப்பட்ட மேற்பரப்பில் பெரிதாக்கிப் பாருங்கள்.</span></p></div></header>
+        <div class="models m1"><a class="mc" href="model.html?m=cave1"><img src="img/models/cave1.jpg" alt="" width="528" height="624" loading="lazy" decoding="async"><span class="mn"><span class="en">Cave 1 temple wall</span><span class="ta">குகை 1 கோயில் சுவர்</span></span><span class="mp"><span class="en">Photogrammetry model</span><span class="ta">ஃபோட்டோகிராமெட்ரி மாதிரி</span></span></a></div>
+        <a class="btn secondary light" href="model.html?m=cave1"><span class="cube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/></svg></span><span class="en">EXPLORE IN 3D</span><span class="ta">3D-இல் ஆராயுங்கள்</span></a>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter has3d" id="cave-2">
+    <div class="ch-bg" style="background-image:url(../assets/mamandur/field_photos/cave2/wide_view.webp)" role="img" aria-label="Cave 2 at Mamandur"></div><div class="ch-shade"></div>
+    <div class="ch-inner">
+      <div class="ch-head rv"><span class="ch-num" aria-hidden="true">2</span><div><div class="section-label"><span class="en">Cave 2 of 4</span><span class="ta">4 குகைகளில் 2</span></div><h2><span class="en">Cave 2</span><span class="ta">குகை 2</span></h2><p class="blurb"><span class="en">The Rudravalisvaram Temple: a three-shrine cave attributed to Mahendravarman I, with two later Chola inscriptions inside.</span><span class="ta">ருத்ரவாலீஸ்வரம் கோயில்: மகேந்திரவர்மனுடன் இணைத்துக் கூறப்படும் மூன்று சன்னதிக் குகை. உள்ளே பிற்காலச் சோழர் கல்வெட்டுகள் இரண்டு உள்ளன.</span></p></div></div>
+      <div class="ch-row">
+      <div class="panel pano rv">
+        <header><span class="chip sm"><img class="plogo" src="../assets/ai/yaazhai-vr-logo.png" alt="YAAZHAI Virtual Reality" width="120" height="102"></span><div><h3><span class="en">360° VR tour</span><span class="ta">360° VR சுற்றுப்பயணம்</span></h3><p><span class="en">2 panoramas in full resolution, linked by guide arrows</span><span class="ta">2 பனோரமாக்கள் முழுத் தெளிவுத்திறனில், வழிகாட்டும் அம்புகளால் இணைக்கப்பட்டவை</span></p></div></header>
+        <div class="scenes n2"><a class="scene" href="tour.html?cave=2&amp;scene=1"><img src="img/thumbs/c2s0.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>1</b><span><span class="en">Approach</span><span class="ta">அணுகுபாதை</span></span></a><a class="scene" href="tour.html?cave=2&amp;scene=2"><img src="img/thumbs/c2s1.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>2</b><span><span class="en">Grilled facade</span><span class="ta">இரும்புக் கிராதி முகப்பு</span></span></a></div>
+        <a class="btn primary" href="tour.html?cave=2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/><circle cx="8" cy="11.5" r=".6" fill="currentColor"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/></svg><span class="en">ENTER THE 360° TOUR</span><span class="ta">360° சுற்றுப்பயணத்தில் நுழைக</span></a>
+      </div>
+      <div class="panel model rv">
+        <header><span class="chip sm"><img class="plogo" src="img/yaazhai-3d.png" alt="YAAZHAI 3D Experience" width="120" height="98"></span><div><h3><span class="en">3D experience: the dvarapalas</span><span class="ta">3D அனுபவம்: துவாரபாலகர்கள்</span></h3><p><span class="en">Three guardian figures captured as 3D models: Shiva at the central shrine, Brahma at the southern and Vishnu at the northern.</span><span class="ta">மூன்று காவல் உருவங்கள் 3D மாதிரிகளாகப் பதிவு செய்யப்பட்டுள்ளன: மையச் சன்னதியில் சிவன், தெற்கில் பிரம்மா, வடக்கில் விஷ்ணு.</span></p></div></header>
+        <div class="models m3"><a class="mc" href="model.html?m=shiva"><img src="img/models/shiva.jpg" alt="" width="528" height="624" loading="lazy" decoding="async"><span class="mn"><span class="en">Shiva dvarapalaka</span><span class="ta">சிவன் துவாரபாலகர்</span></span><span class="mp"><span class="en">Central shrine</span><span class="ta">மையச் சன்னதி</span></span></a><a class="mc" href="model.html?m=brahma"><img src="img/models/brahma.jpg" alt="" width="528" height="624" loading="lazy" decoding="async"><span class="mn"><span class="en">Brahma dvarapalaka</span><span class="ta">பிரம்மா துவாரபாலகர்</span></span><span class="mp"><span class="en">Southern shrine</span><span class="ta">தெற்குச் சன்னதி</span></span></a><a class="mc" href="model.html?m=vishnu"><img src="img/models/vishnu.jpg" alt="" width="528" height="624" loading="lazy" decoding="async"><span class="mn"><span class="en">Vishnu dvarapalaka</span><span class="ta">விஷ்ணு துவாரபாலகர்</span></span><span class="mp"><span class="en">Northern shrine</span><span class="ta">வடக்குச் சன்னதி</span></span></a></div>
+        <a class="btn secondary light" href="model.html?m=shiva"><span class="cube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/></svg></span><span class="en">EXPLORE IN 3D</span><span class="ta">3D-இல் ஆராயுங்கள்</span></a>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter only360" id="cave-3">
+    <div class="ch-bg" style="background-image:url(../assets/mamandur/field_photos/cave3/long_view.webp)" role="img" aria-label="Cave 3 at Mamandur"></div><div class="ch-shade"></div>
+    <div class="ch-inner">
+      <div class="ch-head rv"><span class="ch-num" aria-hidden="true">3</span><div><div class="section-label"><span class="en">Cave 3 of 4</span><span class="ta">4 குகைகளில் 3</span></div><h2><span class="en">Cave 3</span><span class="ta">குகை 3</span></h2><p class="blurb"><span class="en">The larger unfinished cave, from the time of Narasimhavarman I: seven pillars on the eastern facade and five shrine cells on the back wall.</span><span class="ta">முதலாம் நரசிம்மவர்மன் காலத்தைச் சேர்ந்த பெரிய முடிக்கப்படாத குகை. கிழக்கு முகப்பில் ஏழு தூண்களும், பின்சுவரில் ஐந்து சன்னதி அறைகளும் உள்ளன.</span></p></div></div>
+      <div class="ch-row">
+      <div class="panel pano rv">
+        <header><span class="chip sm"><img class="plogo" src="../assets/ai/yaazhai-vr-logo.png" alt="YAAZHAI Virtual Reality" width="120" height="102"></span><div><h3><span class="en">360° VR tour</span><span class="ta">360° VR சுற்றுப்பயணம்</span></h3><p><span class="en">4 panoramas in full resolution, linked by guide arrows</span><span class="ta">4 பனோரமாக்கள் முழுத் தெளிவுத்திறனில், வழிகாட்டும் அம்புகளால் இணைக்கப்பட்டவை</span></p></div></header>
+        <div class="scenes n4"><a class="scene" href="tour.html?cave=3&amp;scene=1"><img src="img/thumbs/c3s0.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>1</b><span><span class="en">Approach path</span><span class="ta">அணுகுபாதை</span></span></a><a class="scene" href="tour.html?cave=3&amp;scene=2"><img src="img/thumbs/c3s1.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>2</b><span><span class="en">Platform and facade</span><span class="ta">மேடையும் முகப்பும்</span></span></a><a class="scene" href="tour.html?cave=3&amp;scene=3"><img src="img/thumbs/c3s2.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>3</b><span><span class="en">Pillared corridor</span><span class="ta">தூண்கள் கொண்ட நடைபாதை</span></span></a><a class="scene" href="tour.html?cave=3&amp;scene=4"><img src="img/thumbs/c3s3.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>4</b><span><span class="en">Inner hall</span><span class="ta">உள் மண்டபம்</span></span></a></div>
+        <a class="btn primary" href="tour.html?cave=3"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/><circle cx="8" cy="11.5" r=".6" fill="currentColor"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/></svg><span class="en">ENTER THE 360° TOUR</span><span class="ta">360° சுற்றுப்பயணத்தில் நுழைக</span></a>
+      </div>
+      
+      </div>
+    </div>
+  </section>
+  <section class="chapter only360" id="cave-4">
+    <div class="ch-bg" style="background-image:url(../assets/mamandur/field_photos/cave4/three_quarter_view.webp)" role="img" aria-label="Cave 4 at Mamandur"></div><div class="ch-shade"></div>
+    <div class="ch-inner">
+      <div class="ch-head rv"><span class="ch-num" aria-hidden="true">4</span><div><div class="section-label"><span class="en">Cave 4 of 4</span><span class="ta">4 குகைகளில் 4</span></div><h2><span class="en">Cave 4</span><span class="ta">குகை 4</span></h2><p class="blurb"><span class="en">The smaller unfinished cave, southernmost of the four, with two pillars, two pilasters and three intended shrine cells. A natural rock fault likely stopped the work.</span><span class="ta">நான்கு குகைகளில் தெற்கே உள்ள சிறிய முடிக்கப்படாத குகை. இரண்டு தூண்கள், இரண்டு சுவர்த்தூண்கள், மூன்று திட்டமிட்ட சன்னதி அறைகள் உள்ளன. இயற்கைப் பாறைப் பிளவே பணியை நிறுத்தியிருக்கலாம்.</span></p></div></div>
+      <div class="ch-row">
+      <div class="panel pano rv">
+        <header><span class="chip sm"><img class="plogo" src="../assets/ai/yaazhai-vr-logo.png" alt="YAAZHAI Virtual Reality" width="120" height="102"></span><div><h3><span class="en">360° VR tour</span><span class="ta">360° VR சுற்றுப்பயணம்</span></h3><p><span class="en">1 panorama in full resolution, linked by guide arrows</span><span class="ta">1 பனோரமா முழுத் தெளிவுத்திறனில், வழிகாட்டும் அம்புகளால் இணைக்கப்பட்டவை</span></p></div></header>
+        <div class="scenes n1"><a class="scene" href="tour.html?cave=4&amp;scene=1"><img src="img/thumbs/c4s0.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"><b>1</b><span><span class="en">Facade</span><span class="ta">முகப்பு</span></span></a></div>
+        <a class="btn primary" href="tour.html?cave=4"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/><circle cx="8" cy="11.5" r=".6" fill="currentColor"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/></svg><span class="en">ENTER THE 360° TOUR</span><span class="ta">360° சுற்றுப்பயணத்தில் நுழைக</span></a>
+      </div>
+      
+      </div>
+    </div>
+  </section>
+  <section class="explore" id="explore">
+    <div class="wrapx">
+    <div class="section-label"><span class="en">Controls</span><span class="ta">கட்டுப்பாடுகள்</span></div>
+    <h2><span class="en">Three ways to explore</span><span class="ta">பார்ப்பதற்கான மூன்று வழிகள்</span></h2>
+    <div class="ways">
+      <div class="card rv"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v6c0 .8-.7 1.5-1.5 1.5h-4.2c-.5 0-1-.3-1.3-.7l-.6-1.1a1.5 1.5 0 0 0-2.8 0l-.6 1.1c-.3.4-.8.7-1.3.7H4.5C3.7 16 3 15.3 3 14.5z"/></svg></span><h3><span class="en">In a headset</span><span class="ta">ஹெட்செட்டில்</span></h3><p><span class="en">Open this page in the headset browser, choose a cave and press the VR button. Point a controller at an arrow on the floor and squeeze the trigger to move.</span><span class="ta">ஹெட்செட் உலாவியில் இந்தப் பக்கத்தைத் திறந்து, ஒரு குகையைத் தேர்ந்தெடுத்து VR பொத்தானை அழுத்துங்கள். தரையிலுள்ள அம்பை நோக்கி கட்டுப்பாட்டுக் கருவியைச் சுட்டி, டிரிக்கரை அழுத்தி நகருங்கள்.</span></p></div>
+      <div class="card rv"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span><h3><span class="en">On a phone</span><span class="ta">தொலைபேசியில்</span></h3><p><span class="en">Drag to look around, pinch to zoom, or switch on gyro mode to turn with your body. In the 3D models, drag to turn and pinch to zoom.</span><span class="ta">சுற்றிப் பார்க்க இழுக்கவும்; பெரிதாக்க கிள்ளவும்; உடலுடன் திரும்ப கைரோ முறையை இயக்கவும். 3D மாதிரிகளில் திருப்ப இழுக்கவும், பெரிதாக்க கிள்ளவும்.</span></p></div>
+      <div class="card rv"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M8 20h8M12 16v4"/></svg></span><h3><span class="en">On a computer</span><span class="ta">கணினியில்</span></h3><p><span class="en">Drag to look, scroll to zoom, and click the arrows. Arrow keys also pan, the plus and minus keys zoom, and H hides the controls.</span><span class="ta">பார்க்க இழுக்கவும்; பெரிதாக்க உருட்டவும்; அம்புகளைச் சொடுக்கவும். அம்புக்குறி விசைகள் திருப்பும்; + மற்றும் − விசைகள் பெரிதாக்கும்; H கட்டுப்பாடுகளை மறைக்கும்.</span></p></div>
+    </div>
+    <p class="a11y-note"><span class="en">Text size, contrast and brightness can be changed with the Accessibility button, and the language button switches the whole experience between English and Tamil.</span><span class="ta">எழுத்து அளவு, மாறுபாடு, பிரகாசம் ஆகியவற்றை அணுகல் பொத்தானால் மாற்றலாம்; மொழிப் பொத்தான் முழு அனுபவத்தையும் ஆங்கிலம் மற்றும் தமிழுக்கு மாற்றும்.</span></p>
+    </div>
+  </section>
+  <section class="vr-fb yg-fb-section" id="feedback" data-lang-ignore="1"><div id="yaazhaiFeedback"></div></section>
+</main>
+<footer class="site-foot" data-lang-ignore="1">
+  <div class="foot-logos"><img src="img/yaazhai-publication.png" alt="YAAZHAI Publication" width="200" height="86"><img src="img/mamandur-experience.png" alt="Mamandur Experience" width="240" height="80"><img src="../assets/ai/yaazhai-vr-logo.png" alt="YAAZHAI Virtual Reality" width="100" height="85"><img src="img/yaazhai-3d.png" alt="YAAZHAI 3D Experience" width="100" height="82"></div>
+  <p><span class="en">Mamandur Experience, a YAAZHAI 360° VR and 3D tour.</span><span class="ta">மாமண்டூர் அனுபவம், YAAZHAI-யின் 360° VR மற்றும் 3D சுற்றுப்பயணம்.</span></p>
+  <a href="../heritage.html"><span class="en">Back to the heritage page</span><span class="ta">பாரம்பரியப் பக்கத்திற்குத் திரும்ப</span></a>
+</footer>
+<script src="js/engine.js"></script>
+<script>
+(function(){var l=document.getElementById('loader'),bar=document.getElementById('loadBar'),pct=document.getElementById('loadPct');
+var imgs=[].slice.call(document.querySelectorAll('.hero-logo')),total=imgs.length+1,done=0,t0=Date.now(),finished=false;
+function finish(){if(finished)return;finished=true;setTimeout(function(){l.classList.add('hide');l.setAttribute('aria-hidden','true');document.body.classList.add('ready');},Math.max(0,800-(Date.now()-t0)));}
+function tick(){done++;var p=Math.min(1,done/total);bar.style.transform='scaleX('+p+')';pct.textContent=Math.round(p*100)+'%';if(done>=total)finish();}
+window.__heroDone=tick;imgs.forEach(function(im){if(im.complete)tick();else{im.addEventListener('load',tick);im.addEventListener('error',tick);}});setTimeout(finish,8000);
+/* header + reveal */
+var hd=document.getElementById('vhead');function sc(){hd.classList.toggle('solid',scrollY>40);}addEventListener('scroll',sc,{passive:true});sc();
+var rv=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});rv.forEach(function(el){io.observe(el);});}else rv.forEach(function(el){el.classList.add('in');});
+/* gentle parallax on chapter backgrounds */
+var bgs=[].slice.call(document.querySelectorAll('.ch-bg')),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function par(){if(reduce)return;var h=innerHeight;bgs.forEach(function(b){var r=b.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;b.style.transform='translate3d(0,'+((r.top+r.height/2-h/2)*-0.12).toFixed(1)+'px,0) scale(1.18)';});}
+addEventListener('scroll',par,{passive:true});addEventListener('resize',par);par();})();
+</script>
+<script src="js/hero.js"></script>
+<script src="js/btn-gesture.js?v=1"></script>
+<script src="../assets/yaazhai-config.js"></script>
+<script src="../assets/yaazhai-growth.js?v=28" defer></script>
+<script src="../assets/yaazhai-ai.js?v=28" defer></script>
+<link rel="stylesheet" href="../assets/mobile-compact-controls.css?v=3">
+</body>
+</html>

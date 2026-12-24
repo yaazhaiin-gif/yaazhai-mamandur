@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /supabase/
+Disallow: /tools/
+
+Sitemap: https://yaazhaisite.vercel.app/sitemap.xml

@@ -1,0 +1,19 @@
+/* Gentle "tap me" guidance for key buttons: pulsing ring + a tapping hand */
+.cta-hint{position:relative;overflow:visible}
+.cta-hint::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid rgba(188,140,104,.75);pointer-events:none;animation:ctaRing 2.4s ease-out infinite}
+.cta-hint::before{content:"";position:absolute;right:14px;bottom:-26px;width:34px;height:34px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M13%203.5a2.2%202.2%200%200%201%204.4%200V14l1.2-.3a2%202%200%200%201%202.4%201.4l.2.6%201.1-.2a2%202%200%200%201%202.3%201.6l.1.5%201-.1a2%202%200%200%201%202.2%202V22c0%204.6-3.4%208.5-8.6%208.5h-2.2c-3%200-4.8-1.2-6.6-3.8L5%2021.9a2%202%200%200%201%203-2.6l3%202.8V3.5z%22%20fill%3D%22%23fbf1e9%22%20stroke%3D%22%238e6347%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") no-repeat center/contain;filter:drop-shadow(0 4px 6px rgba(60,35,20,.35));animation:ctaTap 2.4s ease-in-out infinite}
+.cta-seen::after,.cta-seen::before,.cta-paused::after,.cta-paused::before{animation:none;opacity:0}
+@keyframes ctaRing{0%{transform:scale(.97);opacity:.9}70%,100%{transform:scale(1.12,1.35);opacity:0}}
+@keyframes ctaTap{0%,55%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(-4px,-9px) scale(1)}38%{transform:translate(-4px,-3px) scale(.92)}}
+@media(prefers-reduced-motion:reduce){.cta-hint::after{animation:none;opacity:.7;transform:none}.cta-hint::before{animation:none}}
+@media(max-width:700px){.cta-hint::before{right:10px;bottom:-24px;width:30px;height:30px}}
+
+/* "Enter 360° VR" — clear light ring, tapping hand and a soft shine on the dark section */
+#enter-vr a.btn.primary.cta-hint{display:inline-block;margin-bottom:34px;background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);background-size:260% 100%;background-repeat:no-repeat;animation:ctaShine 3.2s ease-in-out infinite}
+#enter-vr a.btn.primary.cta-hint::after{border-color:rgba(255,250,246,.92);inset:-6px;animation:ctaRingLight 2.2s ease-out infinite}
+#enter-vr a.btn.primary.cta-hint::before{right:20%;bottom:-34px;width:42px;height:42px;animation:ctaTapEnter 2.2s ease-in-out infinite}
+@keyframes ctaShine{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+@keyframes ctaRingLight{0%{transform:scale(.98);opacity:.95}70%,100%{transform:scale(1.1,1.5);opacity:0}}
+@keyframes ctaTapEnter{0%,55%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(-5px,-14px) scale(1)}38%{transform:translate(-5px,-8px) scale(.9)}}
+#enter-vr a.btn.primary.cta-seen,#enter-vr a.btn.primary.cta-paused{animation:none}
+@media(prefers-reduced-motion:reduce){#enter-vr a.btn.primary.cta-hint{animation:none}#enter-vr a.btn.primary.cta-hint::after{animation:none;opacity:.8}#enter-vr a.btn.primary.cta-hint::before{animation:none}}

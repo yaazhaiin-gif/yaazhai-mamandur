@@ -1,0 +1,88 @@
+/* YAAZHAI — Cave 1 360° portal (sits directly above "Now enter the 360° experience") */
+.c1p{--lens:clamp(250px,72vw,350px);--cu:#bc8c68;--cu-l:#f2d3b4;--cu-d:#7a5238;--cream:#fbf1e9;
+  position:relative;overflow:hidden;isolation:isolate;text-align:center;color:var(--cream);padding:84px 0 150px;
+  background:radial-gradient(120% 70% at 50% 42%,#5b4030 0%,#3a2a20 50%,#241911 100%)}
+.c1p::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.55;
+  background:
+   radial-gradient(circle at 50% 46%,rgba(188,140,104,.30),transparent 46%),
+   repeating-linear-gradient(90deg,rgba(251,241,233,.028) 0 1px,transparent 1px 86px)}
+.c1p::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(142,99,71,0),#8e6347)}
+.c1p .wrap{position:relative}
+.c1p-eyebrow{font:700 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cu-l);margin:0 0 12px}
+.c1p h2{font:400 clamp(28px,8vw,42px)/1.15 Georgia,"Times New Roman",serif;color:#fff4ed;margin:0 0 10px;overflow-wrap:anywhere}
+.c1p-sub{max-width:560px;margin:0 auto 38px;color:#ead8ca;font:15px/1.65 Georgia,"Times New Roman",serif}
+
+/* ---- the orb ---- */
+.c1p-orb{position:relative;display:block;width:calc(var(--lens) + 70px);height:calc(var(--lens) + 70px);margin:0 auto;
+  border-radius:50%;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;text-decoration:none;color:inherit;
+  transition:transform .6s cubic-bezier(.22,.8,.24,1)}
+.c1p-orb:hover,.c1p-orb:focus-visible{transform:scale(1.035)}
+.c1p-orb:focus-visible{outline:2.5px solid var(--cu-l);outline-offset:8px}
+.c1p-halo{position:absolute;inset:-18%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(242,211,180,.34) 0%,rgba(188,140,104,.16) 38%,transparent 66%);animation:c1pBreathe 5s ease-in-out infinite}
+.c1p-ringtxt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;animation:c1pSpin 70s linear infinite}
+.c1p-ringtxt text{font:700 5.1px Arial,sans-serif;fill:var(--cu-l);opacity:.92}
+.c1p-ringdots{position:absolute;inset:1px;border-radius:50%;border:1.5px dashed rgba(242,211,180,.42);pointer-events:none;animation:c1pSpin 120s linear infinite reverse}
+.c1p-bezel{position:absolute;left:50%;top:50%;width:calc(var(--lens) + 16px);height:calc(var(--lens) + 16px);margin:calc((var(--lens) + 16px)/-2) 0 0 calc((var(--lens) + 16px)/-2);border-radius:50%;
+  background:conic-gradient(from 205deg,#f6dcc2,#bc8c68,#7a5238,#e8c5a4,#bc8c68,#8e6347,#f6dcc2);
+  box-shadow:0 30px 70px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,236,218,.35) inset,0 0 60px rgba(188,140,104,.35)}
+.c1p-lens{position:absolute;left:50%;top:50%;width:var(--lens);height:var(--lens);margin:calc(var(--lens)/-2) 0 0 calc(var(--lens)/-2);border-radius:50%;overflow:hidden;background:#2a1d15;
+  box-shadow:inset 0 0 0 2px rgba(36,25,17,.7)}
+.c1p-poster{position:absolute;inset:0;background:#2a1d15 url(mamandur/cave1_orb_poster.jpg) repeat-x;background-size:calc(var(--lens)*3.4) calc(var(--lens)*1.7);background-position:0 38%;
+  animation:c1pPan 80s linear infinite;--pw:calc(var(--lens)*3.4)}
+.c1p-lens canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s ease}
+.c1p.is-live .c1p-lens canvas{opacity:1}
+.c1p.is-live .c1p-poster{animation:none;opacity:0;transition:opacity 1.1s ease .2s}
+.c1p-vig{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,transparent 56%,rgba(20,12,7,.55) 100%),linear-gradient(160deg,rgba(255,244,232,.20) 0%,transparent 34%)}
+.c1p-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateY(calc(var(--lens)*-.5 + 30px));z-index:3;
+  padding:8px 16px;border-radius:999px;font:700 12px Arial,sans-serif;letter-spacing:.16em;color:#fff4ed;
+  background:linear-gradient(135deg,#c99a76,#8e6347);border:1px solid rgba(255,236,218,.55);box-shadow:0 10px 22px -8px rgba(0,0,0,.7)}
+.c1p-pulse{position:absolute;left:50%;top:50%;width:calc(var(--lens) + 16px);height:calc(var(--lens) + 16px);margin:calc((var(--lens) + 16px)/-2) 0 0 calc((var(--lens) + 16px)/-2);border-radius:50%;
+  border:2px solid rgba(242,211,180,.8);pointer-events:none;animation:c1pPulse 3.2s ease-out infinite}
+.c1p-pulse.b{animation-delay:1.6s}
+
+/* ---- hand gesture ---- */
+.c1p-hand{position:absolute;right:calc(var(--lens)*.06);bottom:calc(var(--lens)*.02);width:58px;height:58px;z-index:4;pointer-events:none;
+  filter:drop-shadow(0 10px 14px rgba(15,8,4,.6));animation:c1pTap 3.2s ease-in-out infinite;transform-origin:30% 8%}
+.c1p-hand svg{display:block;width:100%;height:100%}
+.c1p-touch{position:absolute;right:calc(var(--lens)*.06 + 31px);bottom:calc(var(--lens)*.02 + 50px);width:16px;height:16px;margin:0 -8px -8px 0;border-radius:50%;z-index:3;pointer-events:none;
+  border:2px solid #fff4ed;opacity:0;animation:c1pTouch 3.2s ease-out infinite}
+.c1p-orb:hover .c1p-hand,.c1p-orb:hover .c1p-touch,.c1p-orb.is-held .c1p-hand,.c1p-orb.is-held .c1p-touch{opacity:0;animation-play-state:paused}
+.c1p-tap{display:inline-flex;align-items:center;gap:10px;margin:30px auto 0;padding:13px 26px;border-radius:999px;
+  font:700 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff4ed;text-decoration:none;
+  background:linear-gradient(135deg,rgba(201,154,118,.95),rgba(142,99,71,.95));border:1px solid rgba(255,236,218,.4);
+  box-shadow:0 16px 34px -14px rgba(0,0,0,.7);position:relative;overflow:hidden}
+.c1p-tap::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.35) 50%,transparent 62%);background-size:260% 100%;background-repeat:no-repeat;animation:c1pShine 3.6s ease-in-out infinite}
+.c1p-tap i{font-style:normal;display:inline-block;animation:c1pNudge 1.8s ease-in-out infinite}
+.c1p-cap{margin:16px 0 0;color:#d9c2b0;font:12.5px/1.6 Arial,sans-serif;letter-spacing:.03em}
+
+/* ---- portal wipe on open ---- */
+.c1p-wipe{position:fixed;inset:0;z-index:100000;background:#fbf1e9;pointer-events:all;clip-path:circle(0 at 50% 50%)}
+
+/* ---- language ---- */
+body:not(.tamil-mode) .c1p .x-ta{display:none}
+body.tamil-mode .c1p .x-en{display:none}
+
+@keyframes c1pSpin{to{transform:rotate(360deg)}}
+@keyframes c1pBreathe{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes c1pPulse{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.34);opacity:0}}
+@keyframes c1pPan{to{background-position:calc(var(--pw)*-1) 38%}}
+@keyframes c1pTap{0%,12%{transform:translate(26px,34px) rotate(8deg);opacity:0}
+  28%{transform:translate(0,0) rotate(0);opacity:1}44%{transform:translate(0,0) scale(1)}
+  52%{transform:translate(-3px,-5px) scale(.9)}62%{transform:translate(0,0) scale(1);opacity:1}
+  80%,100%{transform:translate(26px,34px) rotate(8deg);opacity:0}}
+@keyframes c1pTouch{0%,48%{transform:scale(.4);opacity:0}52%{opacity:.95}78%,100%{transform:scale(3.3);opacity:0}}
+@keyframes c1pShine{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+@keyframes c1pNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+@media(max-width:700px){.c1p{padding:70px 0 130px}.c1p-hand{width:52px;height:52px}.c1p-ringtxt text{font-size:5.4px}}
+@media(prefers-reduced-motion:reduce){
+  .c1p-halo,.c1p-ringtxt,.c1p-ringdots,.c1p-poster,.c1p-pulse,.c1p-hand,.c1p-touch,.c1p-tap::after,.c1p-tap i{animation:none!important}
+  .c1p-hand{opacity:1;transform:none}.c1p-touch,.c1p-pulse{display:none}
+}
+
+/* orb lives inside the existing CTA band, above the logo: no own background or section */
+.c1p{padding:0!important;margin:0 auto 22px;background:none!important;overflow:visible!important;isolation:auto}
+.c1p::before,.c1p::after{display:none!important}

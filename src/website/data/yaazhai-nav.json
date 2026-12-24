@@ -1,0 +1,975 @@
+{
+ "dest": {
+  "home": {
+   "en": "Home",
+   "ta": "முகப்பு",
+   "url": "index.html#home",
+   "gated": false,
+   "k": "home start"
+  },
+  "about": {
+   "en": "About YAAZHAI",
+   "ta": "YAAZHAI பற்றி",
+   "url": "index.html#about",
+   "gated": false,
+   "k": "about yaazhai initiative"
+  },
+  "vr-info": {
+   "en": "VR experience (home page)",
+   "ta": "VR அனுபவம் (முகப்புப் பக்கம்)",
+   "url": "index.html#vr",
+   "gated": false,
+   "k": "vr info 360"
+  },
+  "experience-panel": {
+   "en": "Mamandur Caves — overview",
+   "ta": "மாமண்டூர் குகைகள் — அறிமுகம்",
+   "url": "index.html#experience",
+   "gated": false,
+   "k": "mamandur caves overview experience"
+  },
+  "passes": {
+   "en": "Passes & subscription",
+   "ta": "பாஸ்கள் மற்றும் சந்தா",
+   "url": "index.html#passes",
+   "gated": false,
+   "k": "pass passes subscription price purchase buy plans"
+  },
+  "terms": {
+   "en": "Pass terms & conditions",
+   "ta": "பாஸ் விதிமுறைகள்",
+   "url": "index.html#terms",
+   "gated": false,
+   "k": "terms conditions policy refund rules"
+  },
+  "team": {
+   "en": "Team & founder",
+   "ta": "குழு மற்றும் நிறுவனர்",
+   "url": "index.html#team",
+   "gated": false,
+   "k": "team founder harish members"
+  },
+  "vision": {
+   "en": "Our vision",
+   "ta": "எங்கள் நோக்கம்",
+   "url": "index.html#vision",
+   "gated": false,
+   "k": "vision mission"
+  },
+  "contact": {
+   "en": "Contact YAAZHAI",
+   "ta": "YAAZHAI-யைத் தொடர்பு கொள்ள",
+   "url": "index.html#contact",
+   "gated": false,
+   "k": "contact phone email whatsapp"
+  },
+  "login": {
+   "en": "Sign in",
+   "ta": "உள்நுழைவு",
+   "url": "login.html",
+   "gated": false,
+   "k": "login signin account password"
+  },
+  "heritage": {
+   "en": "Mamandur heritage experience",
+   "ta": "மாமண்டூர் பாரம்பரிய அனுபவம்",
+   "url": "heritage.html#top",
+   "gated": true,
+   "k": "mamandur heritage experience explore start"
+  },
+  "kanchi": {
+   "en": "Kanchipuram through the ages",
+   "ta": "காலங்களைக் கடந்து காஞ்சிபுரம்",
+   "url": "heritage.html#kanchipuram-ages",
+   "gated": true,
+   "k": "kanchipuram kanchi ages timeline history"
+  },
+  "where": {
+   "en": "Where is Mamandur?",
+   "ta": "மாமண்டூர் எங்கே?",
+   "url": "heritage.html#history",
+   "gated": true,
+   "k": "where location mamandur village distance"
+  },
+  "before-pallavas": {
+   "en": "Before the Pallavas",
+   "ta": "பல்லவர்களுக்கு முன்",
+   "url": "heritage.html#before-pallavas",
+   "gated": true,
+   "k": "before pallavas earlier history iron age"
+  },
+  "pallava-context": {
+   "en": "Mahendravarman I & the cave programme",
+   "ta": "முதலாம் மகேந்திரவர்மன் மற்றும் குகைத் திட்டம்",
+   "url": "heritage.html#pallava-context",
+   "gated": true,
+   "k": "mahendravarman cave programme pallava context"
+  },
+  "pallava-rulers": {
+   "en": "Pallava rulers timeline",
+   "ta": "பல்லவ மன்னர்கள் காலவரிசை",
+   "url": "heritage.html#pallava-history",
+   "gated": true,
+   "k": "pallava rulers kings timeline dynasty"
+  },
+  "architecture": {
+   "en": "A rock-cut workshop of the 7th century",
+   "ta": "7-ஆம் நூற்றாண்டின் குடைவரைப் பட்டறை",
+   "url": "heritage.html#architecture",
+   "gated": true,
+   "k": "architecture rockcut workshop style"
+  },
+  "cave1": {
+   "en": "Cave 1 — the Northern Cave Temple",
+   "ta": "குகை 1 — வடக்குக் குகைக் கோயில்",
+   "url": "heritage.html#caves",
+   "gated": true,
+   "k": "cave1 northern vishnu"
+  },
+  "inscriptions": {
+   "en": "Inscriptions on the cave walls",
+   "ta": "குகைச் சுவர்களிலுள்ள கல்வெட்டுகள்",
+   "url": "heritage.html#inscriptions",
+   "gated": true,
+   "k": "inscription inscriptions grantha records walls epigraphy"
+  },
+  "cave1-reconstruction": {
+   "en": "Cave 1 — now vs. as it may have appeared",
+   "ta": "குகை 1 — இன்று vs. தோன்றியிருக்கக்கூடிய விதம்",
+   "url": "heritage.html#cave1-painted-reconstruction",
+   "gated": true,
+   "k": "cave1 reconstruction paint painted appeared"
+  },
+  "cave1-3d": {
+   "en": "Explore Cave 1 in 360°",
+   "ta": "குகை 1-ஐ 360°-இல் ஆராயுங்கள்",
+   "url": "heritage.html#cave1-3d",
+   "gated": true,
+   "k": "cave1 3d model 360 explore"
+  },
+  "cave2": {
+   "en": "Cave 2 — the Rudravalisvaram Temple",
+   "ta": "குகை 2 — ருத்ரவாலீஸ்வரம் கோயில்",
+   "url": "heritage.html#cave2",
+   "gated": true,
+   "k": "cave2 rudravalisvara temple"
+  },
+  "cave2-3d": {
+   "en": "Explore Cave 2 in 360°",
+   "ta": "குகை 2-ஐ 360°-இல் ஆராயுங்கள்",
+   "url": "heritage.html#cave2-3d",
+   "gated": true,
+   "k": "cave2 3d model 360 explore"
+  },
+  "cave2-reconstruction": {
+   "en": "Cave 2 — now vs. as it may have appeared",
+   "ta": "குகை 2 — இன்று vs. தோன்றியிருக்கக்கூடிய விதம்",
+   "url": "heritage.html#cave2-painted-reconstruction",
+   "gated": true,
+   "k": "cave2 reconstruction paint painted appeared"
+  },
+  "cave2-records": {
+   "en": "Cave 2 — paintings & Chola inscriptions",
+   "ta": "குகை 2 — ஓவியங்கள் மற்றும் சோழர் கல்வெட்டுகள்",
+   "url": "heritage.html#cave2-records",
+   "gated": true,
+   "k": "cave2 paintings chola inscriptions records lamp"
+  },
+  "cave3": {
+   "en": "Cave 3 — the larger unfinished cave",
+   "ta": "குகை 3 — பெரிய முடிவடையாத குகை",
+   "url": "heritage.html#cave3",
+   "gated": true,
+   "k": "cave3 larger unfinished incomplete"
+  },
+  "cave3-3d": {
+   "en": "Explore Cave 3 in 360°",
+   "ta": "குகை 3-ஐ 360°-இல் ஆராயுங்கள்",
+   "url": "heritage.html#cave3-3d",
+   "gated": true,
+   "k": "cave3 3d model 360 explore"
+  },
+  "cave4": {
+   "en": "Cave 4 — the smaller unfinished cave",
+   "ta": "குகை 4 — சிறிய முடிவடையாத குகை",
+   "url": "heritage.html#cave4",
+   "gated": true,
+   "k": "cave4 smaller unfinished incomplete"
+  },
+  "why-unfinished": {
+   "en": "Why unfinished? Rock faults",
+   "ta": "ஏன் முடிவடையவில்லை? பாறை முறிவுகள்",
+   "url": "heritage.html#why-unfinished",
+   "gated": true,
+   "k": "unfinished incomplete rock faults why abandoned"
+  },
+  "before-vr": {
+   "en": "What the visitor sees before entering VR",
+   "ta": "VR-க்கு முன் பார்வையாளர் காண்பவை",
+   "url": "heritage.html#before-vr",
+   "gated": true,
+   "k": "visitor understanding condition sources books before vr"
+  },
+  "enter-vr-info": {
+   "en": "Enter the 360° experience (button)",
+   "ta": "360° அனுபவத்தில் நுழைய (பொத்தான்)",
+   "url": "heritage.html#enter-vr",
+   "gated": true,
+   "k": "enter vr 360 button next immersive"
+  },
+  "vr": {
+   "en": "360° VR experience (Mamandur VR catalogue)",
+   "ta": "360° VR அனுபவம் (மாமண்டூர் VR பட்டியல்)",
+   "url": "vr/index.htm",
+   "gated": true,
+   "k": "vr 360 enter immersive experience headset tour catalogue mamandur caves panorama"
+  },
+  "ar": {
+   "en": "View the caves in AR",
+   "ta": "குகைகளை AR-இல் காண",
+   "url": "heritage.html#cave1-3d",
+   "gated": true,
+   "k": "ar augmented reality view place space phone camera"
+  },
+  "ar-info": {
+   "en": "AR experiences (home page)",
+   "ta": "AR அனுபவங்கள் (முகப்புப் பக்கம்)",
+   "url": "index.html#ar",
+   "gated": false,
+   "k": "ar augmented reality info"
+  },
+  "three-d": {
+   "en": "3D exploration (home page)",
+   "ta": "3D ஆய்வு (முகப்புப் பக்கம்)",
+   "url": "index.html#three-d",
+   "gated": false,
+   "k": "3d exploration info"
+  },
+  "visitor-experience": {
+   "en": "Visitor experience video",
+   "ta": "பார்வையாளர் அனுபவ வீடியோ",
+   "url": "index.html#visitor-experience",
+   "gated": false,
+   "k": "visitor experience video demo walkthrough watch how use"
+  },
+  "vr-cave1": {
+   "en": "Cave 1 — 360° VR tour",
+   "ta": "குகை 1 — 360° VR சுற்றுப்பயணம்",
+   "url": "vr/tour.html?cave=1",
+   "gated": true,
+   "k": "cave1 cave 1 vr 360 tour panorama"
+  },
+  "vr-cave2": {
+   "en": "Cave 2 — 360° VR tour",
+   "ta": "குகை 2 — 360° VR சுற்றுப்பயணம்",
+   "url": "vr/tour.html?cave=2",
+   "gated": true,
+   "k": "cave2 cave 2 vr 360 tour panorama"
+  },
+  "vr-cave3": {
+   "en": "Cave 3 — 360° VR tour",
+   "ta": "குகை 3 — 360° VR சுற்றுப்பயணம்",
+   "url": "vr/tour.html?cave=3",
+   "gated": true,
+   "k": "cave3 cave 3 vr 360 tour panorama"
+  },
+  "vr-cave4": {
+   "en": "Cave 4 — 360° VR tour",
+   "ta": "குகை 4 — 360° VR சுற்றுப்பயணம்",
+   "url": "vr/tour.html?cave=4",
+   "gated": true,
+   "k": "cave4 cave 4 vr 360 tour panorama"
+  },
+  "3d-cave1": {
+   "en": "3D model: Cave 1 temple wall",
+   "ta": "3D மாதிரி: குகை 1 கோயில் சுவர்",
+   "url": "vr/model.html?m=cave1",
+   "gated": true,
+   "k": "3d model cave1 dvarapalaka yaazhai 3d experience cave 1 temple wall"
+  },
+  "3d-shiva": {
+   "en": "3D model: Shiva dvarapalaka",
+   "ta": "3D மாதிரி: சிவன் துவாரபாலகர்",
+   "url": "vr/model.html?m=shiva",
+   "gated": true,
+   "k": "3d model shiva dvarapalaka yaazhai 3d experience shiva dvarapalaka"
+  },
+  "3d-brahma": {
+   "en": "3D model: Brahma dvarapalaka",
+   "ta": "3D மாதிரி: பிரம்மா துவாரபாலகர்",
+   "url": "vr/model.html?m=brahma",
+   "gated": true,
+   "k": "3d model brahma dvarapalaka yaazhai 3d experience brahma dvarapalaka"
+  },
+  "3d-vishnu": {
+   "en": "3D model: Vishnu dvarapalaka",
+   "ta": "3D மாதிரி: விஷ்ணு துவாரபாலகர்",
+   "url": "vr/model.html?m=vishnu",
+   "gated": true,
+   "k": "3d model vishnu dvarapalaka yaazhai 3d experience vishnu dvarapalaka"
+  },
+  "hs-vishnu-shrine": {
+   "en": "Vishnu Shrine — Cave 1 VR hotspot",
+   "ta": "விஷ்ணு சன்னதி — குகை 1 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=vishnu-shrine",
+   "gated": true,
+   "k": "vishnu shrine vishnu shrine hotspot hotspots information point info card vr 360 tour cave1 cave 1 inside the cave"
+  },
+  "hs-mattavilasa": {
+   "en": "Mattavilasa Prahasana — Cave 1 VR hotspot",
+   "ta": "மத்தவிலாச பிரகசனம் — குகை 1 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=mattavilasa",
+   "gated": true,
+   "k": "mattavilasa prahasana mattavilasa hotspot hotspots information point info card vr 360 tour cave1 cave 1 inside the cave"
+  },
+  "hs-lotus": {
+   "en": "Lotus Medallions — Cave 1 VR hotspot",
+   "ta": "தாமரைப் பதக்கங்கள் — குகை 1 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=lotus",
+   "gated": true,
+   "k": "lotus medallions lotus hotspot hotspots information point info card vr 360 tour cave1 cave 1 inside the cave"
+  },
+  "hs-paintings1": {
+   "en": "Paintings of Cave 1 — Cave 1 VR hotspot",
+   "ta": "குகை 1-இன் ஓவியங்கள் — குகை 1 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=paintings1",
+   "gated": true,
+   "k": "paintings of cave 1 paintings1 hotspot hotspots information point info card vr 360 tour cave1 cave 1 facade"
+  },
+  "hs-shiva-lingam": {
+   "en": "Shiva Lingam of Cave 2 — Cave 2 VR hotspot",
+   "ta": "குகை 2-இன் சிவலிங்கம் — குகை 2 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=shiva-lingam",
+   "gated": true,
+   "k": "shiva lingam of cave 2 shiva lingam hotspot hotspots information point info card vr 360 tour cave2 cave 2 grilled facade"
+  },
+  "hs-shiva-dvarapalas": {
+   "en": "Dvarapalas of Shiva — Cave 2 VR hotspot",
+   "ta": "சிவனின் துவாரபாலகர்கள் — குகை 2 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=shiva-dvarapalas",
+   "gated": true,
+   "k": "dvarapalas of shiva shiva dvarapalas hotspot hotspots information point info card vr 360 tour cave2 cave 2 grilled facade"
+  },
+  "hs-vishnu-dvarapalas": {
+   "en": "Dvarapalas of Vishnu — Cave 2 VR hotspot",
+   "ta": "விஷ்ணுவின் துவாரபாலகர்கள் — குகை 2 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=vishnu-dvarapalas",
+   "gated": true,
+   "k": "dvarapalas of vishnu vishnu dvarapalas hotspot hotspots information point info card vr 360 tour cave2 cave 2 grilled facade"
+  },
+  "hs-brahma-dvarapalas": {
+   "en": "Dvarapalas of Brahma — Cave 2 VR hotspot",
+   "ta": "பிரம்மாவின் துவாரபாலகர்கள் — குகை 2 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=brahma-dvarapalas",
+   "gated": true,
+   "k": "dvarapalas of brahma brahma dvarapalas hotspot hotspots information point info card vr 360 tour cave2 cave 2 grilled facade"
+  },
+  "hs-paintings2": {
+   "en": "Paintings of Cave 2 — Cave 2 VR hotspot",
+   "ta": "குகை 2-இன் ஓவியங்கள் — குகை 2 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=paintings2",
+   "gated": true,
+   "k": "paintings of cave 2 paintings2 hotspot hotspots information point info card vr 360 tour cave2 cave 2 grilled facade"
+  },
+  "hs-unfinished3": {
+   "en": "Unfinished Cave — Cave 3 VR hotspot",
+   "ta": "முடிக்கப்படாத குகை — குகை 3 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=unfinished3",
+   "gated": true,
+   "k": "unfinished cave unfinished3 hotspot hotspots information point info card vr 360 tour cave3 cave 3 platform and facade"
+  },
+  "hs-unfinished4": {
+   "en": "Unfinished Cave — Cave 4 VR hotspot",
+   "ta": "முடிக்கப்படாத குகை — குகை 4 VR தகவல் புள்ளி",
+   "url": "vr/tour.html?hs=unfinished4",
+   "gated": true,
+   "k": "unfinished cave unfinished4 hotspot hotspots information point info card vr 360 tour cave4 cave 4 facade"
+  },
+  "vr-c1s0": {
+   "en": "Cave 1 — Approach (VR image 1 of 3)",
+   "ta": "குகை 1 — அணுகுபாதை (VR படம் 1/3)",
+   "url": "vr/tour.html?cave=1&scene=1",
+   "gated": true,
+   "k": "cave1 cave 1 vr 360 panorama scene image approach"
+  },
+  "vr-c1s1": {
+   "en": "Cave 1 — Facade (VR image 2 of 3)",
+   "ta": "குகை 1 — முகப்பு (VR படம் 2/3)",
+   "url": "vr/tour.html?cave=1&scene=2",
+   "gated": true,
+   "k": "cave1 cave 1 vr 360 panorama scene image facade"
+  },
+  "vr-c1s2": {
+   "en": "Cave 1 — Inside the cave (VR image 3 of 3)",
+   "ta": "குகை 1 — குகையின் உள்ளே (VR படம் 3/3)",
+   "url": "vr/tour.html?cave=1&scene=3",
+   "gated": true,
+   "k": "cave1 cave 1 vr 360 panorama scene image inside the cave"
+  },
+  "vrcat-1": {
+   "en": "Cave 1 in the VR catalogue",
+   "ta": "VR பட்டியலில் குகை 1",
+   "url": "vr/index.htm#cave-1",
+   "gated": true,
+   "k": "cave1 cave 1 vr catalogue 360 tour"
+  },
+  "vr-c2s0": {
+   "en": "Cave 2 — Approach (VR image 1 of 2)",
+   "ta": "குகை 2 — அணுகுபாதை (VR படம் 1/2)",
+   "url": "vr/tour.html?cave=2&scene=1",
+   "gated": true,
+   "k": "cave2 cave 2 vr 360 panorama scene image approach"
+  },
+  "vr-c2s1": {
+   "en": "Cave 2 — Grilled facade (VR image 2 of 2)",
+   "ta": "குகை 2 — இரும்புக் கிராதி முகப்பு (VR படம் 2/2)",
+   "url": "vr/tour.html?cave=2&scene=2",
+   "gated": true,
+   "k": "cave2 cave 2 vr 360 panorama scene image grilled facade"
+  },
+  "vrcat-2": {
+   "en": "Cave 2 in the VR catalogue",
+   "ta": "VR பட்டியலில் குகை 2",
+   "url": "vr/index.htm#cave-2",
+   "gated": true,
+   "k": "cave2 cave 2 vr catalogue 360 tour"
+  },
+  "vr-c3s0": {
+   "en": "Cave 3 — Approach path (VR image 1 of 4)",
+   "ta": "குகை 3 — அணுகுபாதை (VR படம் 1/4)",
+   "url": "vr/tour.html?cave=3&scene=1",
+   "gated": true,
+   "k": "cave3 cave 3 vr 360 panorama scene image approach path"
+  },
+  "vr-c3s1": {
+   "en": "Cave 3 — Platform and facade (VR image 2 of 4)",
+   "ta": "குகை 3 — மேடையும் முகப்பும் (VR படம் 2/4)",
+   "url": "vr/tour.html?cave=3&scene=2",
+   "gated": true,
+   "k": "cave3 cave 3 vr 360 panorama scene image platform and facade"
+  },
+  "vr-c3s2": {
+   "en": "Cave 3 — Pillared corridor (VR image 3 of 4)",
+   "ta": "குகை 3 — தூண்கள் கொண்ட நடைபாதை (VR படம் 3/4)",
+   "url": "vr/tour.html?cave=3&scene=3",
+   "gated": true,
+   "k": "cave3 cave 3 vr 360 panorama scene image pillared corridor"
+  },
+  "vr-c3s3": {
+   "en": "Cave 3 — Inner hall (VR image 4 of 4)",
+   "ta": "குகை 3 — உள் மண்டபம் (VR படம் 4/4)",
+   "url": "vr/tour.html?cave=3&scene=4",
+   "gated": true,
+   "k": "cave3 cave 3 vr 360 panorama scene image inner hall"
+  },
+  "vrcat-3": {
+   "en": "Cave 3 in the VR catalogue",
+   "ta": "VR பட்டியலில் குகை 3",
+   "url": "vr/index.htm#cave-3",
+   "gated": true,
+   "k": "cave3 cave 3 vr catalogue 360 tour"
+  },
+  "vr-c4s0": {
+   "en": "Cave 4 — Facade (VR image 1 of 1)",
+   "ta": "குகை 4 — முகப்பு (VR படம் 1/1)",
+   "url": "vr/tour.html?cave=4&scene=1",
+   "gated": true,
+   "k": "cave4 cave 4 vr 360 panorama scene image facade"
+  },
+  "vrcat-4": {
+   "en": "Cave 4 in the VR catalogue",
+   "ta": "VR பட்டியலில் குகை 4",
+   "url": "vr/index.htm#cave-4",
+   "gated": true,
+   "k": "cave4 cave 4 vr catalogue 360 tour"
+  },
+  "feedback": {
+   "en": "Rate the Mamandur experience",
+   "ta": "மாமண்டூர் அனுபவத்தை மதிப்பிடுங்கள்",
+   "url": "heritage.html#yaazhaiFeedback",
+   "gated": true,
+   "k": "feedback rate rating review pay survey suggestion"
+  },
+  "map": {
+   "en": "Interactive map of Mamandur",
+   "ta": "மாமண்டூர் ஊடாடும் வரைபடம்",
+   "url": "heritage.html#yaazhai-mamandur-map-section",
+   "gated": true,
+   "k": "map location interactive lake villages openstreetmap 3d 2d tilt"
+  },
+  "sources": {
+   "en": "Research sources — the books behind the experience",
+   "ta": "ஆய்வு ஆதாரங்கள் — அனுபவத்தின் பின்னுள்ள நூல்கள்",
+   "url": "heritage.html#yaazhaiSourcesOpen",
+   "gated": true,
+   "k": "sources books bibliography references research library srinivasan beck krishna sastri perumal"
+  },
+  "dolmen": {
+   "en": "The Dolmen Experience (coming next)",
+   "ta": "டால்மன் அனுபவம் (அடுத்து வருகிறது)",
+   "url": "index.html#dolmen-soon",
+   "gated": false,
+   "k": "dolmen megalithic next experience coming soon experience 2"
+  },
+  "cave1-build": {
+   "en": "How did Cave 1 emerge? (excavation visualisation)",
+   "ta": "குகை 1 எவ்வாறு உருவானது? (அகழ்வு காட்சி)",
+   "url": "heritage.html#cave1BuildLaunch",
+   "gated": true,
+   "k": "cave1 cave 1 emerge excavation build visualisation carved rock stages"
+  },
+  "cave2-build": {
+   "en": "How did Cave 2 emerge? (excavation visualisation)",
+   "ta": "குகை 2 எவ்வாறு உருவானது? (அகழ்வு காட்சி)",
+   "url": "heritage.html#cave2BuildLaunch",
+   "gated": true,
+   "k": "cave2 cave 2 emerge excavation build visualisation carved rock stages"
+  },
+  "cave3-build": {
+   "en": "Cave 3 — the unfinished monument (visualisation)",
+   "ta": "குகை 3 — முடிவடையாத நினைவுச்சின்னம் (காட்சி)",
+   "url": "heritage.html#cave3BuildLaunch",
+   "gated": true,
+   "k": "cave3 cave 3 unfinished excavation build visualisation stages"
+  },
+  "privacy-s1": {
+   "en": "Privacy Policy — 1. Introduction",
+   "ta": "தனியுரிமைக் கொள்கை — 1. Introduction",
+   "url": "privacy.html#s1",
+   "gated": false,
+   "k": "privacy policy data personal introduction section 1"
+  },
+  "privacy-s2": {
+   "en": "Privacy Policy — 2. Information We Collect",
+   "ta": "தனியுரிமைக் கொள்கை — 2. Information We Collect",
+   "url": "privacy.html#s2",
+   "gated": false,
+   "k": "privacy policy data personal information we collect section 2"
+  },
+  "privacy-s3": {
+   "en": "Privacy Policy — 3. Purpose of Data Collection",
+   "ta": "தனியுரிமைக் கொள்கை — 3. Purpose of Data Collection",
+   "url": "privacy.html#s3",
+   "gated": false,
+   "k": "privacy policy data personal purpose of data collection section 3"
+  },
+  "privacy-s4": {
+   "en": "Privacy Policy — 4. Third-Party Technology and Service Providers",
+   "ta": "தனியுரிமைக் கொள்கை — 4. Third-Party Technology and Service Providers",
+   "url": "privacy.html#s4",
+   "gated": false,
+   "k": "privacy policy data personal third-party technology and service providers section 4"
+  },
+  "privacy-s5": {
+   "en": "Privacy Policy — 5. Website Monitoring and Analytics",
+   "ta": "தனியுரிமைக் கொள்கை — 5. Website Monitoring and Analytics",
+   "url": "privacy.html#s5",
+   "gated": false,
+   "k": "privacy policy data personal website monitoring and analytics section 5"
+  },
+  "privacy-s6": {
+   "en": "Privacy Policy — 6. Cookies",
+   "ta": "தனியுரிமைக் கொள்கை — 6. Cookies",
+   "url": "privacy.html#s6",
+   "gated": false,
+   "k": "privacy policy data personal cookies section 6"
+  },
+  "privacy-s7": {
+   "en": "Privacy Policy — 7. Data Sharing and Disclosure",
+   "ta": "தனியுரிமைக் கொள்கை — 7. Data Sharing and Disclosure",
+   "url": "privacy.html#s7",
+   "gated": false,
+   "k": "privacy policy data personal data sharing and disclosure section 7"
+  },
+  "privacy-s8": {
+   "en": "Privacy Policy — 8. Data Storage and Security",
+   "ta": "தனியுரிமைக் கொள்கை — 8. Data Storage and Security",
+   "url": "privacy.html#s8",
+   "gated": false,
+   "k": "privacy policy data personal data storage and security section 8"
+  },
+  "privacy-s9": {
+   "en": "Privacy Policy — 9. Data Retention and Deletion",
+   "ta": "தனியுரிமைக் கொள்கை — 9. Data Retention and Deletion",
+   "url": "privacy.html#s9",
+   "gated": false,
+   "k": "privacy policy data personal data retention and deletion section 9"
+  },
+  "privacy-s10": {
+   "en": "Privacy Policy — 10. User Privacy Rights",
+   "ta": "தனியுரிமைக் கொள்கை — 10. User Privacy Rights",
+   "url": "privacy.html#s10",
+   "gated": false,
+   "k": "privacy policy data personal user privacy rights section 10"
+  },
+  "privacy-s11": {
+   "en": "Privacy Policy — 11. Children's Privacy and Data Protection",
+   "ta": "தனியுரிமைக் கொள்கை — 11. Children's Privacy and Data Protection",
+   "url": "privacy.html#s11",
+   "gated": false,
+   "k": "privacy policy data personal children's privacy and data protection section 11"
+  },
+  "privacy-s12": {
+   "en": "Privacy Policy — 12. International Data Processing",
+   "ta": "தனியுரிமைக் கொள்கை — 12. International Data Processing",
+   "url": "privacy.html#s12",
+   "gated": false,
+   "k": "privacy policy data personal international data processing section 12"
+  },
+  "privacy-s13": {
+   "en": "Privacy Policy — 13. External Websites",
+   "ta": "தனியுரிமைக் கொள்கை — 13. External Websites",
+   "url": "privacy.html#s13",
+   "gated": false,
+   "k": "privacy policy data personal external websites section 13"
+  },
+  "privacy-s14": {
+   "en": "Privacy Policy — 14. Changes to This Policy",
+   "ta": "தனியுரிமைக் கொள்கை — 14. Changes to This Policy",
+   "url": "privacy.html#s14",
+   "gated": false,
+   "k": "privacy policy data personal changes to this policy section 14"
+  },
+  "privacy-s15": {
+   "en": "Privacy Policy — 15. Contact and Grievance Redressal",
+   "ta": "தனியுரிமைக் கொள்கை — 15. Contact and Grievance Redressal",
+   "url": "privacy.html#s15",
+   "gated": false,
+   "k": "privacy policy data personal contact and grievance redressal section 15"
+  },
+  "privacy": {
+   "en": "Privacy Policy",
+   "ta": "தனியுரிமைக் கொள்கை",
+   "url": "privacy.html",
+   "gated": false,
+   "k": "privacy policy data protection dpdp personal information"
+  },
+  "privacy-children": {
+   "en": "Privacy Policy — 11. Children's privacy",
+   "ta": "தனியுரிமைக் கொள்கை — 11. குழந்தைகளின் தனியுரிமை",
+   "url": "privacy.html#s11",
+   "gated": false,
+   "k": "children child minor parent guardian under 18 privacy dpdp"
+  },
+  "privacy-centre": {
+   "en": "Privacy Centre (your data, consent, delete account)",
+   "ta": "தனியுரிமை மையம் (உங்கள் தரவு, ஒப்புதல், கணக்கு நீக்கம்)",
+   "url": "privacy-centre.html",
+   "gated": true,
+   "k": "privacy centre my data consent delete account download grievance request withdraw"
+  }
+ },
+ "rules": [
+  [
+   "Pallava ruler timeline",
+   "pallava-rulers"
+  ],
+  [
+   "Kanchipuram through the ages",
+   "kanchi"
+  ],
+  [
+   "Cave 2 Chola inscription|Chola inscriptions|Cave 2 — paint",
+   "cave2-records"
+  ],
+  [
+   "Cave 1 inscription",
+   "inscriptions"
+  ],
+  [
+   "How did Cave 1 emerge",
+   "cave1"
+  ],
+  [
+   "Cave 1 — now vs",
+   "cave1-reconstruction"
+  ],
+  [
+   "Cave 1",
+   "cave1"
+  ],
+  [
+   "Cave 2 — 3D",
+   "cave2-3d"
+  ],
+  [
+   "Cave 2",
+   "cave2"
+  ],
+  [
+   "Cave 3 — 3D",
+   "cave3-3d"
+  ],
+  [
+   "Rock faults",
+   "why-unfinished"
+  ],
+  [
+   "Cave 3",
+   "cave3"
+  ],
+  [
+   "Cave 4",
+   "cave4"
+  ],
+  [
+   "Ganapathi|360° viewer|360° VR tour|Mamandur VR|VR catalogue",
+   "vr"
+  ],
+  [
+   "How to use the heritage page|Entering the 360",
+   "enter-vr-info"
+  ],
+  [
+   "Where is Mamandur|Mamandur Caves introduction|Reaching Mamandur",
+   "where"
+  ],
+  [
+   "Two religious layers|Mahendra-style|Pallavas of Kanchi|How the Pallavas|Kanchi as a centre|Research summary",
+   "pallava-context"
+  ],
+  [
+   "Present condition|Sources and further reading|Reference",
+   "before-vr"
+  ],
+  [
+   "Account access|sign-in",
+   "login"
+  ],
+  [
+   "Intellectual property|Historical|Account rules|Suspension|Technical requirements|Business Pass|Priority|cancellation|transfer",
+   "terms"
+  ],
+  [
+   "Heritage Pass|Subscription|How to buy|payment|Pass validity|New heritage sites|guided tour|Pass access",
+   "passes"
+  ],
+  [
+   "founder|team",
+   "team"
+  ],
+  [
+   "Contact YAAZHAI",
+   "contact"
+  ],
+  [
+   "About YAAZHAI|vision",
+   "about"
+  ],
+  [
+   "YAAZHAI access passes",
+   "passes"
+  ],
+  [
+   "Contact and pass terms",
+   "contact"
+  ],
+  [
+   "YAAZHAI overview|How to experience|Technology and accuracy",
+   "about"
+  ]
+ ],
+ "faq": {
+  "about": "about",
+  "founder": "team",
+  "team": "team",
+  "contact": "contact",
+  "buy": "passes",
+  "passes": "passes",
+  "price": "passes",
+  "refund": "terms",
+  "login": "login",
+  "vr": "vr",
+  "guidedtour": "passes",
+  "mamandur": "where",
+  "location": "where",
+  "fourcaves": "cave1",
+  "cave1": "cave1",
+  "cave2": "cave2",
+  "cave3": "cave3",
+  "cave4": "cave4",
+  "inscriptions": "inscriptions",
+  "cave1_inscription": "inscriptions",
+  "cave2_inscription": "cave2-records",
+  "ganapathi": "vr",
+  "models": "cave1-3d",
+  "pallavas": "pallava-rulers",
+  "mahendra": "pallava-rulers",
+  "narasimha": "pallava-rulers",
+  "tank": "pallava-context",
+  "condition": "before-vr",
+  "sources": "before-vr",
+  "kanchi": "kanchi",
+  "howtouse": "enter-vr-info",
+  "rules": "terms",
+  "paint": "cave2-reconstruction",
+  "unfinished": "why-unfinished",
+  "ar": "ar",
+  "visitor": "visitor-experience",
+  "free": "passes",
+  "delete_account": [
+   "privacy-centre",
+   "privacy-s9"
+  ],
+  "grievance": [
+   "privacy-centre",
+   "privacy-s15"
+  ],
+  "children_privacy": [
+   "privacy-children"
+  ],
+  "consent_withdraw": [
+   "privacy-centre",
+   "privacy-s10"
+  ],
+  "my_data_copy": [
+   "privacy-centre"
+  ],
+  "privacy_data": [
+   "privacy",
+   "privacy-s2",
+   "privacy-centre"
+  ],
+  "tracking_cookies": [
+   "privacy-s5",
+   "privacy-s6"
+  ],
+  "payment_safety": [
+   "passes",
+   "privacy-s2"
+  ],
+  "accessibility": [
+   "heritage"
+  ],
+  "feedback": [
+   "feedback"
+  ],
+  "vr_hotspots": [
+   "hs-vishnu-shrine",
+   "hs-mattavilasa",
+   "hs-lotus",
+   "hs-paintings1"
+  ],
+  "dolmen": "dolmen",
+  "vr_caves": [
+   "vrcat-1",
+   "vrcat-2",
+   "vrcat-3",
+   "vrcat-4"
+  ],
+  "vr_quality": "vr",
+  "vr_controls": "vr",
+  "vr_headset": "vr",
+  "vr_access": "vr",
+  "vr_3d": [
+   "3d-cave1",
+   "3d-shiva",
+   "3d-brahma",
+   "3d-vishnu"
+  ],
+  "vr_ar": "ar"
+ },
+ "explore": [
+  {
+   "g": {
+    "en": "Start here",
+    "ta": "இங்கிருந்து தொடங்குங்கள்"
+   },
+   "items": [
+    "visitor-experience",
+    "heritage",
+    "where",
+    "kanchi"
+   ]
+  },
+  {
+   "g": {
+    "en": "The four caves",
+    "ta": "நான்கு குகைகள்"
+   },
+   "items": [
+    "cave1",
+    "cave2",
+    "cave3",
+    "cave4"
+   ]
+  },
+  {
+   "g": {
+    "en": "Learn more",
+    "ta": "மேலும் அறிய"
+   },
+   "items": [
+    "pallava-rulers",
+    "inscriptions",
+    "cave1-3d",
+    "cave2-3d",
+    "cave3-3d",
+    "before-vr"
+   ]
+  },
+  {
+   "g": {
+    "en": "360°, 3D & AR",
+    "ta": "360°, 3D மற்றும் AR"
+   },
+   "items": [
+    "vr",
+    "vr-cave1",
+    "vr-cave2",
+    "vr-cave3",
+    "vr-cave4",
+    "3d-cave1",
+    "3d-shiva",
+    "3d-brahma",
+    "3d-vishnu",
+    "cave1-3d",
+    "ar"
+   ]
+  },
+  {
+   "g": {
+    "en": "VR hotspots",
+    "ta": "VR தகவல் புள்ளிகள்"
+   },
+   "items": [
+    "hs-vishnu-shrine",
+    "hs-mattavilasa",
+    "hs-lotus",
+    "hs-paintings1",
+    "hs-shiva-lingam",
+    "hs-shiva-dvarapalas",
+    "hs-vishnu-dvarapalas",
+    "hs-brahma-dvarapalas",
+    "hs-paintings2",
+    "hs-unfinished3",
+    "hs-unfinished4"
+   ],
+   "gen": true
+  },
+  {
+   "g": {
+    "en": "Passes & help",
+    "ta": "பாஸ்கள் மற்றும் உதவி"
+   },
+   "items": [
+    "passes",
+    "contact",
+    "team",
+    "login"
+   ]
+  },
+  {
+   "g": {
+    "en": "Privacy & data",
+    "ta": "தனியுரிமை மற்றும் தரவு"
+   },
+   "items": [
+    "privacy-centre",
+    "privacy",
+    "privacy-children"
+   ],
+   "gen": true
+  }
+ ]
+}

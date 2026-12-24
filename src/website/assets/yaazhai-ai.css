@@ -1,0 +1,102 @@
+/* YAAZHAI AI — isolated styles; does not alter existing site components. */
+#yaazhai-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:2147482500;border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:13px 19px;background:linear-gradient(135deg,#9a6845,#7e5033);color:#fffaf6;box-shadow:0 12px 34px rgba(73,56,46,.25);font:700 13px/1.1 Arial,sans-serif;letter-spacing:.035em;cursor:pointer;display:flex;align-items:center;gap:9px;transition:transform .2s,box-shadow .2s}
+#yaazhai-ai-launcher:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(73,56,46,.3)}
+#yaazhai-ai-launcher .ai-emblem{width:21px;height:auto;display:block}#yaazhai-ai-launcher .ai-orb{width:9px;height:9px;border-radius:50%;background:#f5dfc9;box-shadow:0 0 0 4px rgba(255,250,246,.15)}
+#yaazhai-ai-panel{position:fixed;right:22px;bottom:88px;z-index:2147482501;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 125px));min-height:390px;display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(143,93,57,.25);border-radius:25px;background:#fffaf6;color:#49382e;box-shadow:0 24px 80px rgba(45,29,19,.28);font-family:Arial,Helvetica,sans-serif}
+#yaazhai-ai-panel.open{display:flex;animation:yaazhaiAiIn .22s ease-out}
+@keyframes yaazhaiAiIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.yaazhai-ai-head{display:flex;align-items:center;gap:12px;padding:17px 18px;background:linear-gradient(135deg,#f8eee6,#f0dfd1);border-bottom:1px solid #ead8ca}
+.yaazhai-ai-emblem{width:44px;height:44px;flex:0 0 44px;border-radius:15px;display:grid;place-items:center;background:#fffaf6;border:1px solid #ead8ca;box-shadow:0 5px 15px rgba(73,56,46,.1)}.yaazhai-ai-emblem img{width:30px;height:auto;display:block}
+.yaazhai-ai-headcopy{min-width:0;flex:1}.yaazhai-ai-headcopy strong{display:block;font:700 16px/1.2 Georgia,serif;color:#503727}.yaazhai-ai-headcopy span{display:block;margin-top:4px;color:#806b5d;font:11px/1.3 Arial,sans-serif}
+.yaazhai-ai-close{width:34px;height:34px;border:1px solid #d9c1ae;border-radius:50%;background:rgba(255,250,246,.75);color:#6d472e;font-size:20px;cursor:pointer}
+.yaazhai-ai-messages{flex:1;overflow:auto;padding:17px 15px 12px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.yaazhai-ai-message{max-width:91%;padding:12px 14px;border-radius:17px;font:13px/1.65 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.yaazhai-ai-message.bot{align-self:flex-start;background:#f3e8df;border:1px solid #ead8ca;border-bottom-left-radius:5px;color:#4e3a2c}
+.yaazhai-ai-message.user{align-self:flex-end;background:#8e6347;color:#fffaf6;border-bottom-right-radius:5px}
+.yaazhai-ai-message.error{background:#fff1eb;border-color:#e7b9a6;color:#7b3e2a}
+.yaazhai-ai-sources{margin-top:8px;padding-top:7px;border-top:1px solid rgba(143,93,57,.15);font:10px/1.5 Arial,sans-serif;color:#806b5d}
+.yaazhai-ai-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 15px 12px}
+.yaazhai-ai-suggestions button{border:1px solid #d9c1ae;background:#fffaf6;color:#765237;border-radius:999px;padding:7px 10px;font:11px/1.2 Arial,sans-serif;cursor:pointer}
+.yaazhai-ai-form{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid #ead8ca;background:#fffdfb}
+.yaazhai-ai-form textarea{resize:none;flex:1;min-height:43px;max-height:112px;padding:12px 13px;border:1px solid #ddc9b9;border-radius:15px;background:#fff;color:#49382e;font:13px/1.45 Arial,sans-serif;outline:none}
+.yaazhai-ai-form textarea:focus{border-color:#9a6845;box-shadow:0 0 0 3px rgba(188,140,104,.15)}
+.yaazhai-ai-send{width:44px;height:43px;flex:0 0 44px;border:0;border-radius:14px;background:#8e6347;color:#fffaf6;font-size:19px;cursor:pointer}
+.yaazhai-ai-send:disabled{opacity:.55;cursor:wait}
+.yaazhai-ai-footnote{padding:0 14px 10px;text-align:center;background:#fffdfb;color:#9a8779;font:9px/1.4 Arial,sans-serif}
+/* Dedicated assistant page */
+#yaazhai-ai-full{width:min(900px,100%);height:min(720px,calc(100dvh - 230px));min-height:460px;margin:26px auto 54px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(143,93,57,.22);border-radius:28px;background:#fffaf6;box-shadow:0 24px 70px rgba(73,56,46,.11)}
+#yaazhai-ai-full .yaazhai-ai-messages{padding:25px 26px}
+#yaazhai-ai-full .yaazhai-ai-message{font-size:14px;max-width:85%;padding:15px 17px}
+#yaazhai-ai-full .yaazhai-ai-suggestions{padding:0 26px 17px}
+#yaazhai-ai-full .yaazhai-ai-form{padding:17px 20px}
+#yaazhai-ai-full .yaazhai-ai-form textarea{font-size:14px;min-height:48px}
+#yaazhai-ai-full .yaazhai-ai-footnote{padding-bottom:14px}
+@media(max-width:600px){#yaazhai-ai-launcher{right:14px;bottom:15px;padding:12px 15px;font-size:12px}#yaazhai-ai-panel{right:8px;bottom:73px;width:calc(100vw - 16px);height:min(590px,calc(100dvh - 95px));min-height:360px;border-radius:22px}#yaazhai-ai-full{height:calc(100dvh - 195px);min-height:430px;margin:18px auto 35px;border-radius:21px}#yaazhai-ai-full .yaazhai-ai-messages{padding:17px 13px}#yaazhai-ai-full .yaazhai-ai-message{max-width:94%;font-size:13px}#yaazhai-ai-full .yaazhai-ai-suggestions{padding:0 13px 12px}#yaazhai-ai-full .yaazhai-ai-form{padding:11px}}
+@media(prefers-reduced-motion:reduce){#yaazhai-ai-panel.open{animation:none}#yaazhai-ai-launcher{transition:none}}
+.yaazhai-ai-full-link{width:34px;height:34px;display:grid;place-items:center;border:1px solid #d9c1ae;border-radius:50%;background:rgba(255,250,246,.75);color:#6d472e;text-decoration:none;font-size:17px}
+
+/* Tabs, FAQs, Explore, navigation buttons, brand banner */
+.yaazhai-ai-tabs{display:flex;gap:4px;padding:8px 12px 0;background:#fffdfb;border-bottom:1px solid #ead8ca}
+.yaazhai-ai-tabs button{flex:1;border:0;border-bottom:2px solid transparent;background:transparent;padding:9px 4px 10px;color:#8a7262;font:700 11px/1 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.yaazhai-ai-tabs button.active{color:#7e5033;border-bottom-color:#9a6845}
+.yaazhai-ai-tabs button:focus-visible{outline:2px solid #9a6845;outline-offset:-2px;border-radius:6px}
+.yaazhai-ai-view{flex:1;min-height:0;display:flex;flex-direction:column}
+.yaazhai-ai-view[hidden]{display:none}
+.yaazhai-ai-brand{align-self:center;text-align:center;padding:2px 0 4px}
+.yaazhai-ai-brand img{width:92px;height:auto;display:block;margin:0 auto;opacity:.95}
+#yaazhai-ai-full .yaazhai-ai-brand img{width:132px}
+.yaazhai-ai-go{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.yaazhai-ai-go button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;background:linear-gradient(135deg,#9a6845,#7e5033);color:#fffaf6;border-radius:13px;padding:10px 13px;font:700 12px/1.35 Arial,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(73,56,46,.16)}
+.yaazhai-ai-go button .go-sub{font:600 10px/1.2 Arial,sans-serif;color:#f5dfc9}
+.yaazhai-ai-go button:hover{filter:brightness(1.06)}
+.yaazhai-ai-sources .src-head{display:block;margin-bottom:2px;font-weight:700;letter-spacing:.04em}
+.yaazhai-ai-sources a{display:block;padding:3px 0;color:#7e5033;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.yaazhai-ai-sources a::after{content:' →'}
+.yaazhai-ai-sources .src-plain{display:block;padding:3px 0}
+.yaazhai-ai-faq-top{padding:12px 14px 6px;background:#fffdfb}
+.yaazhai-ai-faq-search{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #ddc9b9;border-radius:14px;background:#fff;color:#49382e;font:13px Arial,sans-serif;outline:none}
+.yaazhai-ai-faq-search:focus{border-color:#9a6845;box-shadow:0 0 0 3px rgba(188,140,104,.15)}
+.yaazhai-ai-faq-count{margin:7px 3px 0;color:#9a8779;font:10px/1.4 Arial,sans-serif}
+.yaazhai-ai-faq-list,.yaazhai-ai-explore{flex:1;min-height:0;overflow:auto;padding:4px 14px 16px}
+.yaazhai-ai-faq-cat{margin:14px 2px 7px;color:#8e6347;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.yaazhai-ai-faq-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 7px;padding:11px 13px;text-align:left;border:1px solid #ead8ca;border-radius:14px;background:#fffaf6;color:#4e3a2c;font:13px/1.45 Arial,sans-serif;cursor:pointer}
+.yaazhai-ai-faq-item i{font-style:normal;color:#9a6845;font-size:18px;line-height:1}
+.yaazhai-ai-faq-item:hover{background:#f3e8df;border-color:#d9c1ae}
+.yaazhai-ai-faq-empty,.yaazhai-ai-explore-intro{margin:14px 3px;color:#806b5d;font:12px/1.55 Arial,sans-serif}
+.yaazhai-ai-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yaazhai-ai-tile{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:10px 12px;text-align:left;border:1px solid #ead8ca;border-radius:14px;background:#fffaf6;color:#4e3a2c;font:700 12px/1.35 Arial,sans-serif;cursor:pointer}
+.yaazhai-ai-tile small{font:600 9.5px/1.2 Arial,sans-serif;color:#9a6845}
+.yaazhai-ai-tile:hover{background:#f3e8df;border-color:#d9c1ae}
+#yaazhai-ai-full .yaazhai-ai-faq-list,#yaazhai-ai-full .yaazhai-ai-explore{padding:4px 26px 20px}
+#yaazhai-ai-full .yaazhai-ai-faq-top{padding:14px 26px 6px}
+#yaazhai-ai-full .yaazhai-ai-tabs{padding:8px 22px 0}
+#yaazhai-ai-full .yaazhai-ai-tiles{grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){#yaazhai-ai-full .yaazhai-ai-faq-list,#yaazhai-ai-full .yaazhai-ai-explore{padding:4px 13px 16px}#yaazhai-ai-full .yaazhai-ai-faq-top{padding:12px 13px 6px}#yaazhai-ai-full .yaazhai-ai-tiles{grid-template-columns:1fr 1fr}}
+/* keep site-wide button styles (centering, hyphenation) from leaking into the assistant */
+.yaazhai-ai-tile,.yaazhai-ai-go button,.yaazhai-ai-faq-item,.yaazhai-ai-tabs button{text-align:left;hyphens:manual;-webkit-hyphens:manual;word-break:normal;overflow-wrap:break-word;text-transform:none;letter-spacing:normal}
+.yaazhai-ai-tabs button{text-align:center;text-transform:uppercase;letter-spacing:.06em}
+.yaazhai-ai-tile{align-items:flex-start}
+.yaazhai-ai-go button .go-main,.yaazhai-ai-tile span{display:block;width:100%;text-align:left}
+/* Protect the assistant from page-wide button/input rules (e.g. on the sign-in page) */
+.yaazhai-ai-close{padding:0;margin:0;min-height:0;letter-spacing:normal;flex:0 0 34px;display:grid;place-items:center;line-height:1}
+.yaazhai-ai-send{padding:0;margin:0;min-height:0;letter-spacing:normal;display:grid;place-items:center;line-height:1}
+.yaazhai-ai-tabs button{margin:0;min-height:0;width:auto;border-radius:0;background:transparent}
+.yaazhai-ai-go button{margin:0;width:100%;min-height:0;border-radius:13px}
+.yaazhai-ai-faq-item{margin:0 0 7px;min-height:0;width:100%}
+.yaazhai-ai-tile{margin:0;width:auto;flex:none}
+#yaazhai-ai-launcher{width:auto;margin:0;min-height:0;letter-spacing:.03em;display:flex;align-items:center;gap:9px}
+.yaazhai-ai-full-link{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px}
+.yaazhai-ai-faq-search{padding:11px 13px;margin:0}
+.yaazhai-ai-form textarea{margin:0;width:auto}
+.yaazhai-ai-form{margin:0}
+
+/* ---- Logo-only launcher: "Ask YAAZHAI" peeks for a few seconds, then folds into the logo ---- */
+#yaazhai-ai-launcher{gap:0;padding:11px 12px;min-height:48px;min-width:48px;justify-content:center;overflow:hidden;transition:transform .2s,box-shadow .2s,padding .45s cubic-bezier(.22,.8,.24,1),gap .45s cubic-bezier(.22,.8,.24,1)}
+#yaazhai-ai-launcher .ai-emblem{width:24px;flex:0 0 auto}
+#yaazhai-ai-launcher > span{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .55s cubic-bezier(.22,.8,.24,1),opacity .35s ease}
+#yaazhai-ai-launcher.is-peek,#yaazhai-ai-launcher:hover,#yaazhai-ai-launcher:focus-visible,#yaazhai-ai-launcher[aria-expanded="true"]{gap:9px;padding:12px 19px 12px 15px}
+#yaazhai-ai-launcher.is-peek > span,#yaazhai-ai-launcher:hover > span,#yaazhai-ai-launcher:focus-visible > span,#yaazhai-ai-launcher[aria-expanded="true"] > span{max-width:230px;opacity:1}
+#yaazhai-ai-launcher.is-peek:not([aria-expanded="true"]){animation:yzAiGlow 2.4s ease-in-out 2}
+@keyframes yzAiGlow{0%,100%{box-shadow:0 12px 34px rgba(73,56,46,.25)}50%{box-shadow:0 12px 34px rgba(73,56,46,.25),0 0 0 8px rgba(188,140,104,.22)}}
+@media(max-width:600px){#yaazhai-ai-launcher{padding:10px 11px;min-height:46px;min-width:46px}#yaazhai-ai-launcher.is-peek,#yaazhai-ai-launcher:focus-visible,#yaazhai-ai-launcher[aria-expanded="true"]{padding:11px 16px 11px 13px}}
+@media(prefers-reduced-motion:reduce){#yaazhai-ai-launcher > span,#yaazhai-ai-launcher{transition:none}#yaazhai-ai-launcher.is-peek:not([aria-expanded="true"]){animation:none}}

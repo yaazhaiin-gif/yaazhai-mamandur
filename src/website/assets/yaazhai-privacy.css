@@ -1,0 +1,75 @@
+/* YAAZHAI — privacy & consent UI (consent gate, policy viewer, pre-registration consent line, nav chip).
+   Uses the site palette only: brown #bc8c68 · dark #8e6347 · cream #fbf1e9 · cream-2 #f5e5d9 · white #fffaf6 · text #49382e · muted #806b5d · line #e8d3c3 */
+
+/* ---------- Consent gate ---------- */
+.yp-gate{position:fixed;inset:0;z-index:2147483300;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(circle at 20% 10%,rgba(188,140,104,.35),transparent 55%),rgba(35,25,20,.78);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto}
+.yp-gate[hidden]{display:none}
+.yp-gate-card{position:relative;width:min(460px,100%);margin:auto;background:#fffaf6;border:1px solid #e8d3c3;border-radius:28px;
+  padding:34px 30px 28px;box-shadow:0 30px 90px rgba(0,0,0,.45);text-align:center;color:#49382e;font-family:Arial,Helvetica,sans-serif}
+.yp-gate-card:before{content:"";position:absolute;left:28px;right:28px;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#bc8c68,#8e6347,#bc8c68)}
+.yp-gate-logo{display:block;width:150px;max-width:62%;height:auto;margin:0 auto 14px}
+.yp-gate-eyebrow{font:700 11px/1.2 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#bc8c68;margin:0 0 8px}
+.yp-gate-card h2{margin:0 0 12px;font:500 27px/1.2 Georgia,"Times New Roman",serif;color:#8e6347;letter-spacing:.01em}
+.yp-gate-card p{margin:0 0 12px;font:400 14.5px/1.65 Arial,sans-serif;color:#806b5d}
+.yp-gate-card p b{color:#49382e}
+.yp-link{display:inline;background:none;border:0;padding:0;margin:0;width:auto;font:inherit;font-weight:700;color:#8e6347;text-decoration:underline;text-underline-offset:3px;cursor:pointer;letter-spacing:0}
+.yp-link:hover{color:#bc8c68}
+.yp-gate-docs{display:flex;flex-direction:column;gap:9px;margin:16px 0 18px}
+.yp-doc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;padding:13px 16px;border:1px solid #e8d3c3;border-radius:14px;background:#fff;color:#49382e;font:700 13.5px/1.2 Arial,sans-serif;letter-spacing:0;cursor:pointer;text-align:left;transition:border-color .2s,background .2s,transform .2s}
+.yp-doc:hover{border-color:#bc8c68;background:#fbf1e9;transform:translateY(-1px)}
+.yp-doc svg{flex:0 0 auto;width:17px;height:17px;stroke:#bc8c68}
+.yp-doc span{display:flex;align-items:center;gap:10px}
+.yp-doc small{font:400 11.5px Arial,sans-serif;color:#806b5d;margin-left:auto}
+.yp-gate-actions{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.yp-btn{display:block;width:100%;margin:0;padding:15px 18px;border-radius:999px;font:700 13px/1.1 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none;transition:background .2s,color .2s,box-shadow .2s;box-sizing:border-box}
+.yp-btn.primary{border:1px solid #bc8c68;background:#bc8c68;color:#fff;box-shadow:0 10px 24px rgba(142,99,71,.28)}
+.yp-btn.primary:hover{background:#8e6347;border-color:#8e6347}
+.yp-btn.ghost{border:1px solid #d8b99f;background:transparent;color:#8e6347}
+.yp-btn.ghost:hover{background:#f5e5d9}
+.yp-btn.danger{border:1px solid #a54635;background:#a54635;color:#fff}
+.yp-btn.danger:hover{background:#8a3629}
+.yp-btn.danger[disabled]{opacity:.45;cursor:not-allowed}
+.yp-gate-foot{margin:14px 0 0!important;font-size:11.5px!important;line-height:1.55!important}
+.yp-gate-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#f5e5d9;border:1px solid #e8d3c3}
+.yp-gate-icon svg{width:28px;height:28px;stroke:#8e6347}
+.yp-ta{display:none}
+.yp-is-ta .yp-en{display:none!important}
+.yp-is-ta .yp-ta{display:inline!important}
+.yp-is-ta .yp-ta.blk{display:block!important}
+html.yp-lock,html.yp-lock body{overflow:hidden!important}
+
+/* ---------- Policy viewer (Terms / Privacy open on click) ---------- */
+.yp-legal{position:fixed;inset:0;z-index:2147483400;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(35,25,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.yp-legal.open{display:flex}
+.yp-legal-sheet{position:relative;width:min(780px,100%);max-height:92vh;display:flex;flex-direction:column;background:#fffaf6;border:1px solid #e8d3c3;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.yp-legal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid #e8d3c3;background:#fbf1e9}
+.yp-legal-head b{font:700 12px Arial,sans-serif;letter-spacing:.14em;color:#8e6347;text-transform:uppercase}
+.yp-legal-x{width:38px;height:38px;margin:0;padding:0;border-radius:50%;border:1px solid #d8b99f;background:#fffaf6;color:#8e6347;font:400 24px/1 Arial;cursor:pointer;letter-spacing:0;width:38px}
+.yp-legal-body{overflow:auto;padding:22px 26px 28px;font:400 14.5px/1.72 Arial,sans-serif;color:#49382e;-webkit-overflow-scrolling:touch;text-align:left}
+.yp-legal-body h1,.yp-legal-body h2{margin:0 0 4px;font:800 24px/1.15 Arial,sans-serif;color:#8e6347}
+.yp-legal-body .pp-org{margin:0 0 14px;font:700 13px Arial;letter-spacing:.14em;color:#bc8c68}
+.yp-legal-body h3{margin:22px 0 8px;font:700 16.5px Arial,sans-serif;color:#8e6347}
+.yp-legal-body h4{margin:16px 0 6px;font:700 14px Arial,sans-serif;color:#bc8c68}
+.yp-legal-body p{margin:0 0 10px;text-align:left}
+.yp-legal-body ul,.yp-legal-body ol{margin:0 0 12px;padding-left:22px}
+.yp-legal-body li{margin:0 0 4px}
+.yp-legal-body hr{border:0;border-top:1px solid #e8d3c3;margin:20px 0}
+.yp-legal-body a{color:#8e6347;word-break:break-word}
+.yp-legal-body footer,.yp-legal-body header{display:none}
+.yp-legal-foot{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;border-top:1px solid #e8d3c3;background:#fbf1e9}
+.yp-legal-foot .yp-btn{width:auto;padding:12px 26px}
+@media(max-width:600px){.yp-legal-body{padding:16px 16px 22px;font-size:14px}.yp-gate-card{padding:30px 22px 24px;border-radius:24px}.yp-gate-card h2{font-size:24px}}
+
+/* ---------- Consent line near pre-registration / sign-up buttons ---------- */
+.yp-consent-line{margin:12px 0 0;font:400 11.5px/1.55 Arial,sans-serif;color:#806b5d;text-align:center}
+.yp-consent-line .yp-link{font-size:inherit}
+.yg-card .yp-consent-line{text-align:left;margin:12px 0 0}
+
+/* ---------- Nav: Privacy Centre chip (home) ---------- */
+.yp-nav-chip{display:inline-flex!important;align-items:center;gap:7px;border:1px solid #bc8c68;color:#8e6347!important;background:rgba(255,250,246,.9);padding:9px 14px!important;border-radius:999px;white-space:nowrap}
+.yp-nav-chip svg{width:15px;height:15px;stroke:#8e6347;flex:0 0 auto}
+.yp-nav-chip:hover{background:#f5e5d9;color:#8e6347!important}
+.yp-nav-out{cursor:pointer}
+@media(max-width:700px){.yp-nav-chip{padding:8px 11px!important;font-size:11px!important;gap:5px}.yp-nav-chip svg{width:13px;height:13px}}
