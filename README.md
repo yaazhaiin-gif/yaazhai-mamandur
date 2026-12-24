@@ -2,7 +2,7 @@
 A web-based XR heritage platform for the Pallava rock-cut caves of Mamandur, Tamil Nadu.
 
 Live site: https://www.yaazhai.in
-
+Source repository: https://github.com/yaazhaiin-gif/yaazhai-mamandur
 ## Layout
 - `src/website/`: website, VR tour, 3D/AR viewer, assistant, database schema
 - `src/capture/index.html`: guided 360° capture and stitching tool
