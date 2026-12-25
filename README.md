@@ -20,3 +20,4 @@ See `docs/oss-libraries.md`.
 This is the source code. Large media (panorama tiles, 3D model data, video, audio, field photos and VR images) is left out because of the 10 MB upload limit, so the tour and 3D viewer do not run from this archive alone. The complete experience is live at https://www.yaazhai.in
 
 Demo video: https://youtu.be/jp40r1fxJpw
+Setup video: https://youtu.be/Hzwrqw-H35s
